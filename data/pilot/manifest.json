@@ -1,0 +1,80 @@
+{
+  "pairs": [
+    {
+      "pair_id": "FAM_4615aa7d5f:CHEMBL5328113",
+      "relationship": "enantiomers",
+      "target_chembl_id": "CHEMBL2288",
+      "target_uniprot": "Q13526",
+      "assay_chembl_id": "CHEMBL5328113",
+      "activity_type": "Ki",
+      "eutomer_smiles": "COc1ccc(F)cc1C(=O)[C@]1(C)CCc2ccccc21",
+      "distomer_smiles": "COc1ccc(F)cc1C(=O)[C@@]1(C)CCc2ccccc21",
+      "eutomer_chembl_id": "CHEMBL2409071",
+      "distomer_chembl_id": "CHEMBL2409068",
+      "eutomer_pact": 5.25,
+      "distomer_pact": 4.29,
+      "delta_pact": 0.96,
+      "n_stereocenters": 1,
+      "group": "mid"
+    },
+    {
+      "pair_id": "FAM_e3f310121f:CHEMBL4688201",
+      "relationship": "enantiomers",
+      "target_chembl_id": "CHEMBL2288",
+      "target_uniprot": "Q13526",
+      "assay_chembl_id": "CHEMBL4688201",
+      "activity_type": "IC50",
+      "eutomer_smiles": "CO[C@H]1CCCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1",
+      "distomer_smiles": "CO[C@@H]1CCCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1",
+      "eutomer_chembl_id": "CHEMBL4765114",
+      "distomer_chembl_id": "CHEMBL4787691",
+      "eutomer_pact": 5.07,
+      "distomer_pact": 5.04,
+      "delta_pact": 0.03000000000000025,
+      "n_stereocenters": 1,
+      "group": "near_zero"
+    },
+    {
+      "pair_id": "FAM_0fc59e0d5e:CHEMBL4688201",
+      "relationship": "enantiomers",
+      "target_chembl_id": "CHEMBL2288",
+      "target_uniprot": "Q13526",
+      "assay_chembl_id": "CHEMBL4688201",
+      "activity_type": "IC50",
+      "eutomer_smiles": "CO[C@@H]1CCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1",
+      "distomer_smiles": "CO[C@H]1CCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1",
+      "eutomer_chembl_id": "CHEMBL4759454",
+      "distomer_chembl_id": "CHEMBL4761982",
+      "eutomer_pact": 5.3,
+      "distomer_pact": 4.54,
+      "delta_pact": 0.7599999999999998,
+      "n_stereocenters": 1,
+      "group": "mid"
+    }
+  ],
+  "targets": {
+    "Q13526": {
+      "sequence": "MADEEKLPPGWEKRMSRSSGRVYYFNHITNASQWERPSGNSSSGGKNGQGEPARVRCSHLLVKHSQSRRPSSWRQEKITRTKEEALELINGYIQKIKSGEEDFESLASQFSDCSSAKARGDLGAFSRGQMQKPFEDASFALRTGEMSGPVFTDSGIHIILRTE",
+      "source": "https://rest.uniprot.org/uniprotkb/Q13526.json",
+      "entry_audit": {
+        "firstPublicDate": "1998-07-15",
+        "lastAnnotationUpdateDate": "2026-11-04",
+        "lastSequenceUpdateDate": "1996-11-01",
+        "entryVersion": 233,
+        "sequenceVersion": 1
+      },
+      "construct": "full canonical sequence"
+    }
+  },
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "steering": [
+    false,
+    true
+  ],
+  "msa_mode": "single_sequence",
+  "purpose": "Instrumentation pilot; single-sequence baseline, not final benchmark"
+}

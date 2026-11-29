@@ -1,0 +1,124 @@
+import pickle
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+from rdkit import Chem
+from rdkit.Chem import AllChem
+
+from stereobench.capture import capture_forward, ligand_from_named_coords, verify_run
+from stereobench import stereo
+
+SMILES = "C[C@H](O)C(=O)O"
+
+
+def reference(smiles=SMILES):
+    mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+    assert AllChem.EmbedMolecule(mol, randomSeed=17) == 0
+    # Match Boltz preprocessing: its stored molecule needs sanitization after H removal.
+    mol = Chem.RemoveHs(mol, sanitize=False)
+    for i, atom in enumerate(mol.GetAtoms()):
+        atom.SetProp("name", f"{atom.GetSymbol()}{i}")
+    return mol
+
+
+def test_named_mapping_handles_permuted_coordinates_and_real_inversion():
+    mol = reference()
+    names = [a.GetProp("name") for a in mol.GetAtoms()]
+    xyz = mol.GetConformer().GetPositions()
+    got = ligand_from_named_coords(mol, names[::-1], xyz[::-1])
+    assert stereo.compare(mol, got).status == "correct"
+    mirrored = xyz.copy()
+    mirrored[:, 0] *= -1
+    assert stereo.compare(mol, ligand_from_named_coords(mol, names, mirrored)).status == "flipped"
+
+
+def test_named_mapping_rejects_missing_or_duplicate_atoms():
+    mol = reference()
+    names = [a.GetProp("name") for a in mol.GetAtoms()]
+    xyz = mol.GetConformer().GetPositions()
+    with pytest.raises(ValueError, match="atom names"):
+        ligand_from_named_coords(mol, names[:-1], xyz[:-1])
+    with pytest.raises(ValueError, match="atom names"):
+        ligand_from_named_coords(mol, [names[0]] * len(names), xyz)
+
+
+class Tensor:
+    """Only the read-only tensor operations used by the capture hook."""
+    def __init__(self, value):
+        self.value = np.asarray(value)
+
+    def detach(self):
+        return self
+
+    def cpu(self):
+        return self
+
+    def numpy(self):
+        return self.value
+
+
+@pytest.mark.parametrize("smiles", [SMILES, "COc1ccc(F)cc1C(=O)[C@]1(C)CCc2ccccc21"])
+def test_hook_captures_actual_head_inputs_and_full_verification(tmp_path, smiles):
+    mol = reference(smiles)
+    names = [a.GetProp("name") for a in mol.GetAtoms()]
+    xyz = mol.GetConformer().GetPositions()
+    mirrored = xyz.copy()
+    mirrored[:, 0] *= -1
+    # Protein atom + ligand + padded atom; ligand atoms are deliberately reversed.
+    all_names = ["N"] + names[::-1] + [""]
+    coords = np.vstack(([0, 0, 0], mirrored[::-1], [0, 0, 0]))
+    ref = np.vstack(([0, 0, 0], xyz[::-1], [0, 0, 0]))
+    n = len(all_names)
+    chars = np.array([[ord(c) - 32 for c in name.ljust(4)] for name in all_names])
+    feats = {
+        "record": [SimpleNamespace(id="test")],
+        "atom_to_token": Tensor(np.eye(n)[None]),
+        "atom_pad_mask": Tensor([[1] * (n - 1) + [0]]),
+        "affinity_token_mask": Tensor([[0] + [1] * (n - 2) + [0]]),
+        "ref_atom_name_chars": Tensor(np.eye(64)[chars][None]),
+        "ref_pos": Tensor(ref[None]),
+        "asym_id": Tensor([[0] + [1] * (n - 2) + [0]]),
+        "residue_index": Tensor(np.zeros((1, n))),
+    }
+    x_pred = Tensor(coords[None, None])
+    seen = []
+
+    def head(self, **kwargs):
+        seen.append(kwargs)
+        return "unchanged_output"
+
+    capture = tmp_path / "capture"
+    wrapped = capture_forward(head, capture)
+    for _ in range(2):
+        assert wrapped(None, x_pred=x_pred, feats=feats) == "unchanged_output"
+    assert all(k["x_pred"] is x_pred and k["feats"] is feats for k in seen)
+    np.testing.assert_array_equal(x_pred.numpy()[0, 0], coords)
+    with np.load(capture / "test_affinity_call_0.npz") as saved:
+        np.testing.assert_array_equal(saved["coords"], coords)
+        assert saved["ligand_mask"].sum() == mol.GetNumAtoms()
+
+    result = tmp_path / "result"
+    (result / "processed/mols").mkdir(parents=True)
+    # Preserve Boltz's atom-name properties exactly as its writer does.
+    old_props = Chem.GetDefaultPickleProperties()
+    try:
+        Chem.SetDefaultPickleProperties(Chem.PropertyPickleOptions.AllProps)
+        (result / "processed/mols/test.pkl").write_bytes(pickle.dumps({"LIG0": mol}))
+    finally:
+        Chem.SetDefaultPickleProperties(old_props)
+    initial = result / "predictions/test"
+    initial.mkdir(parents=True)
+    atoms = np.array(list(zip(names, xyz)), dtype=[("name", "U4"), ("coords", "f4", (3,))])
+    chains = np.array([("B", 0, len(names))], dtype=[("name", "U5"), ("atom_idx", "i4"), ("atom_num", "i4")])
+    np.savez(initial / "pre_affinity_test.npz", atoms=atoms, chains=chains)
+    report = verify_run(result, capture, "test", smiles)
+    assert report["parsed_input"]["status"] == "correct"
+    assert report["reference_conformer"]["status"] == "correct"
+    assert report["initial"]["status"] == "correct"
+    assert report["affinity"]["status"] == "flipped"
+    assert report["affinity_ensemble_coordinate_match"]
+    # A different second ensemble input must not be silently accepted.
+    np.savez(capture / "test_affinity_call_1.npz", coords=ref)
+    with pytest.raises(ValueError, match="different coordinates"):
+        verify_run(result, capture, "test", smiles)

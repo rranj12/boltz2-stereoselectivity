@@ -5,8 +5,8 @@ differences carry the same sign convention. Boltz's pred_value runs the other
 way, so convert with Affinity.pic50 before coming in here.
 
 The headline question is a null -- does |predicted delta| collapse to zero --
-and a null needs a noise floor or it cannot be read. Boltz-2 exposes no seed
-flag, so the floor is measured by rerunning identical inputs: see noise_sigma.
+and a null needs a noise floor or it cannot be read. Measure variation across
+recorded seeds for identical inputs: see noise_sigma.
 """
 
 from __future__ import annotations
@@ -24,9 +24,14 @@ class Pair:
     exp_distomer: float
     pred_eutomer: float
     pred_distomer: float
-    # From stereo.check(): correct | flipped | partial | ambiguous
+    # From stereo.compare(): correct | flipped | partial | ambiguous
     stereo_eutomer: str = "ambiguous"
     stereo_distomer: str = "ambiguous"
+    # Canonical isomeric SMILES of what Boltz actually built for each member,
+    # read off the predicted structure. The status strings above cannot stand
+    # in for these: see same_realized_stereochemistry.
+    realized_eutomer: str = ""
+    realized_distomer: str = ""
 
     @property
     def delta_exp(self) -> float:
@@ -37,18 +42,26 @@ class Pair:
         return self.pred_eutomer - self.pred_distomer
 
     @property
-    def same_realized_geometry(self) -> bool:
-        """True when Boltz built the same stereochemistry for both members.
+    def same_realized_stereochemistry(self) -> bool:
+        """True when Boltz built the SAME stereoisomer for both members.
 
-        This is the conditional that matters: if the realized geometries are
-        identical, a geometry-driven affinity head MUST give |delta_pred| ~ 0.
-        A non-zero delta here means the number came from somewhere other than
-        the coordinates.
+        Compared on the realized structures, because the per-member verdicts
+        cannot answer this. For an enantiomeric pair the two members request
+        opposite configurations, so two `correct` predictions are mirror images
+        -- different stereoisomers -- while one `correct` and one `flipped`
+        converge on the same one. An earlier version of this property tested
+        `status_a == status_b`, which was exactly inverted for enantiomers, and
+        no combination of statuses answers it for diastereomers at all.
+
+        Caveat, and it bounds what the conditional can claim: sharing every CIP
+        label does NOT mean sharing coordinates. Two predictions can be the
+        same stereoisomer and still differ in conformation, binding pose and
+        protein contacts. A non-zero |delta_pred| here establishes neither
+        stereo insensitivity nor geometry insensitivity. Isolating the
+        coordinate pathway requires controlled coordinate substitutions with
+        upstream representations held fixed, plus a measured noise floor.
         """
-        return self.stereo_eutomer == self.stereo_distomer and self.stereo_eutomer in (
-            "correct",
-            "flipped",
-        )
+        return bool(self.realized_eutomer) and self.realized_eutomer == self.realized_distomer
 
     @property
     def usable(self) -> bool:
@@ -83,7 +96,7 @@ def flat_fraction(pairs: list[Pair], threshold: float) -> float | None:
 
 def summarize(pairs: list[Pair], threshold: float) -> dict:
     usable = [p for p in pairs if p.usable]
-    same_geom = [p for p in usable if p.same_realized_geometry]
+    same_stereo = [p for p in usable if p.same_realized_stereochemistry]
     return {
         "n_pairs": len(pairs),
         "n_usable": len(usable),
@@ -91,10 +104,11 @@ def summarize(pairs: list[Pair], threshold: float) -> dict:
         "sign_accuracy": sign_accuracy(usable),
         "flat_fraction": flat_fraction(usable, threshold),
         "threshold": threshold,
-        # The key conditional.
-        "n_same_realized_geometry": len(same_geom),
-        "mean_abs_delta_pred_same_geometry": (
-            statistics.fmean(abs(p.delta_pred) for p in same_geom) if same_geom else None
+        # The key conditional. Not a geometry test -- see
+        # Pair.same_realized_stereochemistry for what it does and does not say.
+        "n_same_realized_stereochemistry": len(same_stereo),
+        "mean_abs_delta_pred_same_stereochemistry": (
+            statistics.fmean(abs(p.delta_pred) for p in same_stereo) if same_stereo else None
         ),
         "mean_abs_delta_exp": (
             statistics.fmean(abs(p.delta_exp) for p in usable) if usable else None

@@ -1,0 +1,2 @@
+# Exact source revision audited for the affinity-input capture hook.
+boltz @ git+https://github.com/jwohlwend/boltz.git@b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc

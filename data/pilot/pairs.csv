@@ -1,0 +1,4 @@
+pair_id,relationship,target_chembl_id,target_uniprot,assay_chembl_id,activity_type,eutomer_smiles,distomer_smiles,eutomer_chembl_id,distomer_chembl_id,eutomer_pact,distomer_pact,delta_pact,n_stereocenters,group
+FAM_4615aa7d5f:CHEMBL5328113,enantiomers,CHEMBL2288,Q13526,CHEMBL5328113,Ki,COc1ccc(F)cc1C(=O)[C@]1(C)CCc2ccccc21,COc1ccc(F)cc1C(=O)[C@@]1(C)CCc2ccccc21,CHEMBL2409071,CHEMBL2409068,5.25,4.29,0.96,1,mid
+FAM_e3f310121f:CHEMBL4688201,enantiomers,CHEMBL2288,Q13526,CHEMBL4688201,IC50,CO[C@H]1CCCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1,CO[C@@H]1CCCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1,CHEMBL4765114,CHEMBL4787691,5.07,5.04,0.03000000000000025,1,near_zero
+FAM_0fc59e0d5e:CHEMBL4688201,enantiomers,CHEMBL2288,Q13526,CHEMBL4688201,IC50,CO[C@@H]1CCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1,CO[C@H]1CCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1,CHEMBL4759454,CHEMBL4761982,5.3,4.54,0.7599999999999998,1,mid
