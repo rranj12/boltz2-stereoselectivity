@@ -46,8 +46,7 @@ class Pair:
     exp_distomer: float
     pred_eutomer: float
     pred_distomer: float
-    # From stereo.compare() or the legacy stereo.check():
-    # correct | flipped | partial | ambiguous
+    # From stereo.compare(): correct | flipped | partial | ambiguous
     stereo_eutomer: str = "ambiguous"
     stereo_distomer: str = "ambiguous"
     # Canonical isomeric SMILES of what Boltz actually built for each member,
@@ -93,24 +92,6 @@ class Pair:
         return bool(self.realized_eutomer) and self.realized_eutomer == self.realized_distomer
 
     @property
-    def same_realized_geometry(self) -> bool:
-        """True when both members carry the same correct/flipped verdict.
-
-        UNRECONCILED with same_realized_stereochemistry above, which holds
-        that this status test is inverted for enantiomeric pairs. Both are
-        kept so neither analysis changes silently; the three-way
-        conditional below still reads this one.
-
-        Necessary for the key conditional but NOT sufficient on its own. The
-        reference conformers can still differ here, so a non-zero delta is not
-        yet attributable to the pose. See `pose_channel_isolated`.
-        """
-        return self.stereo_eutomer == self.stereo_distomer and self.stereo_eutomer in (
-            "correct",
-            "flipped",
-        )
-
-    @property
     def same_reference_conformer(self) -> bool:
         """True when both members were given the same reference handedness.
 
@@ -124,19 +105,31 @@ class Pair:
     def pose_channel_isolated(self) -> bool:
         """Both stereo channels matched -- the conditional with teeth.
 
-        When the realized geometries agree AND both members saw the same
+        When both members realized the SAME stereoisomer AND both saw the same
         reference conformer, every route by which stereochemistry could reach
         the affinity head has been equalised. A geometry-driven head must give
         |delta_pred| ~ 0 here. A non-zero delta is then genuinely unexplained
-        by coordinates of any kind.
+        by stereochemistry of any kind.
+
+        Still bounded by the caveat on `same_realized_stereochemistry`: the
+        same stereoisomer is not the same pose, so this does not equalise
+        conformation, and a residual delta can still be shape rather than
+        stereochemistry.
         """
-        return self.same_realized_geometry and self.same_reference_conformer
+        return self.same_realized_stereochemistry and self.same_reference_conformer
 
     @property
     def conditional_state(self) -> str:
-        """Which of the three interpretive regimes this pair falls into."""
-        if not self.same_realized_geometry:
-            return "geometry_differs"
+        """Which of the three interpretive regimes this pair falls into.
+
+        Keyed on realized STEREOCHEMISTRY, not on the per-member verdicts. The
+        state was once called `geometry_differs` and tested `status_a ==
+        status_b`, which is inverted for enantiomers: two `correct`
+        predictions are mirror images, so the pair that test called matched is
+        exactly the pair that is not.
+        """
+        if not self.same_realized_stereochemistry:
+            return "stereochemistry_differs"
         if not self.same_reference_conformer:
             return "confounded_by_conformer"
         return "pose_channel_isolated"
@@ -182,7 +175,7 @@ def summarize(pairs: list[Pair], threshold: float) -> dict:
     by_state = {
         state: [p for p in usable if p.conditional_state == state]
         for state in (
-            "geometry_differs",
+            "stereochemistry_differs",
             "confounded_by_conformer",
             "pose_channel_isolated",
         )

@@ -41,6 +41,10 @@ from stereobench.conformer import build_reference_conformer, write_mol_pickle
 
 from build_run import build_ccd_yaml, ligand_code, write_run_script
 
+# Distinct from build_run.py's SB: both write into the one shared Boltz
+# molecule cache, so a shared prefix would have each overwrite the other.
+NOISE_FLOOR_CODE_PREFIX = "NF"
+
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
@@ -97,7 +101,7 @@ def main() -> None:
         smiles = pair.eutomer_smiles
 
         mol = build_reference_conformer(smiles, seed=args.embed_seed)
-        code = ligand_code(index)
+        code = ligand_code(index, prefix=NOISE_FLOOR_CODE_PREFIX)
         write_mol_pickle(mol, mol_dir / f"{code}.pkl")
 
         arms = {

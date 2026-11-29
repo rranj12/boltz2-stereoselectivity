@@ -1,0 +1,123 @@
+"""Tests for reading a noise-floor run back.
+
+The bug these exist to prevent is silent: when the output path is wrong, every
+reader finds zero predictions and reports an empty analysis rather than an
+error. So these fabricate outputs at the exact path the generated `run.sh`
+produces and assert that the readers find them.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+
+import pandas as pd
+import pytest
+
+from read_noise_floor import load_predictions, per_arm_sigma, sigma_table
+from stereobench.boltz_io import find_structure_cif, read_affinity_pic50
+
+# pIC50 = 6 - affinity_pred_value, so these are 5.0 and 5.4.
+VALUES = {"r0": 1.0, "r1": 0.6}
+
+
+def write_affinity(out_root, run_name, pred_value):
+    """Write affinity JSON where run.sh + Boltz put it.
+
+    run.sh passes `--out_dir <OUT_ROOT>/<run_name>`, and Boltz nests its own
+    `boltz_results_<input stem>` inside that. Both levels are load-bearing.
+    """
+    directory = (
+        out_root / run_name / f"boltz_results_{run_name}" / "predictions" / run_name
+    )
+    directory.mkdir(parents=True)
+    (directory / f"affinity_{run_name}.json").write_text(
+        json.dumps(
+            {"affinity_pred_value": pred_value, "affinity_probability_binary": 0.5}
+        )
+    )
+    return directory
+
+
+@pytest.fixture
+def manifest():
+    rows = []
+    for ligand in (0, 1):
+        for arm in ("substituted", "native"):
+            for replicate, _ in enumerate(VALUES):
+                rows.append(
+                    {
+                        "run_name": f"nf{ligand}__{arm}__r{replicate}",
+                        "ligand_index": ligand,
+                        "arm": arm,
+                        "replicate": replicate,
+                    }
+                )
+    return pd.DataFrame(rows)
+
+
+def test_predictions_are_found_at_the_run_scripts_own_layout(tmp_path, manifest):
+    out_root = tmp_path / "outputs"
+    for row in manifest.itertuples():
+        write_affinity(out_root, row.run_name, VALUES[f"r{row.replicate}"])
+
+    table = load_predictions(manifest, out_root)
+    assert len(table) == len(manifest)
+    assert set(table.pred_pic50) == {5.0, 5.4}
+
+
+def test_a_missing_run_is_dropped_not_guessed(tmp_path, manifest):
+    out_root = tmp_path / "outputs"
+    for row in list(manifest.itertuples())[1:]:
+        write_affinity(out_root, row.run_name, VALUES[f"r{row.replicate}"])
+
+    table = load_predictions(manifest, out_root)
+    assert len(table) == len(manifest) - 1
+
+
+def test_sigma_is_computed_within_a_group_not_across_them(tmp_path, manifest):
+    """Pooling arms or ligands would mix real differences into the floor."""
+    out_root = tmp_path / "outputs"
+    for row in manifest.itertuples():
+        # Ligand 1 sits a full pAct unit away from ligand 0. That offset is
+        # chemistry, and it must not inflate sigma.
+        offset = 1.0 if row.ligand_index else 0.0
+        write_affinity(out_root, row.run_name, VALUES[f"r{row.replicate}"] + offset)
+
+    sigmas = sigma_table(load_predictions(manifest, out_root))
+    assert len(sigmas) == 4  # 2 ligands x 2 arms
+    expected = pytest.approx(abs(5.4 - 5.0) / math.sqrt(2))
+    assert all(sigma == expected for sigma in sigmas.sigma)
+    assert per_arm_sigma(sigmas) == {
+        "native": expected,
+        "substituted": expected,
+    }
+
+
+def test_a_single_replicate_gives_no_sigma_rather_than_zero(tmp_path):
+    """A missing floor must not read as a perfect one."""
+    one = pd.DataFrame(
+        [{"run_name": "nf0__native__r0", "ligand_index": 0, "arm": "native", "replicate": 0}]
+    )
+    out_root = tmp_path / "outputs"
+    write_affinity(out_root, "nf0__native__r0", 1.0)
+
+    sigmas = sigma_table(load_predictions(one, out_root))
+    assert sigmas.n_replicates.tolist() == [1]
+    assert math.isnan(sigmas.sigma.iloc[0])
+    assert per_arm_sigma(sigmas) == {}
+
+
+def test_affinity_is_also_found_under_a_shared_out_dir(tmp_path):
+    """modal_pilot.py passes one --out_dir for the run, not one per input."""
+    name = "case0"
+    directory = tmp_path / f"boltz_results_{name}" / "predictions" / name
+    directory.mkdir(parents=True)
+    (directory / f"affinity_{name}.json").write_text(
+        json.dumps({"affinity_pred_value": 1.0, "affinity_probability_binary": 0.5})
+    )
+    assert read_affinity_pic50(tmp_path, name) == 5.0
+
+
+def test_a_missing_structure_reads_as_absent_not_as_an_error(tmp_path):
+    assert find_structure_cif(tmp_path, "nf0__native__r0") is None

@@ -118,7 +118,7 @@ sign convention — `Affinity.pic50` converts):
 
   | State | Reading |
   |---|---|
-  | `geometry_differs` | Δ is expected; compare against experiment |
+  | `stereochemistry_differs` | Δ is expected; compare against experiment |
   | `confounded_by_conformer` | matched poses, mirror-image reference conformers — **ambiguous**, Δ has two live explanations |
   | `pose_channel_isolated` | both channels equalised — a geometry-driven head must be flat, and a non-zero Δ is genuinely unexplained |
 
@@ -176,7 +176,7 @@ values themselves, and nothing downstream can separate it from signal.
 **The comparison is structurally confounded, by construction.** Boltz embeds a reference
 conformer from each member's own SMILES, so the two members of any enantiomer pair *always*
 differ in reference geometry as well as in graph. Every ordinary pair therefore lands in
-`geometry_differs` or `confounded_by_conformer` and **no ordinary pair can ever reach
+`stereochemistry_differs` or `confounded_by_conformer` and **no ordinary pair can ever reach
 `pose_channel_isolated`** (see the conditional-state table above). A Δ between two enantiomers
 has at least two live explanations and the pair itself contains no information that separates
 them. This is not a curation problem; more or better pairs do not fix it.

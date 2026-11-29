@@ -132,23 +132,3 @@ def test_picks_the_largest_non_protein_chain(tmp_path, mol):
     path.write_text(text)
     recovered = ligand_from_cif(path, mol)
     assert conformer_labels(recovered) == template_conformer_labels(mol)
-
-
-@pytest.mark.xfail(
-    strict=True,
-    reason="Asserts the rank-keyed label space of the old stereo.py. After the "
-    "merge, labels are keyed by atom index, which RemoveHs preserves, so the "
-    "two key sets coincide. Unreconciled: decide whether this hazard still exists.",
-)
-def test_label_spaces_must_not_be_compared_across_graphs(mol):
-    """The hazard `heavy_atom_template` exists to prevent.
-
-    Hydrogen-bearing and hydrogen-stripped graphs rank atoms differently, so
-    labels from one are meaningless against the other. They agree on the
-    verdict (S here) but not on the key, which is exactly the kind of mismatch
-    that silently reads as "the centres do not correspond".
-    """
-    with_hydrogens = conformer_labels(mol)
-    without = template_conformer_labels(mol)
-    assert set(with_hydrogens.values()) == set(without.values())
-    assert set(with_hydrogens) != set(without)

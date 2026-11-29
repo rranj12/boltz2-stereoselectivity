@@ -10,7 +10,12 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from build_run import build_ccd_yaml, ligand_code, write_run_script
+from build_run import (
+    LIGAND_CODE_PREFIX,
+    build_ccd_yaml,
+    ligand_code,
+    write_run_script,
+)
 
 
 @pytest.fixture
@@ -216,3 +221,22 @@ def test_select_pairs_stratifies_by_default_and_can_be_turned_off():
         select_pairs(pairs, sequences, stratify=False, **kw).delta_pact
     )
     assert set(naive.dropna()) == {"near_zero"}
+
+
+def test_builders_use_separate_ligand_code_spaces():
+    """A shared prefix would have the two builders overwrite each other.
+
+    Substituted mols land in one shared cache directory keyed by code alone, so
+    `build_noise_floor` and `build_run` must not mint the same code for their
+    own ligand 0. The losing run still runs, against the wrong molecule.
+    """
+    from build_noise_floor import NOISE_FLOOR_CODE_PREFIX
+
+    assert NOISE_FLOOR_CODE_PREFIX != LIGAND_CODE_PREFIX
+    assert ligand_code(0) != ligand_code(0, prefix=NOISE_FLOOR_CODE_PREFIX)
+    assert len(ligand_code(0, prefix=NOISE_FLOOR_CODE_PREFIX)) == 5
+
+
+def test_a_prefix_that_would_lengthen_the_code_is_rejected():
+    with pytest.raises(ValueError, match="2 characters"):
+        ligand_code(0, prefix="NOISE")

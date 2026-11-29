@@ -28,7 +28,14 @@ from pathlib import Path
 import numpy as np
 from rdkit import Chem
 
-from stereobench.stereo import Labels, StereoCheck, check, labels_from_3d, labels_from_mol
+from stereobench.stereo import (
+    Labels,
+    StereoCheck,
+    compare,
+    labels_from_3d,
+    labels_from_mol,
+    mol_from_3d,
+)
 
 
 @dataclass(frozen=True)
@@ -213,15 +220,23 @@ def realized_labels(cif_path: str | Path, template: Chem.Mol, **kwargs) -> Label
 def verify_prediction(
     cif_path: str | Path, template: Chem.Mol, **kwargs
 ) -> StereoCheck:
-    """Requested vs realized, as `stereo.check` classifies it.
+    """Requested vs realized, as `stereo.compare` classifies it.
 
-    `requested` is read off the template's graph, not its conformer, so this
-    answers "did Boltz build what the SMILES asked for" even when the template
-    carries a deliberately mismatched reference conformer.
+    `requested` is read off the template's GRAPH, with conformers dropped, so
+    this answers "did Boltz build what the SMILES asked for" even when the
+    template carries a deliberately mismatched reference conformer. `realized`
+    has its stereochemistry re-derived from the predicted coordinates.
+
+    Compares the two mols rather than two label dicts. `stereo.check` keyed
+    labels by atom position and trusted the caller to have put both sides in
+    one key space; `compare` establishes the correspondence itself by
+    substructure match over the molecule's automorphisms, which is what makes
+    symmetric ligands come out right.
     """
-    return check(
-        template_labels(template), realized_labels(cif_path, template, **kwargs)
-    )
+    requested = heavy_atom_template(template)
+    requested.RemoveAllConformers()
+    realized = mol_from_3d(ligand_from_cif(cif_path, template, **kwargs))
+    return compare(requested, realized)
 
 
 def rmsd_to_template(cif_path: str | Path, template: Chem.Mol, **kwargs) -> float:

@@ -245,22 +245,6 @@ def compare(requested: Chem.Mol, realized: Chem.Mol) -> StereoCheck:
                        len(req_bonds), changed_bonds)
 
 
-def check(requested: Labels, realized: Labels) -> StereoCheck:
-    """LEGACY: classify by comparing two label dicts key for key.
-
-    Kept only because `stereobench.structure` (merged from the mechanistic-arm
-    branch) still calls it. It trusts the caller to have put both dicts in the
-    same key space, which is the assumption `compare` exists to avoid -- see
-    the module docstring. Prefer `compare`.
-    """
-    n = len(requested)
-    if not requested or set(requested) != set(realized):
-        return StereoCheck("ambiguous", n, 0, requested, realized)
-    n_inverted = sum(1 for k, v in requested.items() if realized[k] != v)
-    status = "correct" if not n_inverted else "flipped" if n_inverted == n else "partial"
-    return StereoCheck(status, n, n_inverted, requested, realized)
-
-
 def same_stereochemistry(mol_a: Chem.Mol, mol_b: Chem.Mol) -> bool:
     """True iff the two mols are the same stereoisomer.
 

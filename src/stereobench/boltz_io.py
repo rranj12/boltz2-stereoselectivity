@@ -116,9 +116,58 @@ def _opt(data: dict, key: str) -> float | None:
     return float(data[key]) if key in data and data[key] is not None else None
 
 
-def find_affinity_json(out_dir: str | Path, name: str) -> Path:
-    """Locate affinity_<name>.json under a --out_dir."""
-    path = Path(out_dir) / "predictions" / name / f"affinity_{name}.json"
-    if not path.exists():
-        raise FileNotFoundError(path)
-    return path
+def affinity_json_candidates(out_root: str | Path, name: str) -> list[Path]:
+    """Every layout a run of this project can leave affinity_<name>.json in.
+
+    Boltz nests its own `boltz_results_<input stem>` directory inside whatever
+    `--out_dir` it is given, so `--out_dir` is NOT the directory that holds
+    `predictions/`. Omitting that level finds nothing, and finds it silently:
+    the caller sees zero predictions and an empty analysis rather than an error.
+
+    Three layouts occur in this project, and all three are in use:
+
+      1. a generated `run.sh` passes `--out_dir <root>/<run_name>`, per input;
+      2. `scripts/modal_pilot.py` passes one shared `--out_dir`;
+      3. a caller that already holds a `boltz_results_*` directory.
+    """
+    root = Path(out_root)
+    tail = Path("predictions") / name / f"affinity_{name}.json"
+    return [
+        root / name / f"boltz_results_{name}" / tail,
+        root / f"boltz_results_{name}" / tail,
+        root / tail,
+    ]
+
+
+def find_affinity_json(out_root: str | Path, name: str) -> Path:
+    """Locate affinity_<name>.json under `out_root`. Raises if absent."""
+    for path in affinity_json_candidates(out_root, name):
+        if path.exists():
+            return path
+    raise FileNotFoundError(
+        f"no affinity_{name}.json under {out_root} in any known layout"
+    )
+
+
+def find_structure_cif(out_root: str | Path, name: str, *, rank: int = 0) -> Path | None:
+    """The ranked predicted structure for one run, or None if absent.
+
+    Same layout problem as `affinity_json_candidates`, same three answers. The
+    affinity head scores its own coordinates, which Boltz never writes; this is
+    the ranked structure, which is the closest thing on disk to what was
+    scored. See the README's finding 2.
+    """
+    root = Path(out_root)
+    tail = Path("predictions") / name / f"{name}_model_{rank}.cif"
+    for base in (root / name / f"boltz_results_{name}", root / f"boltz_results_{name}", root):
+        if (base / tail).exists():
+            return base / tail
+    return None
+
+
+def read_affinity_pic50(out_root: str | Path, name: str) -> float | None:
+    """pIC50 for one run, or None when that run produced no output."""
+    for path in affinity_json_candidates(out_root, name):
+        if path.exists():
+            return parse_affinity(path).pic50
+    return None

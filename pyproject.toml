@@ -7,7 +7,7 @@ name = "stereobench"
 version = "0.1.0"
 description = "Does Boltz-2's affinity head respond to stereochemistry?"
 requires-python = ">=3.10"
-dependencies = ["rdkit", "pandas", "numpy"]
+dependencies = ["rdkit", "pandas", "numpy", "certifi"]
 
 [project.optional-dependencies]
 dev = ["pytest"]

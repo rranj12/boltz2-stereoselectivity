@@ -45,9 +45,18 @@ from stereobench.conformer import (
 LIGAND_CODE_PREFIX = "SB"
 
 
-def ligand_code(index: int) -> str:
-    """Five-character pseudo-CCD code, e.g. SB042."""
-    return f"{LIGAND_CODE_PREFIX}{index:03d}"
+def ligand_code(index: int, *, prefix: str = LIGAND_CODE_PREFIX) -> str:
+    """Five-character pseudo-CCD code, e.g. SB042.
+
+    `prefix` separates the code spaces of different builders. Substituted mols
+    are written into ONE shared cache directory (`~/.boltz/mols/`), keyed by
+    code and nothing else, so two builders using the same prefix overwrite each
+    other's molecules there. The run that loses still runs, against the wrong
+    ligand, and reports a perfectly ordinary-looking affinity.
+    """
+    if len(prefix) != 2:
+        raise ValueError(f"prefix must be 2 characters to keep codes at 5: {prefix!r}")
+    return f"{prefix}{index:03d}"
 
 
 def build_ccd_yaml(sequence: str, code: str, *, msa_path: str | None = None) -> str:
@@ -332,6 +341,9 @@ def main() -> None:
                         "replicate": replicate,
                         "boltz_seed": args.base_seed + replicate,
                         "ligand_code": code if args.mode == "crossover" else "",
+                        # The arm's own graph, needed to rebuild a template
+                        # when reading stereochemistry back off the prediction.
+                        "smiles": arm.smiles,
                         "graph_source": arm.graph_source,
                         "conformer_source": arm.conformer_source,
                         "is_crossed": arm.is_crossed,

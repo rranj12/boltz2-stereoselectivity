@@ -24,8 +24,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from stereobench.boltz_io import Affinity, parse_affinity
+from rdkit import Chem
+
+from stereobench.boltz_io import find_structure_cif, read_affinity_pic50
 from stereobench.metrics import Pair, noise_sigma, summarize
+from stereobench.stereo import mol_from_3d
+from stereobench.structure import ligand_from_cif, verify_prediction
 
 SYNTHETIC_MODES = ("flat", "conformer", "smiles", "noise_only")
 
@@ -53,13 +57,58 @@ def synthesize(manifest: pd.DataFrame, mode: str, sigma: float, seed: int) -> di
 
 
 def load_predictions(manifest: pd.DataFrame, out_dir: Path) -> dict:
-    """Read affinity_<name>.json for every run that produced one."""
+    """Read affinity_<name>.json for every run that produced one.
+
+    `out_dir` is the run script's OUT_ROOT. Boltz nests `boltz_results_<stem>`
+    inside each `--out_dir`, so the lookup goes through
+    `boltz_io.read_affinity_pic50` rather than assuming one fixed layout.
+    """
     predictions = {}
     for row in manifest.itertuples():
-        path = out_dir / "predictions" / row.run_name / f"affinity_{row.run_name}.json"
-        if path.exists():
-            predictions[row.run_name] = parse_affinity(path).pic50
+        pic50 = read_affinity_pic50(out_dir, row.run_name)
+        if pic50 is not None:
+            predictions[row.run_name] = pic50
     return predictions
+
+
+def load_stereo(manifest: pd.DataFrame, out_root: Path) -> pd.DataFrame:
+    """Read back what Boltz actually built, per run.
+
+    Adds two columns, and the project needs both:
+
+      realized_stereo   the requested-vs-realized verdict, which says whether
+                        this member came out as asked;
+      realized_smiles   canonical isomeric SMILES of the built stereoisomer,
+                        which is what `Pair.same_realized_stereochemistry`
+                        compares. The verdicts cannot stand in for it -- two
+                        `correct` members of an enantiomeric pair are mirror
+                        images, not a match.
+
+    A run with no structure on disk, or one whose ligand cannot be recovered
+    from it, is left `ambiguous` with an empty SMILES so that it is excluded
+    rather than scored. Reading stereochemistry back is best-effort by nature:
+    the CIF is a prediction, not an input.
+    """
+    verdicts, smiles_out = [], []
+    for row in manifest.itertuples():
+        verdict, realized = "ambiguous", ""
+        cif = find_structure_cif(out_root, row.run_name)
+        template = Chem.MolFromSmiles(row.smiles) if isinstance(row.smiles, str) else None
+        if cif is not None and template is not None:
+            try:
+                verdict = verify_prediction(cif, template).status
+                realized = Chem.MolToSmiles(
+                    mol_from_3d(ligand_from_cif(cif, template))
+                )
+            except (ValueError, RuntimeError):
+                verdict, realized = "ambiguous", ""
+        verdicts.append(verdict)
+        smiles_out.append(realized)
+
+    table = manifest.copy()
+    table["realized_stereo"] = verdicts
+    table["realized_smiles"] = smiles_out
+    return table
 
 
 def build_pairs(table: pd.DataFrame) -> list[Pair]:
@@ -85,6 +134,8 @@ def build_pairs(table: pd.DataFrame) -> list[Pair]:
                 pred_distomer=b.pred_pic50,
                 stereo_eutomer=getattr(a, "realized_stereo", "ambiguous"),
                 stereo_distomer=getattr(b, "realized_stereo", "ambiguous"),
+                realized_eutomer=getattr(a, "realized_smiles", ""),
+                realized_distomer=getattr(b, "realized_smiles", ""),
                 conformer_eutomer=a.conformer_source,
                 conformer_distomer=b.conformer_source,
             )
@@ -110,9 +161,16 @@ def crossover_effect(table: pd.DataFrame) -> dict:
                 # Same graph, conformer flipped.
                 "conformer_effect_a": by_arm["a_crossed"] - by_arm["a_native"],
                 "conformer_effect_b": by_arm["b_crossed"] - by_arm["b_native"],
-                # Same conformer, graph flipped. a_crossed and b_native share
-                # coordinates exactly, so this isolates the graph.
-                "graph_effect": by_arm["a_crossed"] - by_arm["b_native"],
+                # Same conformer, graph flipped -- the graph channel. Two such
+                # comparisons exist, one on each conformer, and both are taken:
+                # the conformer channel is already averaged over its two, so
+                # using one here would compare a two-sample mean against a
+                # one-sample one and bias the verdict by construction.
+                # Both are oriented graph a - graph b.
+                #   on conformer b: a_crossed and b_native share coordinates
+                #   on conformer a: a_native and b_crossed share coordinates
+                "graph_effect_on_b": by_arm["a_crossed"] - by_arm["b_native"],
+                "graph_effect_on_a": by_arm["a_native"] - by_arm["b_crossed"],
             }
         )
     if not rows:
@@ -122,10 +180,11 @@ def crossover_effect(table: pd.DataFrame) -> dict:
     conformer = pd.concat(
         [effects.conformer_effect_a, effects.conformer_effect_b]
     ).abs()
+    graph = pd.concat([effects.graph_effect_on_a, effects.graph_effect_on_b]).abs()
     return {
         "n_pairs": len(effects),
         "mean_abs_conformer_effect": float(conformer.mean()),
-        "mean_abs_graph_effect": float(effects.graph_effect.abs().mean()),
+        "mean_abs_graph_effect": float(graph.mean()),
     }
 
 
@@ -146,8 +205,15 @@ def main() -> None:
         predictions = synthesize(
             manifest, args.synthetic, args.synthetic_sigma, args.seed
         )
+        # No structures exist, so stereochemistry stays unread and every pair
+        # is excluded from the paired metrics. The crossover arm below does not
+        # depend on it, and that is what the synthetic modes exercise.
+        manifest = manifest.assign(realized_stereo="ambiguous", realized_smiles="")
     else:
         predictions = load_predictions(manifest, args.out_dir)
+        manifest = load_stereo(manifest, args.out_dir)
+        read = int((manifest.realized_stereo != "ambiguous").sum())
+        print(f"structures read back  : {read} of {len(manifest)}")
 
     table = manifest.copy()
     table["pred_pic50"] = table.run_name.map(predictions)
@@ -168,7 +234,14 @@ def main() -> None:
         for _, group in table.groupby(["pair_id", "arm_id"])
         if len(group) >= 2
     ]
-    sigma = float(pd.Series(sigmas).mean()) if sigmas else 0.0
+    if not sigmas:
+        raise SystemExit(
+            "no input group has 2+ replicates, so there is no noise floor. Sigma is "
+            "undefined here, NOT zero: a zero floor would make every difference "
+            "below read as significant. Run with --replicates > 1, or measure the "
+            "floor first with scripts/build_noise_floor.py + read_noise_floor.py."
+        )
+    sigma = float(pd.Series(sigmas).mean())
     threshold = 2 * sigma
 
     print(f"\nnoise floor sigma : {sigma:.3f} pAct  (from {len(sigmas)} input groups)")
