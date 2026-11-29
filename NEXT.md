@@ -10,6 +10,16 @@ substitution reaches Boltz with no fork required, verified against a real
 install. The pair set is in hand: 261 pairs, all 261 of which now build a
 crossover. Nothing has been run through Boltz itself.
 
+Read the README's *Why reflection, and not the enantiomer pairs, carries the
+result* before planning any run. The short version: the reflection crossover is
+the primary evidence and the experimental pairs are corroboration, because no
+ordinary enantiomer pair can ever reach `pose_channel_isolated` -- its two
+members always differ in reference conformer as well as in graph, so a paired
+delta has two live explanations and the pair contains nothing that separates
+them. That is a property of the comparison, not of the curation, so more pairs
+do not fix it. This is why the noise floor and the crossover come before the
+chemistry arm in the run order below.
+
 The Boltz install used for verification lives in this session's scratchpad
 under `/private/tmp`, which is cleared on reboot. Reinstall it somewhere
 durable before relying on it.

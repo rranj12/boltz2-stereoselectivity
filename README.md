@@ -5,7 +5,9 @@
 Enantiomers are the cleanest possible probe of a structure-based affinity model.
 Identical atoms, identical bonds, identical formula, identical 2D graph, but mirror-image
 geometry. Experimentally, one enantiomer frequently binds far more tightly than the other.
-If Boltz-2 assigns them the same affinity, the head is reading chemistry and not shape.
+If Boltz-2 assigns them the same affinity, the head is reading chemistry and not shape. That is the premise the project began with; *Why reflection, and not the
+enantiomer pairs, carries the result* below revises it, and the revision is the main
+methodological claim here.
 
 There is a second, already-documented failure to attach this to: Boltz-2 often generates the
 wrong enantiomer from a stereo-specified SMILES. That allows the paired question — *when the
@@ -122,10 +124,62 @@ IC50 variance can exceed the stereochemical effect. Censored values (`>`, `<`) a
 they are the likeliest source of the implausible fold-differences reported in archive-scale
 chirality datasets.
 
+### Why reflection, and not the enantiomer pairs, carries the result
+
+The opening framing of this README is the one the project started with: enantiomer pairs are
+the cleanest probe. Building the pair set changed that assessment, and the honest statement of
+where the evidence now sits is this — **the reflection crossover is the primary result and the
+enantiomer pairs are the secondary one.** Three reasons, in increasing order of how hard they
+are to engineer around.
+
+**The experimental ground truth is soft.** `pilot.csv` pairs share an `assay_chembl_id`, which
+is a strong constraint and not a sufficient one: one assay id does not guarantee one protocol,
+one lab or one compound batch. Curating the set surfaced three separate bugs — a near-zero arm
+sampled at its tier ceiling, an assay-selection rule that preferred whichever assay most
+flattered the hypothesis, and transient empty ChEMBL pages that silently shrank the set — and
+every one of them produced a plausible-looking number rather than an error. They were caught.
+The reasonable prior is that measurement noise of the same order survives in the published
+values themselves, and nothing downstream can separate it from signal.
+
+**The comparison is structurally confounded, by construction.** Boltz embeds a reference
+conformer from each member's own SMILES, so the two members of any enantiomer pair *always*
+differ in reference geometry as well as in graph. Every ordinary pair therefore lands in
+`geometry_differs` or `confounded_by_conformer` and **no ordinary pair can ever reach
+`pose_channel_isolated`** (see the conditional-state table above). A Δ between two enantiomers
+has at least two live explanations and the pair itself contains no information that separates
+them. This is not a curation problem; more or better pairs do not fix it.
+
+**The realized stereochemistry may not be the requested one.** Boltz-2 is documented to generate
+the wrong enantiomer from a stereo-specified SMILES often enough to matter, so for some fraction
+of pairs the quantity actually being compared is not the quantity named.
+
+Reflection has none of these properties. Negating one Cartesian axis of a single conformer
+preserves every interatomic distance *exactly*, so `embed_atompair_ref_dist` is bit-identical
+and only `embed_atompair_ref_pos` — one `LinearNoBias(3, atom_z)` — sees any change. All four
+arms descend from one embedding, so they cannot drift into different torsional minima. The
+inputs are substituted rather than re-embedded, so ETKDG's unseeded randomness is removed
+rather than averaged over. And the whole arm needs no experimental measurement at all, so none
+of the three weaknesses above can reach it. A response is attributable to one layer; a null is
+a real null.
+
+**One technical point, because getting it backwards is silent and fatal.** The operation must be
+a reflection through a *plane* — negate exactly one coordinate, determinant −1. Negating two
+coordinates is a 180° rotation about an axis, determinant +1, which preserves handedness and
+would make the entire crossover a no-op that looks like a clean negative result.
+`reflect_coords` negates one axis and rejects any other argument; `center_random_augmentation`,
+the only transform Boltz applies afterwards, is drawn from SO(3) and so cannot undo it.
+
+**What reflection cannot do, and what the pairs are still for.** The crossover measures whether
+the affinity head is *sensitive* to stereochemistry and by which channel. It cannot say whether
+the head is *correct*, because it has no notion of which enantiomer actually binds better — both
+crossed arms are chemically impossible inputs. Only the experimental pairs connect a prediction
+to reality. So they stay in the design, demoted from headline to corroboration: the crossover
+establishes the mechanism, the pairs test whether the mechanism produces the right answer on
+molecules where the answer is known.
+
 ### The crossover arm
 
-Finding 1 forces a third arm, and it is mechanistic rather than chemical: it uses no
-experimental measurement at all. `conformer.build_crossover` produces the 2×2 of molecular
+The crossover is mechanistic rather than chemical: it uses no experimental measurement at all. `conformer.build_crossover` produces the 2×2 of molecular
 graph against reference-conformer handedness.
 
 |  | conformer R | conformer S |
