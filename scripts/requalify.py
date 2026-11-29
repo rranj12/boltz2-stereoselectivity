@@ -26,7 +26,7 @@ from stereobench.boltz_io import (
     affinity_atom_count,
 )
 from stereobench.chembl import fetch_activities, fetch_smiles, find_shared_assay
-from stereobench.curate import looks_like_a_cutoff, pact_from_nm
+from stereobench.curate import looks_like_a_cutoff, measured_groups, pact_from_nm
 from stereobench.stereo import classify_pair
 
 
@@ -192,11 +192,7 @@ def main() -> None:
     if not pairs.empty:
         # Regroup on the measured delta: the archive's tier came from a mean
         # across assays, and a same-assay delta can land elsewhere entirely.
-        pairs["measured_group"] = pd.cut(
-            pairs.delta_pact,
-            [-0.01, 0.3, 1.0, 99],
-            labels=["near_zero", "middle", "tail"],
-        )
+        pairs["measured_group"] = measured_groups(pairs.delta_pact)
         print(pairs.measured_group.value_counts().to_string())
         print(f"\ndelta_pact: median {pairs.delta_pact.median():.2f}, "
               f"max {pairs.delta_pact.max():.2f}")

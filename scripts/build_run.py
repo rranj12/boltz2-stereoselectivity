@@ -33,6 +33,7 @@ from pathlib import Path
 import pandas as pd
 
 from stereobench.boltz_io import build_yaml
+from stereobench.curate import MEASURED_GROUP_LABELS, measured_groups
 from stereobench.conformer import (
     build_crossover,
     build_reference_conformer,
@@ -127,6 +128,83 @@ def write_run_script(manifest: pd.DataFrame, path: Path, *, out_root: Path,
     path.chmod(0o755)
 
 
+
+# Tail first, so a truncated sample leads with the pairs whose experimental
+# signal is largest rather than with the controls.
+STRATUM_ORDER = ["tail", "near_zero", "middle"]
+
+
+def stratified_take(pairs: pd.DataFrame, n: int) -> pd.DataFrame:
+    """Take `n` pairs spread across the measured-delta bands, in rank order.
+
+    `head(n)` looks like a neutral sample and is not. The frame arrives sorted
+    by group, so a small head() lands entirely inside whichever band sorts
+    first -- the built pilot was five near-zero pairs for exactly this reason,
+    and nothing in the output said so.
+
+    That is harmless for the crossover itself, which holds the graph fixed and
+    varies only the conformer, so a pair's experimental delta does not enter
+    the comparison. It is not harmless for anything that reads the same
+    outputs for chemistry: a sample with no tail pairs in it cannot show a
+    chemical effect, and the absence would read as a null.
+
+    Round-robins the bands so the sample degrades gracefully: any prefix is
+    still spread, and a band that runs out is skipped rather than leaving a
+    hole. Order within a band is preserved, so the caller's ranking still
+    decides which pairs are taken.
+    """
+    if n <= 0 or pairs.empty:
+        return pairs.head(0)
+
+    banded = pairs.assign(_stratum=measured_groups(pairs.delta_pact))
+    queues = [
+        list(banded[banded._stratum == label].index)
+        for label in STRATUM_ORDER
+        if label in set(MEASURED_GROUP_LABELS)
+    ]
+
+    picked: list = []
+    while len(picked) < n and any(queues):
+        for queue in queues:
+            if not queue:
+                continue
+            picked.append(queue.pop(0))
+            if len(picked) == n:
+                break
+
+    return pairs.loc[picked]
+
+
+
+def select_pairs(
+    pairs: pd.DataFrame,
+    sequences: dict,
+    *,
+    max_pairs: int,
+    max_chain_length: int,
+    stratify: bool = True,
+) -> pd.DataFrame:
+    """The pairs a run will use: has a sequence, short enough, then sampled.
+
+    Shared with `fetch_msas.py` on purpose. Deciding "which targets matter" in
+    two places has gone wrong twice already -- once when the two disagreed on
+    the chain-length cap, and again when stratified sampling changed which
+    targets were chosen but the MSA fetch still walked the pair set in order.
+    Both failures look the same from outside: a cached alignment that is never
+    used and a needed one that is missing, whereupon the run quietly falls back
+    to --use_msa_server for part of the set and the arms of a pair can be
+    conditioned on different alignments.
+    """
+    have_sequence = pairs[pairs.target_chembl_id.isin(sequences)]
+    short_enough = have_sequence[
+        have_sequence.target_chembl_id.map(lambda t: len(sequences[t]))
+        <= max_chain_length
+    ]
+    if stratify:
+        return stratified_take(short_enough, max_pairs)
+    return short_enough.head(max_pairs)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pairs", default="data/pairs/pilot.csv", type=Path)
@@ -144,6 +222,14 @@ def main() -> None:
         "it the YAMLs carry no msa: line and Boltz regenerates one per input "
         "file, which lets the arms of a pair differ in their alignment.",
     )
+    ap.add_argument(
+        "--no-stratify",
+        dest="stratify",
+        action="store_false",
+        help="take the first --max-pairs rows instead of spreading them across "
+        "the measured-delta bands. The frame is sorted by group, so this "
+        "generally returns pairs from one band only.",
+    )
     ap.add_argument("--base-seed", type=int, default=1000)
     ap.add_argument(
         "--max-chain-length",
@@ -160,17 +246,30 @@ def main() -> None:
 
     have_sequence = pairs[pairs.target_chembl_id.isin(sequences)]
     skipped = len(pairs) - len(have_sequence)
-
     short_enough = have_sequence[
         have_sequence.target_chembl_id.map(lambda t: len(sequences[t]))
         <= args.max_chain_length
     ]
-    usable = short_enough.head(args.max_pairs)
+    usable = select_pairs(
+        pairs,
+        sequences,
+        max_pairs=args.max_pairs,
+        max_chain_length=args.max_chain_length,
+        stratify=args.stratify,
+    )
+
+    taken = measured_groups(usable.delta_pact).value_counts().to_dict() if len(usable) else {}
     print(
         f"pairs with a sequence: {len(have_sequence)} (skipped {skipped} without one)\n"
         f"  under {args.max_chain_length} residues: {len(short_enough)}\n"
-        f"  taking: {len(usable)}"
+        f"  taking: {len(usable)}  by measured delta: {taken}"
     )
+    if len(usable) and sum(1 for v in taken.values() if v) == 1:
+        print(
+            "  NOTE: every pair taken is in one band, so these outputs cannot\n"
+            "        show a chemical effect. Fine for the crossover, which does\n"
+            "        not use the experimental delta; not fine for anything else."
+        )
 
     def msa_for(target_chembl_id: str) -> str | None:
         """The cached MSA path for a target, or None to fall back to the server."""

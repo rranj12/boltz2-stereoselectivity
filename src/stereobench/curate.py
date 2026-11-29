@@ -53,6 +53,23 @@ def pact_from_nm(value_nm: float) -> float:
     return 9.0 - math.log10(value_nm)
 
 
+# Bands on the MEASURED same-assay delta, in pAct. These are not the archive's
+# tiers: a StereoAtlas classification comes from a mean across assays, and the
+# same-assay delta frequently lands in a different band. Anything that groups
+# pairs for reporting or for sampling must use these, and must use this one
+# definition -- two copies of the edges silently drift apart, and then the
+# stratified sample no longer matches the table it is reported against.
+MEASURED_GROUP_EDGES = [-0.01, 0.3, 1.0, 99.0]
+MEASURED_GROUP_LABELS = ["near_zero", "middle", "tail"]
+
+
+def measured_groups(delta_pact: "pd.Series") -> "pd.Series":
+    """Band each pair by its measured delta. Returns an ordered categorical."""
+    return pd.cut(
+        delta_pact, MEASURED_GROUP_EDGES, labels=MEASURED_GROUP_LABELS
+    )
+
+
 def plausible_value(value: float) -> bool:
     return (
         value is not None

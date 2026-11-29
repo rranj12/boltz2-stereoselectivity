@@ -45,6 +45,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from build_run import select_pairs
+
 
 def msa_filename(target_chembl_id: str) -> str:
     return f"{target_chembl_id}.csv"
@@ -67,6 +69,18 @@ def main() -> None:
         default=8,
         help="the MSA server is a free academic service; take only what the "
         "run needs rather than the whole pair set",
+    )
+    ap.add_argument(
+        "--max-pairs",
+        type=int,
+        default=12,
+        help="must match build_run.py's value: this fetches alignments for the "
+        "targets that selection reaches",
+    )
+    ap.add_argument(
+        "--no-stratify", dest="stratify", action="store_false",
+        help="must match build_run.py; stratification changes which targets "
+        "are selected and therefore which alignments are needed",
     )
     ap.add_argument("--host-url", default="https://api.colabfold.com")
     ap.add_argument(
@@ -93,21 +107,36 @@ def main() -> None:
     sequences = json.loads(args.sequences.read_text())
     pairs = pd.read_csv(args.pairs)
 
-    # Order by the pair set so the targets we fetch are the ones the pilot run
-    # will actually use, not an arbitrary slice of 150.
+    # Ask build_run which pairs the run will use, rather than re-deriving it.
+    # These must agree exactly: a target fetched but unused costs the MSA
+    # server a query for nothing, and a target used but unfetched sends that
+    # input to --use_msa_server, which is the failure the cache exists to
+    # prevent and which no output reports.
+    selected = select_pairs(
+        pairs,
+        sequences,
+        max_pairs=args.max_pairs,
+        max_chain_length=args.max_chain_length,
+        stratify=args.stratify,
+    )
     ordered, seen = [], set()
-    for target in pairs.target_chembl_id:
-        if (
-            target in sequences
-            and target not in seen
-            and len(sequences[target]) <= args.max_chain_length
-        ):
+    for target in selected.target_chembl_id:
+        if target not in seen:
             seen.add(target)
             ordered.append(target)
     wanted = ordered[: args.max_targets]
 
     args.out.mkdir(parents=True, exist_ok=True)
-    print(f"{len(ordered)} targets have a sequence; fetching {len(wanted)}")
+    print(
+        f"{len(selected)} pairs selected over {len(ordered)} distinct targets; "
+        f"fetching {len(wanted)}"
+    )
+    if len(wanted) < len(ordered):
+        print(
+            f"  WARNING: --max-targets {args.max_targets} is below the "
+            f"{len(ordered)} the run needs, so some inputs will fall back to "
+            "--use_msa_server"
+        )
 
     written, skipped = 0, 0
     for i, target in enumerate(wanted, 1):

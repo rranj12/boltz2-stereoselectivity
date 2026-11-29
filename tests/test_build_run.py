@@ -86,3 +86,133 @@ def test_ccd_yaml_requests_affinity_for_the_ligand():
     yaml = build_ccd_yaml("MKT", "SB001")
     assert "ccd: SB001" in yaml
     assert "binder: B" in yaml
+
+
+# --- stratified pair selection -------------------------------------------
+
+def _pairs(deltas):
+    """A frame shaped like the one build_run selects from, sorted by band.
+
+    Sorted deliberately: the real frame arrives grouped, which is what made
+    head() degenerate.
+    """
+    import pandas as pd
+    rows = [
+        {"pair_id": f"p{i}", "delta_pact": d}
+        for i, d in enumerate(sorted(deltas))
+    ]
+    return pd.DataFrame(rows)
+
+
+def test_head_would_take_one_band_and_stratified_take_does_not():
+    """The bug this exists to prevent, asserted directly."""
+    from build_run import stratified_take
+    from stereobench.curate import measured_groups
+
+    frame = _pairs([0.0, 0.01, 0.05, 0.1, 0.2, 0.5, 0.6, 2.0, 3.0, 4.0])
+
+    naive = measured_groups(frame.head(5).delta_pact)
+    assert set(naive.dropna()) == {"near_zero"}, "fixture no longer reproduces the bug"
+
+    spread = measured_groups(stratified_take(frame, 5).delta_pact)
+    assert set(spread.dropna()) == {"near_zero", "middle", "tail"}
+
+
+def test_stratified_take_leads_with_the_tail():
+    from build_run import stratified_take
+    from stereobench.curate import measured_groups
+
+    frame = _pairs([0.0, 0.01, 0.5, 2.0, 3.0])
+    first = measured_groups(stratified_take(frame, 3).delta_pact).iloc[0]
+    assert first == "tail"
+
+
+def test_stratified_take_preserves_order_within_a_band():
+    from build_run import stratified_take
+
+    frame = _pairs([2.0, 3.0, 4.0])  # all tail, already rank-ordered
+    assert list(stratified_take(frame, 3).delta_pact) == [2.0, 3.0, 4.0]
+
+
+def test_stratified_take_skips_an_exhausted_band_rather_than_short_changing():
+    """One tail pair available, five requested: fill from the others."""
+    from build_run import stratified_take
+
+    frame = _pairs([0.0, 0.01, 0.02, 0.5, 0.6, 3.0])
+    assert len(stratified_take(frame, 5)) == 5
+
+
+def test_stratified_take_never_returns_more_than_asked_or_available():
+    from build_run import stratified_take
+
+    frame = _pairs([0.0, 0.5, 3.0])
+    assert len(stratified_take(frame, 99)) == 3
+    assert len(stratified_take(frame, 0)) == 0
+
+
+def test_every_prefix_of_a_stratified_take_is_still_spread():
+    """Degrades gracefully: truncating the sample does not un-stratify it."""
+    from build_run import stratified_take
+    from stereobench.curate import measured_groups
+
+    frame = _pairs([0.0, 0.01, 0.02, 0.5, 0.6, 2.0, 3.0, 4.0])
+    taken = stratified_take(frame, 6)
+    for k in (3, 4, 5, 6):
+        bands = set(measured_groups(taken.head(k).delta_pact).dropna())
+        assert len(bands) >= 2, f"prefix of {k} collapsed to {bands}"
+
+
+# --- the two scripts must agree on which targets matter -------------------
+
+def test_fetch_msas_uses_build_runs_selection_and_does_not_reimplement_it():
+    """A regression guard with history: this disagreement has broken twice.
+
+    Once on the chain-length cap and once on stratification. Both times the
+    symptom was identical and silent -- an alignment cached for a target the
+    run never uses, and a missing one for a target it does, whereupon those
+    inputs fall back to --use_msa_server and the arms of a pair can be
+    conditioned on different alignments. Identity, not equality: the point is
+    that there is exactly one implementation.
+    """
+    import build_run
+    import fetch_msas
+
+    assert fetch_msas.select_pairs is build_run.select_pairs
+
+
+def test_select_pairs_drops_targets_without_a_sequence_or_over_the_cap():
+    import pandas as pd
+    from build_run import select_pairs
+
+    pairs = pd.DataFrame(
+        [
+            {"pair_id": "keep", "target_chembl_id": "T_SHORT", "delta_pact": 3.0},
+            {"pair_id": "long", "target_chembl_id": "T_LONG", "delta_pact": 3.0},
+            {"pair_id": "noseq", "target_chembl_id": "T_MISSING", "delta_pact": 3.0},
+        ]
+    )
+    sequences = {"T_SHORT": "A" * 100, "T_LONG": "A" * 5000}
+
+    got = select_pairs(pairs, sequences, max_pairs=10, max_chain_length=700)
+    assert list(got.pair_id) == ["keep"]
+
+
+def test_select_pairs_stratifies_by_default_and_can_be_turned_off():
+    import pandas as pd
+    from build_run import select_pairs
+    from stereobench.curate import measured_groups
+
+    pairs = pd.DataFrame(
+        [{"pair_id": f"p{i}", "target_chembl_id": "T", "delta_pact": d}
+         for i, d in enumerate([0.0, 0.01, 0.02, 0.03, 0.5, 3.0])]
+    )
+    sequences = {"T": "A" * 100}
+    kw = dict(max_pairs=3, max_chain_length=700)
+
+    spread = measured_groups(select_pairs(pairs, sequences, **kw).delta_pact)
+    assert len(set(spread.dropna())) == 3
+
+    naive = measured_groups(
+        select_pairs(pairs, sequences, stratify=False, **kw).delta_pact
+    )
+    assert set(naive.dropna()) == {"near_zero"}
