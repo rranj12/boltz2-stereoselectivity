@@ -149,3 +149,22 @@ def test_a_yaml_without_an_msa_is_unchanged():
 
     local = build_yaml("MKT", "C[C@H](O)C(=O)O")
     assert rewrite_msa_path(local, "/data/msa/T1.csv") == local
+
+
+def test_a_code_with_no_mol_behind_it_is_caught():
+    """Boltz would fall through to the CCD dictionary and score another molecule."""
+    from preflight import missing_substituted_codes
+
+    assert missing_substituted_codes(["SB000", "SB001"], ["SB000"]) == {"SB001"}
+
+
+def test_native_arms_carry_no_code_and_are_not_flagged():
+    from preflight import missing_substituted_codes
+
+    assert missing_substituted_codes(["", "nan", None], []) == set()
+
+
+def test_every_code_present_is_clean():
+    from preflight import missing_substituted_codes
+
+    assert missing_substituted_codes(["NF000"], ["NF000", "NF001"]) == set()

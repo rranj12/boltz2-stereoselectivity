@@ -110,6 +110,11 @@ def predict_run(case: dict) -> dict:
         "--no_kernels",
         "--override",
     ]
+    # Only when the manifest carried no cached alignment, and the caller opted
+    # in locally. Without the flag the YAML has no msa at all and Boltz would
+    # run single-sequence, which is a different model input, not a slower one.
+    if case.get("use_msa_server"):
+        cmd.append("--use_msa_server")
     started = time.monotonic()
     try:
         with (root / "run.log").open("w") as log:
@@ -147,17 +152,45 @@ def main(
     mols: str = "",
     msa_dir: str = "",
     limit: int = 0,
+    allow_msa_server: bool = False,
 ):
     import csv
+
+    from preflight import missing_substituted_codes
+    from stereobench.boltz_io import rewrite_msa_path
 
     rows = list(csv.DictReader(Path(manifest).open()))
     if limit:
         rows = rows[:limit]
 
-    uploads = []
-    if mols:
-        for pkl in sorted(Path(mols).glob("*.pkl")):
-            uploads.append((pkl, f"{MOLS.removeprefix('/data/')}/{pkl.name}"))
+    # A substituted arm names its ligand by code. With no pickle behind it,
+    # Boltz falls through to the canonical CCD dictionary and can score a
+    # different molecule -- preflight.py catches this for a local cache, and
+    # nothing caught it for the volume.
+    pickles = sorted(Path(mols).glob("*.pkl")) if mols else []
+    absent = missing_substituted_codes(
+        (row.get("ligand_code", "") for row in rows), (p.stem for p in pickles)
+    )
+    if absent:
+        raise SystemExit(
+            f"{len(absent)} ligand code(s) have no .pkl to upload: "
+            f"{', '.join(sorted(absent))}\nPass --mols pointing at the run's "
+            "mols/ directory; without it these arms would silently run against "
+            "whatever the CCD dictionary resolves those codes to."
+        )
+
+    # Both members of a pair carry the identical protein, so an arm that falls
+    # back to the MSA server introduces a difference that is not stereochemical.
+    without_msa = [row["run_name"] for row in rows if not (row.get("msa") or "")]
+    if without_msa and not allow_msa_server:
+        raise SystemExit(
+            f"{len(without_msa)} input(s) carry no cached MSA, e.g. "
+            f"{without_msa[0]}.\nRun scripts/fetch_msas.py and rebuild with "
+            "--msa-dir, or pass --allow-msa-server to let Boltz call the "
+            "server per input (arms of one pair may then differ by MSA)."
+        )
+
+    uploads = [(pkl, f"{MOLS.removeprefix('/data/')}/{pkl.name}") for pkl in pickles]
     if msa_dir:
         for alignment in sorted(Path(msa_dir).glob("*.csv")):
             uploads.append(
@@ -169,8 +202,6 @@ def main(
                 batch.put_file(local, remote)
         print(f"uploaded {len(uploads)} file(s) to the volume")
 
-    from stereobench.boltz_io import rewrite_msa_path
-
     cases = []
     for row in rows:
         local_msa = row.get("msa") or ""
@@ -179,6 +210,7 @@ def main(
                 "run_name": row["run_name"],
                 "boltz_seed": int(row["boltz_seed"]),
                 "smiles": row["smiles"],
+                "use_msa_server": not local_msa,
                 "yaml": rewrite_msa_path(
                     Path(row["yaml"]).read_text(),
                     f"{MSA}/{Path(local_msa).name}" if local_msa else None,

@@ -107,6 +107,25 @@ def check_msas(manifest: pd.DataFrame) -> None:
         report("pass", "msa", f"{len(set(declared))} cached alignments, shared across arms")
 
 
+def missing_substituted_codes(codes, available) -> set[str]:
+    """Codes with no mol available, ignoring blanks (native arms carry none).
+
+    Absence is not a plain missing-file error at run time. Boltz resolves a
+    `ccd:` code against its canonical CCD dictionary BEFORE falling back to the
+    cache, so a code with nothing behind it can match a real entry and score a
+    different molecule, reporting an ordinary-looking affinity. Anything that
+    ships substituted mols somewhere -- a local cache or a remote volume --
+    has to check this before spending GPU time.
+    """
+    blank = {"", "nan", "none"}
+    wanted = {
+        str(code)
+        for code in codes
+        if code is not None and str(code).strip().lower() not in blank
+    }
+    return wanted - {str(name) for name in available}
+
+
 def check_mols_installed(manifest: pd.DataFrame, cache: Path, run_dir: Path) -> None:
     codes = {c for c in manifest.ligand_code.astype(str) if c}
     if not codes:
