@@ -48,6 +48,22 @@ def load_predictions(manifest: pd.DataFrame, out_root: Path) -> pd.DataFrame:
     return table.dropna(subset=["pred_pic50"])
 
 
+def load_predictions_csv(manifest: pd.DataFrame, path: Path) -> pd.DataFrame:
+    """Take predictions from a results table instead of a local run directory.
+
+    `scripts/modal_mechanistic.py` writes that table, so a run executed on
+    Modal is read by exactly this code rather than by a second implementation.
+    """
+    results = pd.read_csv(path)
+    missing = {"run_name", "pred_pic50"} - set(results.columns)
+    if missing:
+        raise SystemExit(f"{path} is missing column(s): {', '.join(sorted(missing))}")
+    merged = manifest.merge(
+        results[["run_name", "pred_pic50"]], on="run_name", how="left"
+    )
+    return merged.dropna(subset=["pred_pic50"])
+
+
 def sigma_table(table: pd.DataFrame) -> pd.DataFrame:
     """One row per (ligand_index, arm): replicate count, sigma, spread.
 
@@ -87,16 +103,27 @@ def main() -> None:
         help="the run script's OUT_ROOT, not a boltz --out_dir",
     )
     ap.add_argument("--table", default="runs/noise_floor/sigma.csv", type=Path)
+    ap.add_argument(
+        "--predictions",
+        type=Path,
+        default=None,
+        help="results CSV from modal_mechanistic.py, instead of --out-root",
+    )
     args = ap.parse_args()
 
     manifest = pd.read_csv(args.manifest)
-    table = load_predictions(manifest, args.out_root)
+    if args.predictions:
+        table = load_predictions_csv(manifest, args.predictions)
+        source = args.predictions
+    else:
+        table = load_predictions(manifest, args.out_root)
+        source = args.out_root
     missing = len(manifest) - len(table)
     print(f"predictions found : {len(table)} of {len(manifest)} (missing {missing})")
     if table.empty:
         raise SystemExit(
-            f"no predictions under {args.out_root} -- has run.sh been run, and is "
-            "--out-root its OUT_ROOT?"
+            f"no predictions from {source} -- has the run finished, and is this "
+            "the run script's OUT_ROOT (or the results CSV)?"
         )
 
     sigmas = sigma_table(table)

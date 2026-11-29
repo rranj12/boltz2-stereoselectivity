@@ -193,6 +193,12 @@ def main() -> None:
     ap.add_argument("--manifest", default="runs/pilot/manifest.csv", type=Path)
     ap.add_argument("--out-dir", default="runs/pilot/out", type=Path)
     ap.add_argument("--table", default="runs/pilot/pilot_table.csv", type=Path)
+    ap.add_argument(
+        "--predictions",
+        type=Path,
+        default=None,
+        help="results CSV from modal_mechanistic.py, instead of --out-dir",
+    )
     ap.add_argument("--synthetic", choices=SYNTHETIC_MODES)
     ap.add_argument("--synthetic-sigma", type=float, default=0.15)
     ap.add_argument("--seed", type=int, default=0)
@@ -209,6 +215,19 @@ def main() -> None:
         # is excluded from the paired metrics. The crossover arm below does not
         # depend on it, and that is what the synthetic modes exercise.
         manifest = manifest.assign(realized_stereo="ambiguous", realized_smiles="")
+    elif args.predictions:
+        # A Modal run already carries Checkpoint 3 verdicts, read off the
+        # coordinates the affinity head was handed. Those are strictly better
+        # than re-reading the CIF, which is only the ranked structure.
+        results = pd.read_csv(args.predictions).set_index("run_name")
+        predictions = results.pred_pic50.to_dict()
+        for column, default in (("realized_stereo", "ambiguous"), ("realized_smiles", "")):
+            mapped = manifest.run_name.map(results[column]) if column in results else None
+            manifest = manifest.assign(
+                **{column: default if mapped is None else mapped.fillna(default)}
+            )
+        read = int((manifest.realized_stereo != "ambiguous").sum())
+        print(f"checkpoint 3 verdicts : {read} of {len(manifest)}")
     else:
         predictions = load_predictions(manifest, args.out_dir)
         manifest = load_stereo(manifest, args.out_dir)

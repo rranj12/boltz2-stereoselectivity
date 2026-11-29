@@ -121,3 +121,31 @@ def test_affinity_is_also_found_under_a_shared_out_dir(tmp_path):
 
 def test_a_missing_structure_reads_as_absent_not_as_an_error(tmp_path):
     assert find_structure_cif(tmp_path, "nf0__native__r0") is None
+
+
+def test_msa_path_is_repointed_for_a_remote_container():
+    """Only the msa line changes; the rest of the input stays byte-identical."""
+    from stereobench.boltz_io import build_yaml, rewrite_msa_path
+
+    local = build_yaml("MKT", "C[C@H](O)C(=O)O", msa_path="/home/me/data/msa/T1.csv")
+    remote = rewrite_msa_path(local, "/data/msa/T1.csv")
+
+    assert "msa: /data/msa/T1.csv" in remote
+    assert "/home/me" not in remote
+    assert [l for l in local.splitlines() if "msa:" not in l] == [
+        l for l in remote.splitlines() if "msa:" not in l
+    ]
+
+
+def test_dropping_the_msa_line_means_the_caller_wants_the_server():
+    from stereobench.boltz_io import build_yaml, rewrite_msa_path
+
+    local = build_yaml("MKT", "C[C@H](O)C(=O)O", msa_path="/local/T1.csv")
+    assert "msa:" not in rewrite_msa_path(local, None)
+
+
+def test_a_yaml_without_an_msa_is_unchanged():
+    from stereobench.boltz_io import build_yaml, rewrite_msa_path
+
+    local = build_yaml("MKT", "C[C@H](O)C(=O)O")
+    assert rewrite_msa_path(local, "/data/msa/T1.csv") == local

@@ -116,6 +116,28 @@ def _opt(data: dict, key: str) -> float | None:
     return float(data[key]) if key in data and data[key] is not None else None
 
 
+def rewrite_msa_path(yaml_text: str, msa_path: str | None) -> str:
+    """Repoint a YAML's `msa:` at another location, or drop it entirely.
+
+    A manifest records the MSA path on the machine that built it, which does
+    not exist inside a remote container. Rewriting the one line keeps the rest
+    of the input byte-identical to what was generated and reviewed locally --
+    regenerating it would quietly allow any other difference in as well.
+
+    `None` removes the line, which means the caller intends --use_msa_server.
+    """
+    lines = []
+    for line in yaml_text.splitlines():
+        if line.strip().startswith("msa:"):
+            if msa_path is None:
+                continue
+            indent = line[: len(line) - len(line.lstrip())]
+            lines.append(f"{indent}msa: {msa_path}")
+        else:
+            lines.append(line)
+    return "\n".join(lines) + "\n"
+
+
 def affinity_json_candidates(out_root: str | Path, name: str) -> list[Path]:
     """Every layout a run of this project can leave affinity_<name>.json in.
 
