@@ -47,9 +47,37 @@ real data either.
 
 ## Run order when you have a GPU
 
+Starting from a fresh clone, note what git does **not** carry: `runs/` and
+`data/msa/` are both gitignored, because both are derived. `data/pairs/pilot.csv`
+and `data/pairs/target_sequences.json` ARE tracked, so nothing below needs the
+StereoAtlas archive or a second ChEMBL pass -- the inputs regenerate from those
+two files.
+
+### Setup, once
+
+```bash
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e '.[dev]'
+```
+
 ```bash
 .venv/bin/python -m pytest -q
 ```
+
+Boltz is a separate install in its own environment; this package shells out to
+the `boltz predict` CLI and never imports it. Below, `/path/to/boltz-venv` is
+that environment.
+
+Fetch the alignments **before building any run.** Every build step below reads
+`data/msa/`, and on a fresh clone it is empty -- a build run against an empty
+cache silently falls back to `--use_msa_server`, which is the one thing the
+cache exists to prevent, because it lets the arms of a pair be conditioned on
+different alignments.
+
+```bash
+PYTHONPATH=src /path/to/boltz-venv/bin/python scripts/fetch_msas.py --max-targets 8
+```
+
+Then confirm the substitution route and the environment:
 
 ```bash
 PYTHONPATH=src /path/to/boltz-venv/bin/python scripts/verify_substitution.py
@@ -59,35 +87,41 @@ PYTHONPATH=src /path/to/boltz-venv/bin/python scripts/verify_substitution.py
 PYTHONPATH=src /path/to/boltz-venv/bin/python scripts/preflight.py
 ```
 
+`preflight.py` defers its CCD-collision check until Boltz has downloaded its
+molecule dictionary, so **run it again after the first Boltz run completes**.
+That check is the one whose failure is invisible: a pseudo-CCD code that
+shadows a real dictionary entry substitutes a different molecule and returns a
+perfectly plausible affinity for it.
+
 Then, smallest useful experiment first:
 
 **1. Noise floor, before anything else.** It is the go/no-go gate. If σ is
 0.5 pAct and pairs differ by 0.3, there is no finding in either direction and
-no amount of curation rescues it. An hour of GPU.
+no amount of curation rescues it. 48 inputs, about an hour of GPU.
 
 ```bash
 .venv/bin/python scripts/build_noise_floor.py --msa-dir data/msa
-cp runs/noise_floor/mols/*.pkl ~/.boltz/mols/
-runs/noise_floor/run.sh
+```
+
+```bash
+cp runs/noise_floor/mols/*.pkl ~/.boltz/mols/ && runs/noise_floor/run.sh
 ```
 
 Two arms, deliberately. `substituted` pins the reference conformer, so only
-Boltz's own stochasticity varies — that is the floor the crossover is measured
+Boltz's own stochasticity varies -- that is the floor the crossover is measured
 against. `native` lets Boltz embed its own conformer, which is additionally
 unseeded. The gap between the two σ values *is* the contribution of the
 unseeded conformer, which is the quantity the mechanistic arm is about.
 
-**2. The crossover, on 3–5 pairs.** The headline experiment. Needs no
-experimental data, so it does not wait on curation.
-
-```bash
-PYTHONPATH=src /path/to/boltz-venv/bin/python scripts/fetch_msas.py --max-targets 8
-```
+**2. The crossover, on 3-5 pairs.** The headline experiment. Needs no
+experimental data, so it does not wait on curation. 60 inputs.
 
 ```bash
 .venv/bin/python scripts/build_run.py --mode crossover --max-pairs 5 --replicates 3 --msa-dir data/msa
-cp runs/pilot/mols/*.pkl ~/.boltz/mols/
-runs/pilot/run.sh
+```
+
+```bash
+cp runs/pilot/mols/*.pkl ~/.boltz/mols/ && runs/pilot/run.sh
 ```
 
 `run.sh` is generated from the manifest, one `boltz predict` per input carrying
