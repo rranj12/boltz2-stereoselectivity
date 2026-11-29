@@ -19,13 +19,14 @@ Existing probes of Boltz-2's coordinate sensitivity have all worked the protein 
 
 ## Status
 
-The verification and evaluation core is implemented and tested. The upstream candidate archive
-is downloaded and its schema verified. The curated pair set is not built yet, and no inference
-has been run.
+Everything that can be built without a GPU is built, tested and verified against a real Boltz
+install. **No inference has been run.** The single remaining gate is GPU time, and the first
+hour of it belongs to the noise floor.
 
 **Done**
 
-- `stereobench.stereo` / `boltz_io` / `metrics` — implemented, unit-tested.
+- `stereobench.stereo` / `boltz_io` / `metrics` / `curate` / `chembl` / `conformer` /
+  `structure` — implemented, 103 unit tests passing.
 - StereoAtlas acquired (Zenodo 23158759, CC BY 4.0), MD5s checked against the record manifest,
   provenance recorded in `data/external/SOURCES.md`. Gitignored; re-fetch from the DOI.
 - Schema verified against the real headers rather than the paper. Two corrections matter:
@@ -33,22 +34,47 @@ has been run.
   `TRUE_ISOMER_LITERATURE_CLEAN.csv` is the per-member table, joined on
   `stereochemical_family_id` + `stereochemical_variant`. 60,462 of 65,780 fold rows resolve
   both members to distinct ChEMBL ids.
-- Supply measured: ~14,000 tail candidates (Strong + Extreme) and ~26,000 near-zero candidates,
-  of which 32,481 are enantiomer candidates pending `classify_pair` confirmation. Upstream
-  censoring affects only 161 of 65,780 rows.
 - **Boltz source audited** at `v2.2.1` (`b1ebfc4`). Both open questions are answered and a
   third channel was found that the original framing missed — see *Source findings*.
+- **ChEMBL requalification done.** `data/pairs/pilot.csv` holds **261 verified enantiomer
+  pairs over 150 targets**, every pair same-assay and uncensored, 39 candidates rejected. By
+  measured Δ: 133 tail (median 3.21 pAct, ≈1600×), 109 near-zero (median 0.006), 19 middle.
+  10 pairs carry a cutoff flag; dropping all 10 leaves the tail median unchanged. 71 pairs
+  (27%) had more than one candidate assay and so are the only rows an assay-choice rule could
+  have biased — which is why that rule is outcome-independent and recorded per row.
+- **Conformer substitution verified end to end** against a real install.
+  `scripts/verify_substitution.py` confirms our pickled mol round-trips through Boltz's own
+  loader with atom names and conformer intact, that the surviving coordinates are ours rather
+  than a re-embedded ETKDG conformer, that `parse_ccd_residue` accepts it, and that native and
+  reflected arms come back with opposite handedness. **The crossover arm needs no fork.**
+- **Target sequences resolved** — 145 of 150 targets, covering 255 of 261 pairs (98%). The
+  misses are all over the 2000-residue cap.
+- **Pilot run materialised and preflighted.** `runs/pilot/` holds 60 inputs (5 pairs × 4 arms
+  × 3 replicates) with a generated `run.sh` carrying the manifest's seed per input, plus 8
+  cached MSAs so every arm of a pair shares one alignment. `scripts/preflight.py` passes on
+  everything checkable without Boltz's molecule dictionary.
+- **The analysis can tell the hypotheses apart.** `scripts/analyze.py --synthetic
+  {conformer,smiles,flat}` fabricates outputs under a stated hypothesis and runs the real
+  analysis path over them; it identifies all three. A power check, not a demo.
 
-**Blocking, in order**
+**Remaining, in order**
 
-1. **Affinity-stage coordinate capture.** Confirmed necessary: the affinity head scores
-   coordinates it diffuses itself, and nothing writes them to disk. Without a patched Boltz
-   there is no checkpoint 3 and the key conditional cannot be evaluated.
-2. **ChEMBL requalification pass.** No StereoAtlas file carries a per-member SMILES, an
-   `assay_chembl_id` or an activity qualifier. One API pass over the shortlist supplies all
-   three. `classify_pair` cannot run until it is done, so there is no `curate` module yet.
-3. **Noise floor σ.** Measure before curating the full set; it sets the replicate count for
-   every later run.
+1. **Noise floor σ.** The go/no-go gate, and the first GPU hour. If σ is 0.5 pAct and pairs
+   differ by 0.3 there is no finding in either direction and no amount of curation rescues it.
+   `scripts/build_noise_floor.py` emits two arms: `substituted` pins the reference conformer so
+   only Boltz's own stochasticity varies, `native` lets Boltz embed its own and is additionally
+   unseeded. The gap between the two σ values *is* the contribution of the unseeded conformer.
+2. **The crossover, on 3–5 pairs.** The headline experiment, already built in `runs/pilot/`.
+   Needs no experimental data, so it does not wait on anything above.
+3. **The chemistry arm**, over `pilot.csv`. Corroboration, not headline — see *Why reflection,
+   and not the enantiomer pairs, carries the result*.
+
+**Known limitation, not a blocker.** The affinity head scores coordinates it diffuses itself
+and nothing writes them to disk, so checkpoint 3 is unreachable and any stereo verdict read
+from an output CIF is checkpoint 2. A patched Boltz would reach it (capture point
+`boltz2.py:624`). This was a blocker when the crossover was thought to need a fork; it no
+longer is, and it is better stated in the writeup as an identification limit than engineered
+around.
 
 ## What's here
 
@@ -57,6 +83,12 @@ has been run.
 | `stereobench.stereo` | CIP labelling from SMILES and from 3D; enantiomer / diastereomer classification; requested-vs-realized comparison |
 | `stereobench.boltz_io` | Boltz-2 YAML with an affinity request; parse `affinity_<name>.json`; enforce the affinity ligand-size limits |
 | `stereobench.metrics` | Paired metrics, the noise floor, and the key conditional |
+| `stereobench.curate` | StereoAtlas joins, plausibility and enantiomer-candidate filters |
+| `stereobench.chembl` | SMILES, same-assay lookup, qualifiers, target sequences |
+| `stereobench.conformer` | builds Boltz's ETKDG reference conformer, reflects it, writes substitutable mols, assembles the 2×2 crossover |
+| `stereobench.structure` | reads the predicted ligand out of a Boltz CIF by atom-name mapping onto a template — the missing link between a prediction and a stereo verdict |
+
+Scripts are listed in `NEXT.md`.
 
 Three design points worth knowing, because they are where this kind of benchmark usually
 goes wrong:
