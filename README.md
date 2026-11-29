@@ -13,6 +13,10 @@ of that prediction depends on the coordinates supplied to the affinity head?
 
 ## Status
 
+> Merged from `naod/mechanistic-arm` and not yet reconciled with this document: the
+> mechanistic arm (reference-conformer crossover, noise floor) has its own README at
+> [README.mechanistic-arm.md](README.mechanistic-arm.md) and run order in [NEXT.md](NEXT.md).
+
 Stereo verification, basic evaluation and curation helpers are implemented and unit-tested.
 The upstream StereoAtlas candidate archive is downloaded and gitignored; provenance and
 schema notes are in [data/external/SOURCES.md](data/external/SOURCES.md).
