@@ -41,13 +41,11 @@ import modal
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# `modal run` executes this file directly, so the local entrypoint's sibling
-# import of preflight and its import of stereobench are not guaranteed to
-# resolve without this. The remote function gets stereobench from the image's
-# own PYTHONPATH instead.
-for _extra in (ROOT / "scripts", ROOT / "src"):
-    if str(_extra) not in sys.path:
-        sys.path.insert(0, str(_extra))
+# `modal run` executes this file directly, so the local entrypoint's import of
+# stereobench.runner_io is not guaranteed to resolve without this. The remote
+# function gets stereobench from the image's own PYTHONPATH instead.
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 COMMIT = "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc"
 
 # Boltz resolves a `ccd:` code against <cache>/mols/<CODE>.pkl.
@@ -165,8 +163,13 @@ def main(
 ):
     import csv
 
-    from preflight import missing_substituted_codes, unuploaded_msa_names
-    from stereobench.boltz_io import rewrite_msa_path
+    # runner_io only, never boltz_io or preflight: this runs under the Modal
+    # CLI's interpreter, which has neither rdkit nor pandas.
+    from stereobench.runner_io import (
+        missing_substituted_codes,
+        rewrite_msa_path,
+        unuploaded_msa_names,
+    )
 
     rows = list(csv.DictReader(Path(manifest).open()))
     if limit:

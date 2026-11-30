@@ -65,7 +65,7 @@ def fetch_one(target: str, sequence: str, host_url: str) -> int:
     from boltz.data import const
     from boltz.data.msa.mmseqs2 import run_mmseqs2
 
-    from stereobench.boltz_io import msa_filename, write_msa_csv
+    from stereobench.runner_io import msa_filename, write_msa_csv
 
     destination = Path(MSA) / msa_filename(target)
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -113,7 +113,7 @@ def main(
     host_url: str = "https://api.colabfold.com",
     force: bool = False,
 ):
-    from stereobench.boltz_io import msa_filename
+    from stereobench.runner_io import msa_filename
 
     known = json.loads(Path(sequences).read_text())
     wanted = targets_from_manifest(Path(manifest))

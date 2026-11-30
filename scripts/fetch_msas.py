@@ -45,7 +45,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from stereobench.boltz_io import msa_filename, write_msa_csv
+from stereobench.runner_io import msa_filename, write_msa_csv
 
 from build_run import select_pairs
 

@@ -151,9 +151,38 @@ def test_a_yaml_without_an_msa_is_unchanged():
     assert rewrite_msa_path(local, "/data/msa/T1.csv") == local
 
 
+def test_runner_io_imports_with_nothing_but_the_standard_library():
+    """What a Modal local entrypoint can reach.
+
+    `modal run` executes the script under the Modal CLI's own interpreter, not
+    the project venv -- no pandas, no rdkit, no numpy. An entrypoint importing
+    boltz_io or preflight dies on the import line before reading an argument,
+    which is how the first real launch failed. This asserts the module those
+    entrypoints DO import stays clean, since the same import is harmless
+    inside a remote function and easy to reintroduce here.
+    """
+    import ast
+    from pathlib import Path as P
+
+    import stereobench.runner_io as runner_io
+
+    source = ast.parse(P(runner_io.__file__).read_text())
+    roots = set()
+    for node in ast.walk(source):
+        if isinstance(node, ast.Import):
+            roots.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            roots.add(node.module.split(".")[0])
+
+    assert roots <= {"__future__", "pathlib"}, (
+        f"runner_io imports {sorted(roots - {'__future__', 'pathlib'})}, which "
+        "a Modal local entrypoint may not have"
+    )
+
+
 def test_the_empty_sentinel_is_not_treated_as_a_path():
     """`msa: empty` is Boltz's request for single-sequence mode, not a file."""
-    from stereobench.boltz_io import rewrite_msa_path
+    from stereobench.runner_io import rewrite_msa_path
 
     single = "version: 1\nsequences:\n  - protein:\n      msa: empty\n"
     assert rewrite_msa_path(single, "/data/msa/T1.csv") == single
@@ -162,7 +191,7 @@ def test_the_empty_sentinel_is_not_treated_as_a_path():
 
 def test_an_msa_the_run_names_but_does_not_upload_is_caught():
     """Otherwise the rewrite points at a file the container does not have."""
-    from preflight import unuploaded_msa_names
+    from stereobench.runner_io import unuploaded_msa_names
 
     assert unuploaded_msa_names(
         ["/home/me/data/msa/T1.csv", "/home/me/data/msa/T2.csv"], ["T1.csv"]
@@ -170,31 +199,31 @@ def test_an_msa_the_run_names_but_does_not_upload_is_caught():
 
 
 def test_msas_are_matched_by_basename_not_by_local_path():
-    from preflight import unuploaded_msa_names
+    from stereobench.runner_io import unuploaded_msa_names
 
     assert unuploaded_msa_names(["/home/me/msa/T1.csv"], ["/tmp/other/T1.csv"]) == []
 
 
 def test_native_arms_carry_no_msa_and_are_not_flagged():
-    from preflight import unuploaded_msa_names
+    from stereobench.runner_io import unuploaded_msa_names
 
     assert unuploaded_msa_names(["", "  "], []) == []
 
 
 def test_a_code_with_no_mol_behind_it_is_caught():
     """Boltz would fall through to the CCD dictionary and score another molecule."""
-    from preflight import missing_substituted_codes
+    from stereobench.runner_io import missing_substituted_codes
 
     assert missing_substituted_codes(["SB000", "SB001"], ["SB000"]) == {"SB001"}
 
 
 def test_native_arms_carry_no_code_and_are_not_flagged():
-    from preflight import missing_substituted_codes
+    from stereobench.runner_io import missing_substituted_codes
 
     assert missing_substituted_codes(["", "nan", None], []) == set()
 
 
 def test_every_code_present_is_clean():
-    from preflight import missing_substituted_codes
+    from stereobench.runner_io import missing_substituted_codes
 
     assert missing_substituted_codes(["NF000"], ["NF000", "NF001"]) == set()

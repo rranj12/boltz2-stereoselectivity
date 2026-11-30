@@ -14,6 +14,15 @@ from pathlib import Path
 
 from rdkit import Chem
 
+# MSA plumbing lives in runner_io because a Modal local entrypoint has to
+# import it and cannot import this module -- rdkit is not in the Modal CLI's
+# interpreter. Re-exported so callers that already have rdkit need not care.
+from stereobench.runner_io import (  # noqa: F401
+    msa_filename,
+    rewrite_msa_path,
+    write_msa_csv,
+)
+
 # Boltz-2 affinity limits, per the prediction docs.
 AFFINITY_MAX_ATOMS = 128
 AFFINITY_RECOMMENDED_MAX_ATOMS = 56
@@ -114,45 +123,6 @@ def parse_affinity(path: str | Path) -> Affinity:
 
 def _opt(data: dict, key: str) -> float | None:
     return float(data[key]) if key in data and data[key] is not None else None
-
-
-def msa_filename(target_chembl_id: str) -> str:
-    return f"{target_chembl_id}.csv"
-
-
-def write_msa_csv(rows: list[str], path: str | Path) -> None:
-    """Boltz's single-chain MSA format: `key,sequence`, key -1 for unpaired."""
-    lines = ["key,sequence"] + [f"-1,{seq}" for seq in rows]
-    Path(path).write_text("\n".join(lines))
-
-
-def rewrite_msa_path(yaml_text: str, msa_path: str | None) -> str:
-    """Repoint a YAML's `msa:` at another location, or drop it entirely.
-
-    A manifest records the MSA path on the machine that built it, which does
-    not exist inside a remote container. Rewriting the one line keeps the rest
-    of the input byte-identical to what was generated and reviewed locally --
-    regenerating it would quietly allow any other difference in as well.
-
-    `None` removes the line, which means the caller intends --use_msa_server.
-
-    `msa: empty` is left alone. It is Boltz's sentinel for "run this chain
-    single-sequence", not a path, so rewriting it would point the chain at a
-    file named `empty` and rewriting it to nothing would hand the chain to the
-    MSA server -- turning an explicit request for single-sequence mode into
-    either a crash or a different model input.
-    """
-    lines = []
-    for line in yaml_text.splitlines():
-        stripped = line.strip()
-        if stripped.startswith("msa:") and stripped != "msa: empty":
-            if msa_path is None:
-                continue
-            indent = line[: len(line) - len(line.lstrip())]
-            lines.append(f"{indent}msa: {msa_path}")
-        else:
-            lines.append(line)
-    return "\n".join(lines) + "\n"
 
 
 def affinity_json_candidates(out_root: str | Path, name: str) -> list[Path]:
