@@ -22,6 +22,49 @@ def reference(smiles=SMILES):
     return mol
 
 
+def test_a_substituted_mol_with_explicit_hydrogens_is_still_matched():
+    """The ccd: path, which is the half of the crossover that was broken.
+
+    `build_reference_conformer` pickles a mol carrying AddHs hydrogens, and
+    Boltz keeps that mol as given. The captured names are heavy-only, so an
+    exact whole-molecule set match finds nothing -- and only says so after a
+    GPU has already run inference.
+    """
+    from stereobench.capture import reference_ligand
+
+    heavy = reference()
+    names = [a.GetProp("name") for a in heavy.GetAtoms()]
+
+    # What our own pickle looks like: same graph, hydrogens still attached.
+    with_hs = Chem.AddHs(Chem.Mol(heavy), addCoords=True)
+    for atom in with_hs.GetAtoms():
+        if not atom.HasProp("name"):
+            atom.SetProp("name", f"H{atom.GetIdx()}")
+
+    matched = reference_ligand({"NF000": with_hs}, names)
+    assert {a.GetProp("name") for a in matched.GetAtoms()} == set(names)
+    # And the result is directly usable: no hydrogen left without a coordinate.
+    xyz = heavy.GetConformer().GetPositions()
+    assert ligand_from_named_coords(matched, names, xyz).GetNumAtoms() == len(names)
+
+
+def test_a_native_mol_without_hydrogens_still_matches():
+    """The smiles: path must not regress; it was the one that worked."""
+    from stereobench.capture import reference_ligand
+
+    heavy = reference()
+    names = [a.GetProp("name") for a in heavy.GetAtoms()]
+    assert reference_ligand({"LIG": heavy}, names).GetNumAtoms() == len(names)
+
+
+def test_an_unmatched_ligand_still_raises():
+    from stereobench.capture import reference_ligand
+
+    heavy = reference()
+    with pytest.raises(ValueError, match="Cannot identify one reference ligand"):
+        reference_ligand({"LIG": heavy}, ["NOPE1", "NOPE2"])
+
+
 def test_named_mapping_handles_permuted_coordinates_and_real_inversion():
     mol = reference()
     names = [a.GetProp("name") for a in mol.GetAtoms()]

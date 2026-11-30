@@ -72,6 +72,39 @@ def ligand_from_named_coords(reference: Chem.Mol, names, coords) -> Chem.Mol:
     return stereo.mol_from_3d(mol)
 
 
+def reference_ligand(molecules, names) -> Chem.Mol:
+    """The molecule in Boltz's processed dict whose heavy atoms are `names`.
+
+    Matched on heavy atoms, and returned hydrogen-stripped, because the two
+    ligand paths arrive here in different shapes:
+
+      smiles:   Boltz builds the mol itself and removes hydrogens, so its
+                names already are the captured ones;
+      ccd:      the mol is our own pickled conformer, which still carries the
+                explicit hydrogens `AddHs` put there, while `names` holds only
+                the atoms the affinity head was handed.
+
+    An exact whole-molecule set match succeeds for the first and fails for the
+    second -- that is, it fails for every substituted arm, which is the half
+    of the crossover the experiment exists to measure, and it fails after
+    inference has already been paid for.
+
+    Stripping is also what the caller needs: `ligand_from_named_coords` builds
+    its conformer over every atom of this graph and demands a name for each,
+    so a hydrogen left here has no coordinate to take.
+    """
+    wanted = set(names)
+    refs = []
+    for candidate in molecules.values():
+        heavy = Chem.RemoveHs(Chem.Mol(candidate), sanitize=False)
+        named = {a.GetProp("name") for a in heavy.GetAtoms() if a.HasProp("name")}
+        if named == wanted:
+            refs.append(heavy)
+    if len(refs) != 1:
+        raise ValueError("Cannot identify one reference ligand by captured atom names")
+    return refs[0]
+
+
 def stereo_result(requested: Chem.Mol, realized: Chem.Mol) -> dict:
     result = stereo.compare(requested, realized)
     return {
@@ -99,13 +132,11 @@ def verify_run(result_dir: Path, capture_dir: Path, name: str, smiles: str,
             raise ValueError("Affinity ensemble members received different coordinates")
     mask = affinity["ligand_mask"]
     names = affinity["atom_names"][mask]
-    refs = [m for m in molecules.values()
-            if {a.GetProp("name") for a in m.GetAtoms()} == set(names)]
-    if len(refs) != 1:
-        raise ValueError("Cannot identify one reference ligand by captured atom names")
+    # Hydrogens are stripped here, so the graph matches the captured names for
+    # both the smiles: and the ccd: path.
+    reference = reference_ligand(molecules, names)
     # Boltz removes Hs with sanitize=False. Refresh aromatic valence/implicit H
     # bookkeeping before stereo reconstruction and MOL export.
-    reference = Chem.Mol(refs[0])
     Chem.SanitizeMol(reference)
     requested = Chem.MolFromSmiles(smiles)
     if requested is None:
