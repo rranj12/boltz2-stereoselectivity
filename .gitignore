@@ -16,6 +16,9 @@ results/*
 # volume); these two are the numbers the write-up rests on.
 !results/noise_floor.csv
 !results/noise_floor_SUMMARY.md
+!results/crossover.csv
+!results/reflection_crossover.csv
+!results/crossover_SUMMARY.md
 
 # Derived pair tables: regenerable from the archive via scripts/shortlist.py
 # and scripts/requalify.py. pilot.csv is small and IS tracked -- it is the
