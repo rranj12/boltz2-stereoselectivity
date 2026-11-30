@@ -175,9 +175,31 @@ def crossover_effect(table: pd.DataFrame) -> dict:
         by_arm = group.groupby("arm_id").pred_pic50.mean().to_dict()
         if not {"a_native", "a_crossed", "b_native", "b_crossed"} <= set(by_arm):
             continue
+        # DEGENERACY. For a pair with ONE stereocentre -- which is every pair
+        # in pilot.csv -- the two members are enantiomers, so reflecting member
+        # a's conformer reproduces member b's conformer exactly. `a_crossed`
+        # and `b_native` then carry identical coordinates and are the SAME
+        # model input; so are `a_native` and `b_crossed`. The graph comparison
+        # below is a tautology for such a pair, zero by construction rather
+        # than by measurement, and reporting it as "no graph effect" would
+        # claim a mechanistic result from a definitional identity.
+        #
+        # Detected on the predictions rather than the chemistry: identical
+        # inputs give bit-identical outputs, and the manifest does not carry a
+        # stereocentre count. Separating the two channels needs diastereomers,
+        # where a reflection is not the other member; more enantiomer pairs
+        # cannot fix it.
+        per_replicate = group.pivot_table(
+            index="replicate", columns="arm_id", values="pred_pic50"
+        )
+        degenerate = bool(
+            per_replicate["a_crossed"].equals(per_replicate["b_native"])
+            and per_replicate["a_native"].equals(per_replicate["b_crossed"])
+        )
         rows.append(
             {
                 "pair_id": pair_id,
+                "graph_comparison_degenerate": degenerate,
                 # Same graph, conformer flipped.
                 "conformer_effect_a": by_arm["a_crossed"] - by_arm["a_native"],
                 "conformer_effect_b": by_arm["b_crossed"] - by_arm["b_native"],
@@ -203,6 +225,9 @@ def crossover_effect(table: pd.DataFrame) -> dict:
     graph = pd.concat([effects.graph_effect_on_a, effects.graph_effect_on_b]).abs()
     return {
         "n_pairs": len(effects),
+        # How many pairs' graph comparison is zero by construction. Where this
+        # equals n_pairs the graph channel was not measured at all.
+        "n_graph_comparison_degenerate": int(effects.graph_comparison_degenerate.sum()),
         "mean_abs_conformer_effect": float(conformer.mean()),
         "mean_abs_graph_effect": float(graph.mean()),
     }
@@ -370,8 +395,23 @@ def main() -> None:
     if effect.get("n_pairs"):
         conformer_effect = effect["mean_abs_conformer_effect"]
         graph_effect = effect["mean_abs_graph_effect"]
+        degenerate = effect.get("n_graph_comparison_degenerate", 0)
         print("\nreading:")
-        if max(conformer_effect, graph_effect) < threshold:
+        if degenerate:
+            print(f"  {degenerate} of {effect['n_pairs']} pair(s) have a DEGENERATE graph")
+            print("  comparison: reflecting one member's conformer reproduces the")
+            print("  other member exactly, so the two arms are the same model input")
+            print("  and their difference is zero by construction. For those pairs")
+            print("  the graph channel was NOT measured, and the figure above is a")
+            print("  tautology rather than a result. Separating the channels needs")
+            print("  diastereomers; more enantiomer pairs cannot do it.")
+            print("  What the identical predictions DO show: declared graph")
+            print("  stereochemistry has no effect on the score once coordinates")
+            print("  are fixed -- the two inputs differ only in their CIP labels")
+            print("  and the predictions agree bit for bit.")
+        if degenerate == effect["n_pairs"]:
+            pass
+        elif max(conformer_effect, graph_effect) < threshold:
             print("  Neither channel moves affinity beyond the noise floor.")
             print("  Stereochemistry has no route to the head except the pose,")
             print("  and the original key conditional is clean as written.")
