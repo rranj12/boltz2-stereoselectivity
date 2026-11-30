@@ -119,7 +119,16 @@ def predict_run(case: dict) -> dict:
                 raise RuntimeError(f"Boltz failed; see {root}/run.log")
 
         # Checkpoint 3: the coordinates the affinity head actually scored.
-        report = verify_run(result, root / "capture", name, case["smiles"])
+        # A substituted arm's reference mol is not in the run's own pickle --
+        # Boltz resolved it from the cache, so point the verifier there too.
+        report = verify_run(
+            result,
+            root / "capture",
+            name,
+            case["smiles"],
+            mols_cache=Path(MOLS),
+            ligand_code=case.get("ligand_code", ""),
+        )
         affinity = parse_affinity(
             result / "predictions" / name / f"affinity_{name}.json"
         )
@@ -224,6 +233,8 @@ def main(
                 "run_name": row["run_name"],
                 "boltz_seed": int(row["boltz_seed"]),
                 "smiles": row["smiles"],
+                # Empty for a native arm, which carries no substituted mol.
+                "ligand_code": (row.get("ligand_code") or "").strip(),
                 "use_msa_server": not local_msa,
                 "yaml": rewrite_msa_path(
                     Path(row["yaml"]).read_text(),

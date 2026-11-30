@@ -115,13 +115,40 @@ def stereo_result(requested: Chem.Mol, realized: Chem.Mol) -> dict:
 
 
 def verify_run(result_dir: Path, capture_dir: Path, name: str, smiles: str,
-               ligand_chain: str = "B") -> dict:
-    """Verify locally generated Boltz artifacts, including its trusted molecule pickle."""
+               ligand_chain: str = "B", *, mols_cache: Path | None = None,
+               ligand_code: str = "") -> dict:
+    """Verify locally generated Boltz artifacts, including its trusted molecule pickle.
+
+    `mols_cache` and `ligand_code` are required for a substituted (`ccd:`) arm
+    and ignored otherwise -- see the lookup below for why.
+    """
     import pickle
 
-    # This pickle is created by our own Boltz run, never supplied by a third party.
+    # Both pickles are created by our own run, never supplied by a third party.
     with (result_dir / "processed" / "mols" / f"{name}.pkl").open("rb") as fh:
-        molecules = pickle.load(fh)
+        molecules = dict(pickle.load(fh))
+
+    # Boltz writes into the per-run pickle only the molecules it had to build,
+    # which means the ones given as `smiles:`. A `ccd:` code is resolved
+    # straight from the molecule cache, so there is nothing new to save and
+    # this file is an EMPTY DICT for every substituted arm. The reference has
+    # to come from the cache entry the run was handed -- the same pickle we
+    # uploaded, which is what makes it the right reference rather than merely
+    # an available one.
+    if ligand_code and ligand_code not in molecules:
+        cached = Path(mols_cache or result_dir) / f"{ligand_code}.pkl"
+        if not cached.exists():
+            raise ValueError(
+                f"{name} names ligand code {ligand_code!r} but {cached} does "
+                "not exist, so the molecule Boltz scored cannot be recovered"
+            )
+        # Atom names live in the pickle only when RDKit is told to keep
+        # properties. Boltz sets this global itself (main.py:645); this process
+        # ran Boltz as a subprocess, so it is not set here.
+        Chem.SetDefaultPickleProperties(Chem.PropertyPickleOptions.AllProps)
+        with cached.open("rb") as fh:
+            molecules[ligand_code] = pickle.load(fh)
+
     captures = sorted(capture_dir.glob(f"{name}_affinity_call_*.npz"))
     if len(captures) != 2:
         raise ValueError(f"Expected both affinity ensemble calls, found {len(captures)}")

@@ -48,6 +48,60 @@ def test_a_substituted_mol_with_explicit_hydrogens_is_still_matched():
     assert ligand_from_named_coords(matched, names, xyz).GetNumAtoms() == len(names)
 
 
+def test_a_substituted_arm_recovers_its_reference_from_the_cache(tmp_path):
+    """Boltz's per-run pickle is EMPTY for a ccd: arm.
+
+    It stores only molecules Boltz had to build, i.e. `smiles:` ligands. A
+    ccd: code is resolved from the molecule cache, so nothing is saved and the
+    reference must be read back from the cache entry the run was handed.
+    Observed directly: that file came off the volume at 5 bytes, an empty dict.
+    """
+    import pickle
+
+    from stereobench.capture import verify_run
+
+    heavy = reference()
+    with_hs = Chem.AddHs(Chem.Mol(heavy), addCoords=True)
+    for atom in with_hs.GetAtoms():
+        if not atom.HasProp("name"):
+            atom.SetProp("name", f"H{atom.GetIdx()}")
+
+    Chem.SetDefaultPickleProperties(Chem.PropertyPickleOptions.AllProps)
+    mols_cache = tmp_path / "mols"
+    mols_cache.mkdir()
+    with (mols_cache / "NF000.pkl").open("wb") as fh:
+        pickle.dump(with_hs, fh)
+
+    processed = tmp_path / "run" / "processed" / "mols"
+    processed.mkdir(parents=True)
+    with (processed / "r0.pkl").open("wb") as fh:
+        pickle.dump({}, fh)  # exactly what Boltz leaves for a ccd: arm
+
+    from stereobench.capture import reference_ligand
+
+    # The empty dict on its own recovers nothing, which is the observed bug.
+    names = [a.GetProp("name") for a in heavy.GetAtoms()]
+    with pytest.raises(ValueError, match="Cannot identify one reference ligand"):
+        reference_ligand({}, names)
+
+    # A code naming a file that is not there must say so, not fall through to
+    # whatever else happens to be loaded.
+    with pytest.raises(ValueError, match="does not exist"):
+        verify_run(
+            tmp_path / "run", tmp_path, "r0", SMILES,
+            mols_cache=mols_cache, ligand_code="NOPE9",
+        )
+
+    # With a real code the cache entry is found, so the run gets past the mol
+    # lookup entirely -- it now fails on the next missing artifact instead,
+    # which is the fixture's limit and not the lookup's.
+    with pytest.raises(ValueError, match="affinity ensemble calls"):
+        verify_run(
+            tmp_path / "run", tmp_path, "r0", SMILES,
+            mols_cache=mols_cache, ligand_code="NF000",
+        )
+
+
 def test_a_native_mol_without_hydrogens_still_matches():
     """The smiles: path must not regress; it was the one that worked."""
     from stereobench.capture import reference_ligand
