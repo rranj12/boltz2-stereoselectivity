@@ -40,13 +40,13 @@ import modal
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# `modal run` executes this file directly, so a sibling import is not
-# guaranteed to resolve. Both of these are needed before the import below.
-for extra in (ROOT / "scripts", ROOT / "src"):
-    if str(extra) not in sys.path:
-        sys.path.insert(0, str(extra))
+# The shared config has to come from `src/`, never from a sibling script:
+# `modal run` uploads this file alone, so the container has no
+# scripts/modal_mechanistic.py to import and would crash-loop on startup.
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
-from modal_mechanistic import MSA, image, volume  # noqa: E402
+from stereobench.modal_app import MSA, image, volume  # noqa: E402
 
 app = modal.App("cs279-boltz-msas")
 

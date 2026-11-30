@@ -180,6 +180,40 @@ def test_runner_io_imports_with_nothing_but_the_standard_library():
     )
 
 
+def test_no_modal_script_imports_a_sibling_script():
+    """`modal run foo.py` uploads foo.py and nothing beside it.
+
+    The container gets /root/foo.py with no siblings, so an import of another
+    file in scripts/ raises ModuleNotFoundError at container startup. That
+    failure is expensive to find: the local side launches fine, calls queue,
+    and the containers crash-loop until someone reads the logs. Shared code
+    belongs in src/, which is mounted into the image.
+    """
+    import ast
+    from pathlib import Path as P
+
+    scripts = P(__file__).resolve().parents[1] / "scripts"
+    siblings = {p.stem for p in scripts.glob("*.py")}
+
+    offenders = []
+    for script in sorted(scripts.glob("modal_*.py")):
+        tree = ast.parse(script.read_text())
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                root = node.module.split(".")[0]
+            elif isinstance(node, ast.Import):
+                root = node.names[0].name.split(".")[0]
+            else:
+                continue
+            if root in siblings and root != script.stem:
+                offenders.append(f"{script.name} imports {root}")
+
+    assert not offenders, (
+        f"{offenders} -- the container has no sibling scripts; move the shared "
+        "code into src/stereobench/"
+    )
+
+
 def test_the_empty_sentinel_is_not_treated_as_a_path():
     """`msa: empty` is Boltz's request for single-sequence mode, not a file."""
     from stereobench.runner_io import rewrite_msa_path

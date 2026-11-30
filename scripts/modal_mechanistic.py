@@ -41,32 +41,15 @@ import modal
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# `modal run` executes this file directly, so the local entrypoint's import of
-# stereobench.runner_io is not guaranteed to resolve without this. The remote
-# function gets stereobench from the image's own PYTHONPATH instead.
+# `modal run` executes this file directly, so the imports below are not
+# guaranteed to resolve without this. In the container they come from the
+# image's own PYTHONPATH, which points at this same package.
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
-COMMIT = "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc"
 
-# Boltz resolves a `ccd:` code against <cache>/mols/<CODE>.pkl.
-CACHE = "/data/weights"
-MOLS = f"{CACHE}/mols"
-MSA = "/data/msa"
+from stereobench.modal_app import CACHE, MOLS, MSA, image, volume  # noqa: E402
 
 app = modal.App("cs279-boltz-mechanistic")
-volume = modal.Volume.from_name("cs279-boltz-stereo-pilot", create_if_missing=True)
-image = (
-    modal.Image.debian_slim(python_version="3.12")
-    .apt_install("git", "libglib2.0-0", "libgl1")
-    .uv_pip_install(
-        f"boltz @ git+https://github.com/jwohlwend/boltz.git@{COMMIT}",
-        "torch==2.5.1",
-        "numpy==1.26.4",
-        "rdkit==2024.9.6",
-    )
-    .env({"PYTHONPATH": "/opt/stereobench/src"})
-    .add_local_dir(ROOT / "src", "/opt/stereobench/src")
-)
 
 
 @app.function(
