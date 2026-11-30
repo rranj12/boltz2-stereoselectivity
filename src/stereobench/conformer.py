@@ -72,6 +72,35 @@ CONFORMER_NAME = "Computed"
 DEFAULT_REFLECT_AXIS = 0
 
 
+def named_template(smiles: str) -> Chem.Mol:
+    """Hydrogen-bearing graph for one SMILES, named the way Boltz names atoms.
+
+    Boltz names ligand atoms by canonical rank over the hydrogen-bearing graph
+    (`parse/schema.py:1246-1257`) and preserves those names into its CIF and
+    its processed mols. `structure.ligand_from_cif` joins a template onto that
+    output BY NAME and raises when a template atom has none, so a template
+    built straight from `Chem.MolFromSmiles` cannot read a prediction back --
+    it fails on every atom, and a caller that catches the error reads the whole
+    run as `ambiguous` rather than as broken.
+
+    Carries no conformer. Reading a prediction back does not use one, and an
+    ETKDG embedding is the expensive part of `build_reference_conformer`.
+    """
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        raise ValueError(f"unparseable SMILES: {smiles!r}")
+    mol = Chem.AddHs(mol)
+
+    canonical_order = Chem.CanonicalRankAtoms(mol)
+    Chem.AssignStereochemistry(mol, force=True, cleanIt=True)
+    for atom, can_idx in zip(mol.GetAtoms(), canonical_order):
+        name = atom.GetSymbol().upper() + str(can_idx + 1)
+        if len(name) > 4:
+            raise ValueError(f"atom name longer than 4 characters: {name}")
+        atom.SetProp("name", name)
+    return mol
+
+
 def build_reference_conformer(
     smiles: str,
     *,
@@ -91,19 +120,9 @@ def build_reference_conformer(
     when a pair must share an embedding run, and leave it None to sample the
     variation Boltz itself is subject to.
     """
-    mol = Chem.MolFromSmiles(smiles)
-    if mol is None:
-        raise ValueError(f"unparseable SMILES: {smiles!r}")
-    mol = Chem.AddHs(mol)
-
-    # Boltz's atom naming, reproduced so substituted mols match its expectations.
-    canonical_order = Chem.CanonicalRankAtoms(mol)
-    Chem.AssignStereochemistry(mol, force=True, cleanIt=True)
-    for atom, can_idx in zip(mol.GetAtoms(), canonical_order):
-        name = atom.GetSymbol().upper() + str(can_idx + 1)
-        if len(name) > 4:
-            raise ValueError(f"atom name longer than 4 characters: {name}")
-        atom.SetProp("name", name)
+    # Explicit hydrogens and Boltz's atom naming, so substituted mols match
+    # its expectations and so a template reads its own prediction back.
+    mol = named_template(smiles)
 
     options = AllChem.ETKDGv3() if version == "v3" else AllChem.ETKDGv2()
     options.clearConfs = False

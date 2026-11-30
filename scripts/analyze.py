@@ -27,6 +27,7 @@ import pandas as pd
 from rdkit import Chem
 
 from stereobench.boltz_io import find_structure_cif, read_affinity_pic50
+from stereobench.conformer import named_template
 from stereobench.metrics import Pair, noise_sigma, summarize
 from stereobench.stereo import mol_from_3d
 from stereobench.structure import ligand_from_cif, verify_prediction
@@ -88,14 +89,21 @@ def load_stereo(manifest: pd.DataFrame, out_root: Path) -> pd.DataFrame:
     from it, is left `ambiguous` with an empty SMILES so that it is excluded
     rather than scored. Reading stereochemistry back is best-effort by nature:
     the CIF is a prediction, not an input.
+
+    The template comes from `conformer.named_template`, not from
+    `Chem.MolFromSmiles`. `ligand_from_cif` joins template atoms onto the CIF
+    by Boltz's atom names, and a bare `MolFromSmiles` mol carries none, so it
+    raises for every run and the `ambiguous` fallback below swallows it. That
+    failure is indistinguishable in the output from a run whose structure was
+    genuinely unreadable, which is why it has to be ruled out here.
     """
     verdicts, smiles_out = [], []
     for row in manifest.itertuples():
         verdict, realized = "ambiguous", ""
         cif = find_structure_cif(out_root, row.run_name)
-        template = Chem.MolFromSmiles(row.smiles) if isinstance(row.smiles, str) else None
-        if cif is not None and template is not None:
+        if cif is not None and isinstance(row.smiles, str):
             try:
+                template = named_template(row.smiles)
                 verdict = verify_prediction(cif, template).status
                 realized = Chem.MolToSmiles(
                     mol_from_3d(ligand_from_cif(cif, template))

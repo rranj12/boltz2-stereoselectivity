@@ -45,17 +45,9 @@ from pathlib import Path
 
 import pandas as pd
 
+from stereobench.boltz_io import msa_filename, write_msa_csv
+
 from build_run import select_pairs
-
-
-def msa_filename(target_chembl_id: str) -> str:
-    return f"{target_chembl_id}.csv"
-
-
-def write_msa_csv(rows: list[str], path: Path) -> None:
-    """Boltz's single-chain MSA format: `key,sequence`, key -1 for unpaired."""
-    lines = ["key,sequence"] + [f"-1,{seq}" for seq in rows]
-    path.write_text("\n".join(lines))
 
 
 def main() -> None:

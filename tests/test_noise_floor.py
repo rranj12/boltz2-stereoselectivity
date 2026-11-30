@@ -151,6 +151,36 @@ def test_a_yaml_without_an_msa_is_unchanged():
     assert rewrite_msa_path(local, "/data/msa/T1.csv") == local
 
 
+def test_the_empty_sentinel_is_not_treated_as_a_path():
+    """`msa: empty` is Boltz's request for single-sequence mode, not a file."""
+    from stereobench.boltz_io import rewrite_msa_path
+
+    single = "version: 1\nsequences:\n  - protein:\n      msa: empty\n"
+    assert rewrite_msa_path(single, "/data/msa/T1.csv") == single
+    assert rewrite_msa_path(single, None) == single
+
+
+def test_an_msa_the_run_names_but_does_not_upload_is_caught():
+    """Otherwise the rewrite points at a file the container does not have."""
+    from preflight import unuploaded_msa_names
+
+    assert unuploaded_msa_names(
+        ["/home/me/data/msa/T1.csv", "/home/me/data/msa/T2.csv"], ["T1.csv"]
+    ) == ["T2.csv"]
+
+
+def test_msas_are_matched_by_basename_not_by_local_path():
+    from preflight import unuploaded_msa_names
+
+    assert unuploaded_msa_names(["/home/me/msa/T1.csv"], ["/tmp/other/T1.csv"]) == []
+
+
+def test_native_arms_carry_no_msa_and_are_not_flagged():
+    from preflight import unuploaded_msa_names
+
+    assert unuploaded_msa_names(["", "  "], []) == []
+
+
 def test_a_code_with_no_mol_behind_it_is_caught():
     """Boltz would fall through to the CCD dictionary and score another molecule."""
     from preflight import missing_substituted_codes

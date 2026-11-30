@@ -15,6 +15,7 @@ from stereobench.conformer import (
     build_reference_conformer,
     conformer_labels,
     get_coords,
+    named_template,
     reflect_conformer_only,
 )
 from stereobench.structure import (
@@ -106,6 +107,33 @@ def test_verify_prediction_calls_a_matching_structure_correct(tmp_path, mol):
 def test_verify_prediction_calls_a_mirrored_structure_flipped(tmp_path, mol):
     mirrored = reflect_conformer_only(mol)
     assert verify_prediction(write_cif(tmp_path / "m.cif", mirrored), mol).status == "flipped"
+
+
+def test_a_named_template_reads_a_prediction_back(tmp_path, mol):
+    """`named_template` is a usable template without paying for an embedding.
+
+    `analyze.load_stereo` has only a SMILES string to work from, so this is
+    the path every local readback takes.
+    """
+    path = write_cif(tmp_path / "a.cif", mol)
+    assert verify_prediction(path, named_template(SMILES)).status == "correct"
+
+    mirrored = write_cif(tmp_path / "m.cif", reflect_conformer_only(mol))
+    assert verify_prediction(mirrored, named_template(SMILES)).status == "flipped"
+
+
+def test_an_unnamed_template_raises_rather_than_reading_as_ambiguous(tmp_path, mol):
+    """The bug this guards is silent, not loud.
+
+    A bare `Chem.MolFromSmiles` mol carries no atom names, so the join has
+    nothing to key on. It must raise -- `analyze.load_stereo` catches
+    ValueError and falls back to `ambiguous`, which is also what a genuinely
+    unreadable structure produces. Swapping one for the other turns a broken
+    readback into a plausible-looking empty result.
+    """
+    path = write_cif(tmp_path / "a.cif", mol)
+    with pytest.raises(ValueError, match="has no name"):
+        ligand_from_cif(path, Chem.MolFromSmiles(SMILES))
 
 
 def test_missing_heavy_atom_raises_rather_than_guessing(tmp_path, mol):

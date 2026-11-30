@@ -116,6 +116,16 @@ def _opt(data: dict, key: str) -> float | None:
     return float(data[key]) if key in data and data[key] is not None else None
 
 
+def msa_filename(target_chembl_id: str) -> str:
+    return f"{target_chembl_id}.csv"
+
+
+def write_msa_csv(rows: list[str], path: str | Path) -> None:
+    """Boltz's single-chain MSA format: `key,sequence`, key -1 for unpaired."""
+    lines = ["key,sequence"] + [f"-1,{seq}" for seq in rows]
+    Path(path).write_text("\n".join(lines))
+
+
 def rewrite_msa_path(yaml_text: str, msa_path: str | None) -> str:
     """Repoint a YAML's `msa:` at another location, or drop it entirely.
 
@@ -125,10 +135,17 @@ def rewrite_msa_path(yaml_text: str, msa_path: str | None) -> str:
     regenerating it would quietly allow any other difference in as well.
 
     `None` removes the line, which means the caller intends --use_msa_server.
+
+    `msa: empty` is left alone. It is Boltz's sentinel for "run this chain
+    single-sequence", not a path, so rewriting it would point the chain at a
+    file named `empty` and rewriting it to nothing would hand the chain to the
+    MSA server -- turning an explicit request for single-sequence mode into
+    either a crash or a different model input.
     """
     lines = []
     for line in yaml_text.splitlines():
-        if line.strip().startswith("msa:"):
+        stripped = line.strip()
+        if stripped.startswith("msa:") and stripped != "msa: empty":
             if msa_path is None:
                 continue
             indent = line[: len(line) - len(line.lstrip())]

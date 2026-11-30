@@ -34,11 +34,20 @@ Usage:
 """
 
 import json
+import sys
 from pathlib import Path
 
 import modal
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# `modal run` executes this file directly, so the local entrypoint's sibling
+# import of preflight and its import of stereobench are not guaranteed to
+# resolve without this. The remote function gets stereobench from the image's
+# own PYTHONPATH instead.
+for _extra in (ROOT / "scripts", ROOT / "src"):
+    if str(_extra) not in sys.path:
+        sys.path.insert(0, str(_extra))
 COMMIT = "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc"
 
 # Boltz resolves a `ccd:` code against <cache>/mols/<CODE>.pkl.
@@ -156,7 +165,7 @@ def main(
 ):
     import csv
 
-    from preflight import missing_substituted_codes
+    from preflight import missing_substituted_codes, unuploaded_msa_names
     from stereobench.boltz_io import rewrite_msa_path
 
     rows = list(csv.DictReader(Path(manifest).open()))
@@ -185,17 +194,36 @@ def main(
     if without_msa and not allow_msa_server:
         raise SystemExit(
             f"{len(without_msa)} input(s) carry no cached MSA, e.g. "
-            f"{without_msa[0]}.\nRun scripts/fetch_msas.py and rebuild with "
+            f"{without_msa[0]}.\nRun scripts/modal_msas.py and rebuild with "
             "--msa-dir, or pass --allow-msa-server to let Boltz call the "
             "server per input (arms of one pair may then differ by MSA)."
         )
 
-    uploads = [(pkl, f"{MOLS.removeprefix('/data/')}/{pkl.name}") for pkl in pickles]
-    if msa_dir:
-        for alignment in sorted(Path(msa_dir).glob("*.csv")):
-            uploads.append(
-                (alignment, f"{MSA.removeprefix('/data/')}/{alignment.name}")
+    # Every cached MSA the manifest names gets repointed at /data/msa/<name>
+    # below. If this call is not uploading that file -- no --msa-dir, or a
+    # directory missing one target's alignment -- the rewrite names a path that
+    # does not exist in the container. Boltz then dies on the GPU, after the
+    # weights have loaded and the clock has been running.
+    alignments = sorted(Path(msa_dir).glob("*.csv")) if msa_dir else []
+    unuploaded = unuploaded_msa_names(
+        (row.get("msa") or "" for row in rows), (p.name for p in alignments)
+    )
+    if unuploaded:
+        raise SystemExit(
+            f"{len(unuploaded)} cached MSA(s) named by the manifest are not in "
+            f"this upload: {', '.join(unuploaded)}\n"
+            + (
+                f"--msa-dir {msa_dir} holds {len(alignments)} .csv file(s)."
+                if msa_dir
+                else "Pass --msa-dir pointing at the directory that holds them."
             )
+            + "\nWithout them the container has no such file and Boltz fails "
+            "after the weights load."
+        )
+
+    uploads = [(pkl, f"{MOLS.removeprefix('/data/')}/{pkl.name}") for pkl in pickles]
+    for alignment in alignments:
+        uploads.append((alignment, f"{MSA.removeprefix('/data/')}/{alignment.name}"))
     if uploads:
         with volume.batch_upload(force=True) as batch:
             for local, remote in uploads:

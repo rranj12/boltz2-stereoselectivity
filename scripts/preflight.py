@@ -126,6 +126,20 @@ def missing_substituted_codes(codes, available) -> set[str]:
     return wanted - {str(name) for name in available}
 
 
+def unuploaded_msa_names(msas, available) -> list[str]:
+    """Cached MSAs a manifest names that are not among `available`, sorted.
+
+    A remote runner rewrites each `msa:` line to point inside its own
+    container. The rewrite cannot tell whether the file it names was actually
+    shipped, so an alignment left behind becomes a missing-file error on the
+    GPU, after the weights have loaded -- or, worse, is never noticed because
+    the arm was going to fall back to the server anyway. Compared by basename,
+    which is what the rewrite preserves.
+    """
+    wanted = {Path(str(msa)).name for msa in msas if str(msa).strip()}
+    return sorted(wanted - {Path(str(name)).name for name in available})
+
+
 def check_mols_installed(manifest: pd.DataFrame, cache: Path, run_dir: Path) -> None:
     codes = {c for c in manifest.ligand_code.astype(str) if c}
     if not codes:
