@@ -8,8 +8,14 @@ __pycache__/
 # Large upstream archives and raw inference output stay out of git.
 data/external/*
 !data/external/.gitkeep
-results/
+results/*
 !data/external/SOURCES.md
+
+# The exception: a results table small enough to read and specific enough to
+# cite. The raw per-run output behind these stays out (it lives on the Modal
+# volume); these two are the numbers the write-up rests on.
+!results/noise_floor.csv
+!results/noise_floor_SUMMARY.md
 
 # Derived pair tables: regenerable from the archive via scripts/shortlist.py
 # and scripts/requalify.py. pilot.csv is small and IS tracked -- it is the
