@@ -148,3 +148,93 @@ def test_conditional_is_none_when_no_pair_converges():
     s = summarize([mk("a", 2.0, 1.0, re=EUT, rd=DIS)], threshold=0.1)
     assert s["n_same_realized_stereochemistry"] == 0
     assert s["mean_abs_delta_pred_same_stereochemistry"] is None
+
+
+# --- per-pair gating -------------------------------------------------------
+# The measured noise floor ran from 0.038 to 0.556 pAct across three ligands.
+# One pooled threshold across targets that far apart is wrong in both
+# directions at once, and these tests pin down both directions.
+
+from stereobench.metrics import PairGate, gate_by_pair, pooled_sigma
+
+
+def rep(chem, de, dp, n=1):
+    """`n` replicate Pairs of one chemistry pair, all with predicted delta `dp`."""
+    return [
+        Pair(f"{chem}__r{i}", exp_eutomer=de, exp_distomer=0.0,
+             pred_eutomer=dp, pred_distomer=0.0,
+             stereo_eutomer="correct", stereo_distomer="flipped",
+             realized_eutomer=EUT, realized_distomer=DIS, chemistry_id=chem)
+        for i in range(n)
+    ]
+
+
+def test_pooled_sigma_combines_variances_not_stdevs():
+    """The mean of stdevs understates the floor, worst when inputs disagree."""
+    assert pooled_sigma([0.2, 0.2]) == pytest.approx(0.2)
+    # 0.038 and 0.556, the real spread between two of the measured ligands.
+    quiet, loud = 0.038, 0.556
+    assert pooled_sigma([quiet, loud]) > (quiet + loud) / 2
+    with pytest.raises(ValueError):
+        pooled_sigma([])
+
+
+def test_the_threshold_tightens_with_replicates():
+    """Replicates are what buy resolution; a single-run gate throws that away."""
+    single = PairGate("p", n_replicates=1, sigma=0.25, delta_pred=0.4, delta_exp=0.4)
+    six = PairGate("p", n_replicates=6, sigma=0.25, delta_pred=0.4, delta_exp=0.4)
+    assert single.threshold == pytest.approx(0.707, abs=1e-3)
+    assert six.threshold == pytest.approx(0.289, abs=1e-3)
+    # The same 0.44-ish effect the 'middle' band actually contains: invisible
+    # at one replicate, resolved at six. This is the design consequence.
+    assert not single.resolved
+    assert six.resolved
+
+
+def test_a_quiet_pair_is_not_buried_by_a_noisy_one():
+    """The masking this exists to prevent.
+
+    Two pairs, six replicates each. The quiet one has a small but clean
+    effect; the loud one is pure spread. A pooled floor judges both by their
+    average and calls the real effect noise.
+    """
+    pairs = rep("quiet", 0.30, 0.30, n=6) + rep("loud", 0.30, 0.30, n=6)
+    gates = {g.chemistry_id: g for g in
+             gate_by_pair(pairs, {"quiet": 0.04, "loud": 0.56})}
+
+    assert gates["quiet"].resolved          # own floor 0.046
+    assert not gates["loud"].resolved       # own floor 0.647
+    # Pooled, both would have been judged against the same number and the
+    # quiet pair's real effect would have gone the same way as the noise.
+    pooled = 2 * pooled_sigma([0.04, 0.56]) * (2 / 6) ** 0.5
+    assert abs(gates["quiet"].delta_pred) < pooled
+
+
+def test_an_unresolved_pair_has_no_sign():
+    """Reading a direction off noise would manufacture ~50% accuracy."""
+    gate = PairGate("p", n_replicates=4, sigma=0.5, delta_pred=0.01, delta_exp=2.0)
+    assert not gate.resolved
+    assert gate.sign_correct is None
+    # Resolved but the experiment itself is flat: also unscoreable.
+    flat = PairGate("p", n_replicates=4, sigma=0.01, delta_pred=0.5, delta_exp=0.0)
+    assert flat.resolved and flat.sign_correct is None
+    wrong = PairGate("p", n_replicates=4, sigma=0.01, delta_pred=-0.5, delta_exp=2.0)
+    assert wrong.resolved and wrong.sign_correct is False
+
+
+def test_a_pair_without_a_measured_sigma_is_skipped_not_borrowed():
+    """Lending a floor is how the masking gets back in through the side door."""
+    pairs = rep("has_sigma", 1.0, 1.0, n=3) + rep("no_sigma", 1.0, 1.0, n=3)
+    gates = gate_by_pair(pairs, {"has_sigma": 0.1})
+    assert [g.chemistry_id for g in gates] == ["has_sigma"]
+
+
+def test_replicates_are_averaged_and_ambiguous_ones_dropped():
+    pairs = rep("p", 1.0, 0.6, n=2) + rep("p", 1.0, 0.2, n=1)
+    ambiguous = Pair("p__bad", exp_eutomer=1.0, exp_distomer=0.0,
+                     pred_eutomer=99.0, pred_distomer=0.0,
+                     stereo_eutomer="ambiguous", stereo_distomer="correct",
+                     realized_eutomer=EUT, realized_distomer=DIS, chemistry_id="p")
+    gate, = gate_by_pair(pairs + [ambiguous], {"p": 0.1})
+    assert gate.n_replicates == 3
+    assert gate.delta_pred == pytest.approx((0.6 + 0.6 + 0.2) / 3)

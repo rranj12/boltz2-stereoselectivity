@@ -34,9 +34,13 @@ coordinates that survive are ours rather than a re-embedded ETKDG conformer,
 `parse_ccd_residue` accepts it, and native/reflected arms come back with
 opposite handedness. All checks pass.
 
-That means the crossover arm needs no fork. A fork is still required for
-checkpoint 3 (the affinity-stage coordinates), but that is now a separate,
-optional question rather than a blocker.
+That means the crossover arm needs no fork.
+
+**Checkpoint 3 needs no fork either.** `capture.capture_forward` wraps
+`AffinityModule.forward` and saves the coordinates the head is handed, so the
+affinity-stage geometry is readable without patching Boltz. Verified on a GPU
+and used for all 48 noise-floor runs; `realized_stereo` in the results CSV is
+that verdict, not a re-read of the output CIF.
 
 **The analysis can tell the hypotheses apart.** `scripts/analyze.py
 --synthetic {conformer,smiles,flat}` fabricates outputs under a stated
@@ -159,9 +163,18 @@ half-solving it.
   changes the diffusion conditioning, so the pose moves too. Isolating the
   conformer cleanly means holding `x_pred` fixed, which needs the fork
   (capture point: `boltz2.py:624`).
-- **Checkpoint 3 is unreachable.** The affinity head scores a re-diffused
-  structure that is never written to disk. Any stereo verdict from an output
-  CIF is checkpoint 2.
+- **A stereo verdict read off an output CIF is checkpoint 2, not 3.** The
+  affinity head scores a re-diffused structure Boltz never writes to disk.
+  That geometry is reachable -- `capture.verify_run` records it -- but only on
+  the captured path. The gap is large enough to matter: across the 48
+  noise-floor runs the ranked CIF and the captured affinity input agreed on
+  only 27, so the CIF is close to uninformative about what was scored.
+- **Boltz inverts stereocentres during structure generation.** 18 of 48
+  noise-floor runs handed the affinity head the wrong enantiomer, seed-
+  dependently, while `parsed_input` and `reference_conformer` were correct in
+  all 48. Any paired comparison must condition on the Checkpoint 3 verdict or
+  it silently averages over runs that scored the other twin, which attenuates
+  a real effect toward zero and makes a null uninterpretable.
 - **`pilot.csv` pairs are same-assay but not same-lab-protocol verified.**
   One assay id is a strong constraint, not a perfect one.
 - **The MSA must be shared across a pair's arms.** With `--use_msa_server`,

@@ -60,6 +60,11 @@ class Pair:
     # mirror images -- the confound in its untreated state.
     conformer_eutomer: str = "native_eutomer"
     conformer_distomer: str = "native_distomer"
+    # The chemistry pair this replicate belongs to. `pair_id` above is unique
+    # per replicate, so it cannot group them; per-pair gating needs the
+    # un-suffixed id to pool a pair's own replicates. Empty when unset, which
+    # puts every pair in one anonymous group and reproduces the pooled view.
+    chemistry_id: str = ""
 
     @property
     def delta_exp(self) -> float:
@@ -144,6 +149,101 @@ def noise_sigma(replicate_preds: list[float]) -> float:
     if len(replicate_preds) < 2:
         raise ValueError("need at least 2 replicates")
     return statistics.stdev(replicate_preds)
+
+
+def pooled_sigma(sigmas: list[float]) -> float:
+    """Combine per-input sigmas into one.
+
+    Root-mean-square, not the arithmetic mean: sigmas are spreads, so they
+    combine through their variances. The mean of stdevs underestimates, and it
+    underestimates most when the inputs disagree -- which is exactly this
+    dataset, where the measured floor ran from 0.038 to 0.556 across three
+    ligands. A threshold built from the mean would be too permissive precisely
+    where the noise is worst.
+    """
+    if not sigmas:
+        raise ValueError("need at least one sigma")
+    return (statistics.fmean(s * s for s in sigmas)) ** 0.5
+
+
+@dataclass(frozen=True)
+class PairGate:
+    """One chemistry pair judged against its own noise, not the pooled floor.
+
+    A single flat threshold across targets is the wrong instrument here. The
+    measured floor varies by more than an order of magnitude between ligands,
+    so a pooled 2-sigma gate is simultaneously too strict for the quiet targets
+    (burying real effects that are small but clean) and too loose for the noisy
+    ones (passing differences that are only spread). Each pair carries its own.
+    """
+
+    chemistry_id: str
+    n_replicates: int
+    # Single-run sigma for this pair's own inputs, pooled across its arms.
+    sigma: float
+    # Mean over replicates, eutomer - distomer, in pAct.
+    delta_pred: float
+    delta_exp: float
+
+    @property
+    def threshold(self) -> float:
+        """2 sigma of a DIFFERENCE OF MEANS -- not of a single run.
+
+        Two means of n replicates each, so the standard error of their
+        difference is sigma * sqrt(2/n). Replicates are what buy resolution:
+        at n=1 this is 2.83 sigma and most real effects here are invisible; by
+        n=6 it is 1.15 sigma. Gating a replicate-averaged delta against a
+        single-run 2 sigma would throw that away and under-call every pair.
+        """
+        return 2 * self.sigma * (2 / self.n_replicates) ** 0.5
+
+    @property
+    def resolved(self) -> bool:
+        """Does the predicted difference clear this pair's own noise?"""
+        return abs(self.delta_pred) > self.threshold
+
+    @property
+    def sign_correct(self) -> bool | None:
+        """Direction agreement, or None when either side is flat.
+
+        Only meaningful for a resolved pair; an unresolved delta has no
+        trustworthy sign, so reading one off noise would manufacture a 50%
+        accuracy out of nothing.
+        """
+        if not self.resolved or self.delta_exp == 0:
+            return None
+        return (self.delta_pred > 0) == (self.delta_exp > 0)
+
+
+def gate_by_pair(pairs: list[Pair], sigma_by_pair: dict[str, float]) -> list[PairGate]:
+    """One PairGate per chemistry pair, averaging that pair's replicates.
+
+    `sigma_by_pair` maps a chemistry id to the single-run sigma measured from
+    that pair's own replicate groups. A pair with no measured sigma is skipped
+    rather than given the pooled one: substituting a borrowed floor is how a
+    quiet target ends up judged by a noisy target's spread, which is the thing
+    this function exists to prevent.
+    """
+    grouped: dict[str, list[Pair]] = {}
+    for pair in pairs:
+        if pair.usable:
+            grouped.setdefault(pair.chemistry_id, []).append(pair)
+
+    gates = []
+    for chemistry_id, replicates in sorted(grouped.items()):
+        sigma = sigma_by_pair.get(chemistry_id)
+        if sigma is None:
+            continue
+        gates.append(
+            PairGate(
+                chemistry_id=chemistry_id,
+                n_replicates=len(replicates),
+                sigma=sigma,
+                delta_pred=statistics.fmean(p.delta_pred for p in replicates),
+                delta_exp=statistics.fmean(p.delta_exp for p in replicates),
+            )
+        )
+    return gates
 
 
 def sign_accuracy(pairs: list[Pair]) -> float | None:

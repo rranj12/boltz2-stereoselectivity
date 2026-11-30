@@ -28,9 +28,26 @@ The [pilot results](data/pilot/RESULTS.md) show initial stereo flips falling fro
 steering to 0/18 with steering, while affinity-stage flips were 9/18 and 10/18 respectively.
 Both experimentally selective pairs had near-zero mean predicted differences in both arms.
 These are single-sequence, one-target results; they do not isolate coordinate sensitivity.
-The full 40–80-pair benchmark remains unbuilt. Local validation passes 88 tests, including
+The full 40–80-pair benchmark remains unbuilt. Local validation passes 214 tests, including
 simulated head capture and deliberately inverted coordinates. Raw GPU artifacts and
 per-run reports are stored separately in `results/pilot/` and the dedicated Modal volume.
+
+**The noise floor is measured.** 48 Modal runs with real MSAs — three ligands × two arms ×
+eight replicates of one identical input. Full numbers and reading in
+[results/noise_floor_SUMMARY.md](results/noise_floor_SUMMARY.md). Three results carry
+forward into every later run:
+
+- σ ≈ 0.25 pAct pooled, but 0.038 to 0.556 across the three ligands. A single flat
+  threshold is the wrong instrument at that spread, so `analyze.py` now gates each pair
+  against its own floor and reports the pooled view beside it.
+- `native − substituted = −0.024 pAct`. The unseeded ETKDG conformer contributes nothing
+  measurable, so pinning it is **not** required for a paired comparison. The substitution
+  machinery stays for provenance, not for variance reduction.
+- 18 of 48 runs scored an inverted stereocentre while the parsed input and reference
+  conformer were correct in all 48 — the inversion is downstream, in structure generation,
+  and the ranked CIF agrees with what was actually scored on only 27 of 48 runs. This is
+  what Checkpoint 3 capture exists to see, and it is why paired analysis must condition
+  on that verdict rather than average over it.
 
 | Module | Implemented |
 |---|---|
@@ -161,6 +178,13 @@ score to `6 - affinity_pred_value` before comparison.
 - **Sign accuracy:** matching directions among nonzero experimental and predicted deltas.
   Exact predicted ties are excluded, so interpret this alongside flat fraction.
 - **Flat fraction:** proportion with |Δpredicted| at or below a supplied threshold.
+- **Per-pair gating:** each pair judged against σ measured from its own replicates, not
+  the pooled floor, since the measured floor varies by more than 10× between ligands and a
+  pooled threshold is simultaneously too strict for the quiet targets and too loose for the
+  noisy ones. The threshold is `2σ·√(2/n)` — two standard errors of a *difference of
+  means*, so replicate count sets resolution: 2.83σ at n=1, 1.15σ at n=6. `analyze.py`
+  prints both views and names any pair the two gates disagree about. A pair with no
+  measured σ is skipped rather than lent the pooled one.
 - **Mean absolute deltas:** experimental and predicted effect magnitudes.
 - **Same-stereoisomer conditional:** mean |Δpredicted| among pairs whose supplied canonical
   realized isomeric SMILES match. Per-member correctness labels cannot identify this group.

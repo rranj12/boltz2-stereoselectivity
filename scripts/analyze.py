@@ -5,8 +5,12 @@ Produces the chain the project is after, one row per pair per replicate:
     requested stereo -> reference conformer -> realized pose stereo
     -> predicted affinity -> experimental affinity
 
-Checkpoint 3 (the affinity-stage geometry) is absent by construction: Boltz
-never writes it. See the README's finding 2.
+Checkpoint 3 (the affinity-stage geometry) is reached by `capture.verify_run`,
+which hooks `AffinityModule.forward` and records the coordinates the head is
+actually handed. Boltz still never writes them, so `--out-dir` runs fall back
+to re-reading the output CIF -- that is Checkpoint 2, a near-miss. Prefer
+`--predictions`, whose verdicts come from the capture. The distinction is not
+academic: on the noise floor the two agreed on only 27 of 48 runs.
 
 The `--synthetic` mode fabricates outputs under an explicit hypothesis so the
 whole path can be exercised without a GPU. That is not a toy: it is a power
@@ -28,7 +32,13 @@ from rdkit import Chem
 
 from stereobench.boltz_io import find_structure_cif, read_affinity_pic50
 from stereobench.conformer import named_template
-from stereobench.metrics import Pair, noise_sigma, summarize
+from stereobench.metrics import (
+    Pair,
+    gate_by_pair,
+    noise_sigma,
+    pooled_sigma,
+    summarize,
+)
 from stereobench.stereo import mol_from_3d
 from stereobench.structure import ligand_from_cif, verify_prediction
 
@@ -136,6 +146,8 @@ def build_pairs(table: pd.DataFrame) -> list[Pair]:
         pairs.append(
             Pair(
                 pair_id=f"{pair_id}__r{replicate}",
+                # Unsuffixed, so per-pair gating can pool this pair's replicates.
+                chemistry_id=str(pair_id),
                 exp_eutomer=a.eutomer_pact,
                 exp_distomer=a.distomer_pact,
                 pred_eutomer=a.pred_pic50,
@@ -255,30 +267,100 @@ def main() -> None:
     table.to_csv(args.table, index=False)
 
     # The noise floor, measured from replicates of identical inputs. Every
-    # threshold below is derived from it rather than chosen.
-    sigmas = [
-        noise_sigma(list(group.pred_pic50))
-        for _, group in table.groupby(["pair_id", "arm_id"])
+    # threshold below is derived from it rather than chosen. Kept per pair as
+    # well as pooled: the measured floor varies by more than 10x between
+    # ligands, so the pooled number is an average over targets that behave
+    # nothing alike and masks the quiet ones.
+    sigma_by_arm = {
+        key: noise_sigma(list(group.pred_pic50))
+        for key, group in table.groupby(["pair_id", "arm_id"])
         if len(group) >= 2
-    ]
-    if not sigmas:
+    }
+    if not sigma_by_arm:
         raise SystemExit(
             "no input group has 2+ replicates, so there is no noise floor. Sigma is "
             "undefined here, NOT zero: a zero floor would make every difference "
             "below read as significant. Run with --replicates > 1, or measure the "
             "floor first with scripts/build_noise_floor.py + read_noise_floor.py."
         )
-    sigma = float(pd.Series(sigmas).mean())
+    sigma_by_pair: dict[str, list[float]] = {}
+    for (pair_id, _arm), value in sigma_by_arm.items():
+        sigma_by_pair.setdefault(str(pair_id), []).append(value)
+    sigma_by_pair = {k: pooled_sigma(v) for k, v in sigma_by_pair.items()}
+
+    sigma = pooled_sigma(list(sigma_by_arm.values()))
     threshold = 2 * sigma
 
-    print(f"\nnoise floor sigma : {sigma:.3f} pAct  (from {len(sigmas)} input groups)")
-    print(f"flat threshold 2s : {threshold:.3f}")
+    print(f"\nnoise floor sigma : {sigma:.3f} pAct  (from {len(sigma_by_arm)} input groups)")
+    print(f"flat threshold 2s : {threshold:.3f}  (single run)")
 
     pairs = build_pairs(table)
     if pairs:
-        print("\n--- paired metrics (native arms) ---")
+        print("\n--- paired metrics, pooled floor (native arms) ---")
         for key, value in summarize(pairs, threshold).items():
             print(f"{key:35s} {value}")
+
+    gates = gate_by_pair(pairs, sigma_by_pair) if pairs else []
+    if gates:
+        print("\n--- per-pair gating: each pair against its OWN noise ---")
+        print(
+            f"{'pair':46s} {'n':>2s} {'sigma':>6s} {'thresh':>7s} "
+            f"{'d_pred':>7s} {'d_exp':>7s}  verdict"
+        )
+        for gate in gates:
+            if not gate.resolved:
+                verdict = "within noise"
+            elif gate.sign_correct is None:
+                verdict = "resolved, experiment flat"
+            else:
+                verdict = "resolved, sign " + ("MATCHES" if gate.sign_correct else "WRONG")
+            print(
+                f"{gate.chemistry_id[:46]:46s} {gate.n_replicates:2d} "
+                f"{gate.sigma:6.3f} {gate.threshold:7.3f} "
+                f"{gate.delta_pred:+7.3f} {gate.delta_exp:+7.3f}  {verdict}"
+            )
+
+        resolved = [g for g in gates if g.resolved]
+        signed = [g for g in resolved if g.sign_correct is not None]
+        print(f"\nresolved above own noise : {len(resolved)} of {len(gates)}")
+        if signed:
+            hits = sum(1 for g in signed if g.sign_correct)
+            print(f"sign accuracy (resolved) : {hits}/{len(signed)}")
+        else:
+            print("sign accuracy (resolved) : undefined, no resolved pair has a "
+                  "non-zero experimental delta")
+        # A pooled gate would have judged these against the pooled threshold.
+        # Printing the disagreement is the point of keeping both views.
+        differs = [g for g in gates if g.resolved != (abs(g.delta_pred) > threshold)]
+        if differs:
+            print(
+                f"\n{len(differs)} pair(s) are called differently by the two gates "
+                "-- their own floor disagrees with the pooled one:"
+            )
+            for gate in differs:
+                side = "only per-pair" if gate.resolved else "only pooled"
+                print(
+                    f"  {gate.chemistry_id[:46]:46s} {side:14s} "
+                    f"own {gate.threshold:.3f} vs pooled {threshold:.3f}"
+                )
+
+        gate_path = args.table.with_name(args.table.stem + "_pair_gates.csv")
+        pd.DataFrame(
+            [
+                {
+                    "chemistry_id": g.chemistry_id,
+                    "n_replicates": g.n_replicates,
+                    "sigma": g.sigma,
+                    "threshold": g.threshold,
+                    "delta_pred": g.delta_pred,
+                    "delta_exp": g.delta_exp,
+                    "resolved": g.resolved,
+                    "sign_correct": g.sign_correct,
+                }
+                for g in gates
+            ]
+        ).to_csv(gate_path, index=False)
+        print(f"\nwrote {gate_path}")
 
     print("\n--- crossover: which input drives affinity? ---")
     effect = crossover_effect(table)

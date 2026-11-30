@@ -7,7 +7,12 @@ name = "stereobench"
 version = "0.1.0"
 description = "Does Boltz-2's affinity head respond to stereochemistry?"
 requires-python = ">=3.10"
-dependencies = ["rdkit", "pandas", "numpy", "certifi"]
+# rdkit is pinned to the version in the Modal image (modal_app.py). The
+# substituted-ligand route moves RDKit mols between here and the container as
+# pickles, and a newer local RDKit writes a pickle format the container cannot
+# read -- seen in the smoke test as "Depickling from a version number (16.4)
+# that is higher than our version (16.2)". Keep these two in step.
+dependencies = ["rdkit==2024.9.6", "pandas", "numpy", "certifi"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
