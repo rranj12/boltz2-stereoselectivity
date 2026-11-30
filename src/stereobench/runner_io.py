@@ -80,6 +80,40 @@ def missing_substituted_codes(codes, available) -> set[str]:
     return wanted - {str(name) for name in available}
 
 
+def run_root(name: str, subdir: str = "", base: str = "/data/runs") -> str:
+    """Where one run's artifacts live on the volume, optionally namespaced.
+
+    Two manifests built from the same pair set share `run_name` for every arm
+    they have in common: `build_run.py` names a run after pair, arm and
+    replicate, and says nothing about which manifest it came from. So the
+    native arms of `--mode native` and `--mode crossover` collide exactly --
+    same name, same seed, different input, because one passes the ligand as
+    `smiles:` and the other as a substituted `ccd:` code.
+
+    That collision is caught rather than silently honoured: `predict_run`
+    compares the saved case and refuses a name already used for a different
+    one. Good, but it means the second manifest cannot run at all until its
+    runs are given somewhere else to live. Hence `subdir`.
+
+    Empty by default, which resolves to exactly the old layout -- an empty
+    path component contributes nothing -- so runs already on the volume stay
+    where they are and keep resuming. Pass something only to separate two
+    manifests that share names.
+    """
+    # Surrounding whitespace and slashes are tidied, so "/runA/" is just
+    # "runA" -- still inside the run tree. What cannot be tidied away is an
+    # inner separator or a leading dot.
+    cleaned = subdir.strip().strip("/")
+    if cleaned and ("/" in cleaned or cleaned.startswith(".")):
+        # A traversing or absolute value would place runs outside the run
+        # tree. `/data/weights` is on the same volume, so a stray `..` could
+        # write over the model cache.
+        raise ValueError(
+            f"subdir must be a single plain directory name, got {subdir!r}"
+        )
+    return str(Path(base) / cleaned / name)
+
+
 def unuploaded_msa_names(msas, available) -> list[str]:
     """Cached MSAs a manifest names that are not among `available`, sorted.
 

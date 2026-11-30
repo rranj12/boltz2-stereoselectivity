@@ -29,8 +29,20 @@ Results land in one CSV that `analyze.py --predictions` and
 local path end in the same analysis.
 
 Usage:
-    modal run scripts/modal_mechanistic.py --manifest runs/pilot/manifest.csv \\
+    modal run --detach scripts/modal_mechanistic.py \\
+        --manifest runs/pilot/manifest.csv \\
         --mols runs/pilot/mols --msa-dir data/msa --out results/pilot.csv
+
+Prefer `--detach`. Without it the app is tied to this process, and a dropped
+local connection kills the whole run -- observed once as a `socket.gaierror`
+on the app heartbeat about six rows into a 60-row job.
+
+`--subdir` namespaces the run tree on the volume. Needed whenever two
+manifests built from the same pair set are both run, because `build_run.py`
+names a run after pair, arm and replicate and nothing else: the native arms of
+a `--mode native` and a `--mode crossover` build collide exactly, same name
+and seed with different inputs behind them. Leave it unset and the layout is
+the historical one, so runs already on the volume keep resuming.
 """
 
 import json
@@ -61,24 +73,37 @@ app = modal.App("cs279-boltz-mechanistic")
     max_containers=1,
     volumes={"/data": volume},
 )
-def predict_run(case: dict) -> dict:
-    """One manifest row: predict, capture the affinity head, verify, report."""
+def predict_run(case: dict, subdir: str = "") -> dict:
+    """One manifest row: predict, capture the affinity head, verify, report.
+
+    `subdir` namespaces this run's directory on the volume. It is a separate
+    parameter rather than a key in `case` on purpose: `case` is compared
+    against the saved one to decide whether a finished run can be reused, so
+    adding a key to it would make every report already on the volume compare
+    unequal and stop resuming.
+    """
     import subprocess
     import sys
     import time
 
     from stereobench.boltz_io import parse_affinity
     from stereobench.capture import verify_run
+    from stereobench.runner_io import run_root
 
     name = case["run_name"]
-    root = Path("/data/runs") / name
+    root = Path(run_root(name, subdir))
     report_path = root / "report.json"
     if report_path.exists():
         saved = json.loads(report_path.read_text())
         # A reused run must be the same run. Seeds and YAML both matter.
         if saved.get("case") == case:
             return saved
-        raise ValueError(f"{name} already exists with a different case")
+        raise ValueError(
+            f"{name} already exists with a different case. Two manifests built "
+            "from the same pairs share run names for the arms they have in "
+            f"common; pass --subdir to give this one its own tree under "
+            f"{root.parent}"
+        )
 
     root.mkdir(parents=True, exist_ok=True)
     inp = root / f"{name}.yaml"
@@ -152,6 +177,7 @@ def main(
     msa_dir: str = "",
     limit: int = 0,
     allow_msa_server: bool = False,
+    subdir: str = "",
 ):
     import csv
 
@@ -160,8 +186,12 @@ def main(
     from stereobench.runner_io import (
         missing_substituted_codes,
         rewrite_msa_path,
+        run_root,
         unuploaded_msa_names,
     )
+
+    # Fail here rather than inside 60 containers.
+    run_root("probe", subdir)
 
     rows = list(csv.DictReader(Path(manifest).open()))
     if limit:
@@ -244,7 +274,9 @@ def main(
         )
     print(f"queueing {len(cases)} run(s)")
 
-    calls = [predict_run.spawn(case) for case in cases]
+    if subdir:
+        print(f"runs land under /data/runs/{subdir}/")
+    calls = [predict_run.spawn(case, subdir) for case in cases]
     destination = Path(out)
     destination.parent.mkdir(parents=True, exist_ok=True)
 

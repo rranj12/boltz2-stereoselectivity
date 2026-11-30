@@ -261,3 +261,42 @@ def test_every_code_present_is_clean():
     from stereobench.runner_io import missing_substituted_codes
 
     assert missing_substituted_codes(["NF000"], ["NF000", "NF001"]) == set()
+
+
+# --- run namespacing -------------------------------------------------------
+
+def test_the_default_subdir_reproduces_the_old_layout_exactly():
+    """Runs already on the volume must keep resuming, so this cannot move them."""
+    from stereobench.runner_io import run_root
+
+    assert run_root("nf0__native__r0") == "/data/runs/nf0__native__r0"
+    assert run_root("nf0__native__r0", "") == "/data/runs/nf0__native__r0"
+
+
+def test_a_subdir_separates_manifests_that_share_run_names():
+    """The collision this exists for.
+
+    `build_run.py` names a run after pair, arm and replicate only, so the
+    native arms of a `--mode native` and a `--mode crossover` build of the
+    same pairs are identical strings with different inputs behind them.
+    """
+    from stereobench.runner_io import run_root
+
+    name = "CHEMBL1__CHEMBL2__CHEMBL3__a_native__r0"
+    assert run_root(name, "reflection_crossover") == f"/data/runs/reflection_crossover/{name}"
+    assert run_root(name, "reflection_crossover") != run_root(name)
+
+
+def test_a_traversing_subdir_is_refused():
+    """`/data/weights` is on the same volume as `/data/runs`."""
+    import pytest
+
+    from stereobench.runner_io import run_root
+
+    for bad in ["../weights", "a/b", ".hidden", "..", "runs/../weights"]:
+        with pytest.raises(ValueError, match="single plain directory name"):
+            run_root("r0", bad)
+    # Surrounding whitespace and slashes are tidied, not refused: what comes
+    # out is still a plain name inside the run tree.
+    assert run_root("r0", " runA/ ") == "/data/runs/runA/r0"
+    assert run_root("r0", "/runA") == "/data/runs/runA/r0"
