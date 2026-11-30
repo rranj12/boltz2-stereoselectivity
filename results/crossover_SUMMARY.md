@@ -12,11 +12,44 @@ Pairs are stratified by measured effect: 2 `tail` (Δ 3.71, 4.03), 1 `middle`
 (0.56), 2 `near_zero` (0.004, 0.068). Reproduce with
 `scripts/analyze.py --manifest <manifest> --predictions <results>`.
 
-## Headline: Boltz-2 does not distinguish enantiomers
+## Headline: Boltz never built the requested enantiomer pair
 
-Per-pair gating from the native run, each pair against σ measured from its own
-six replicates. Threshold is `2σ√(2/n)`, two standard errors of a difference
-of means:
+Read this before the gating table below, because it governs how that table can
+be read.
+
+For an enantiomeric pair the two members request opposite configurations, so a
+valid comparison needs Boltz to realize **different** stereoisomers for them.
+Counting what it actually realized, per replicate, across the 30 native
+replicate-pairs:
+
+| what Boltz built for (member a, member b) | count | is the comparison valid? |
+|---|---|---|
+| correct, correct | **0** | would be valid — never happened |
+| flipped, correct | 17 | **void** — both converged on one molecule |
+| correct, flipped | 10 | **void** — both converged on one molecule |
+| flipped, flipped | 3 | valid, but with the two identities swapped |
+
+**27 of 30 comparisons are void.** One member came out as requested and the
+other inverted, so both runs ended up as the *same* stereoisomer and the
+measured Δpred is a molecule against itself. A near-zero Δpred there is
+arithmetic, not evidence about stereoselectivity.
+
+That leaves **n = 3** genuine two-molecule comparisons, and in all three Boltz
+inverted *both* members — so the identities are exchanged and the expected sign
+of Δpred is reversed relative to Δexp.
+
+Mean |Δpred| is 0.063 over the 3 valid comparisons and 0.064 over the 27 void
+ones: indistinguishable. That is *consistent* with genuine insensitivity, and
+it is not evidence for it at n = 3. **The stereoselectivity question is not
+answered by this run.** What is firmly established is the upstream failure:
+Boltz does not reliably build the stereoisomer it is given.
+
+## Per-pair gating (dominated by void comparisons)
+
+Each pair against σ measured from its own six replicates. Threshold is
+`2σ√(2/n)`, two standard errors of a difference of means. Because 27 of 30
+constituent comparisons are void, the Δpred column below mostly measures pose
+noise between two copies of one molecule, **not** a stereochemical difference:
 
 | pair | n | σ | threshold | Δpred | Δexp | verdict |
 |---|---|---|---|---|---|---|
@@ -26,15 +59,25 @@ of means:
 | CHEMBL5428562… | 6 | 0.162 | 0.187 | +0.038 | +0.004 | within noise |
 | CHEMBL5911226… | 6 | 0.267 | 0.308 | +0.015 | +0.555 | within noise |
 
-**0 of 5 pairs resolve above their own noise.** The first row is the one that
-matters: a measured 4.03 log-unit difference — roughly 10,000× in potency —
-predicted as −0.028, wrong sign, against a detection threshold of 0.164. An
-effect 25× smaller than the real one would have been visible. This is a flat
-response, not an underpowered measurement.
+0 of 5 pairs resolve above their own noise, and the thresholds are genuinely
+tight — 0.164 for the first pair against a measured effect of 4.033. But the
+gate is being applied to a Δpred that, for 27 of 30 constituent replicates,
+compares one stereoisomer with itself. So this table does **not** support
+"an effect 25× smaller would have been visible": the effect was not present in
+the inputs being differenced. The precision is real; the contrast is not.
 
 Supporting figures, native run: mean |Δpred| 0.064 against mean |Δexp| 1.675;
-sign accuracy 0.53 (chance); flat fraction 1.00. The reflection run's native
-arms agree at 3 replicates (mean |Δpred| 0.101, flat fraction 1.00).
+sign accuracy 0.53 (chance); flat fraction 1.00 — all subject to the same
+caveat. The reflection run's native arms behave identically at 3 replicates
+(mean |Δpred| 0.101, flat fraction 1.00).
+
+To get a usable answer the run must condition on the Checkpoint 3 verdict and
+keep only replicates where the two members realized different stereoisomers.
+Observed yield is 3/30 = 10%, so roughly 60 replicates per arm per pair would
+be needed for ~6 usable comparisons — about 600 runs for 5 pairs, ~22 GPU
+hours. Reducing the inversion rate would be the cheaper lever if a way exists;
+`--use_potentials` cut initial-stage flips to 0/18 in the earlier pilot and is
+worth testing at the affinity stage for exactly this reason.
 
 ## The graph channel was not measured, and cannot be on this pair set
 
@@ -87,6 +130,10 @@ coordinates, and the coordinates' handedness is close to a coin flip.
   consumes only the native arms. The headline conditional in `metrics.py`
   remains structurally unreachable as the code stands.
 - Checkpoint 3 verdicts are reported but the paired metrics above do **not**
-  condition on them. At 55% inversion that attenuates any real effect toward
-  zero, so the null is weaker than it looks. Conditioning needs more
-  replicates per arm to leave enough usable runs.
+  condition on them, which is why 27 of 30 comparisons are void. See the
+  headline section: this is not mild attenuation, it removes the contrast
+  from the great majority of the data.
+- An earlier revision of this file led with "Boltz-2 does not distinguish
+  enantiomers" and cited the gating table as showing a flat response to a
+  4-log-unit effect. That claim rested on comparisons where Boltz had built
+  the same molecule twice, and is not supported. Corrected above.
