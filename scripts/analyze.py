@@ -23,7 +23,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -161,6 +163,81 @@ def build_pairs(table: pd.DataFrame) -> list[Pair]:
             )
         )
     return pairs
+
+
+def null_modal_share(n_runs: int) -> float:
+    """Expected modal share when each run inverts independently, fair coin.
+
+    The baseline a reader reaches for is 0.5, and it is wrong. `modal_share` is
+    a maximum over the two counts, so it is biased above 0.5 even when there is
+    no preference whatever: at 12 runs a fair coin averages 0.61. Scoring the
+    observed share against 0.5 therefore reads ordinary sampling noise as
+    convergence, and the margin it invents is roughly the size of the real
+    effect -- which is how this measure would have produced a confident wrong
+    answer rather than a quiet one.
+
+    Exact rather than simulated, so the number does not move between runs.
+    """
+    if n_runs <= 0:
+        return float("nan")
+    total = 2**n_runs
+    return (
+        sum(math.comb(n_runs, k) * max(k, n_runs - k) for k in range(n_runs + 1))
+        / total
+        / n_runs
+    )
+
+
+def isomer_convergence(table: pd.DataFrame) -> pd.DataFrame:
+    """Per pair: how many distinct stereoisomers Boltz actually built.
+
+    The per-member `realized_stereo` verdict says whether one run matched its
+    own request. It cannot distinguish the two ways a pair fails, and they call
+    for different conclusions:
+
+      * independent inversion -- each run flips with some probability, so the
+        realized isomers scatter and a pair's runs split near evenly;
+      * convergence -- the model has a preferred isomer for the scaffold and
+        builds it whatever was requested, so a pair's runs pile onto one
+        molecule and the requested configuration barely participates.
+
+    Both show up as "flipped about half the time" when verdicts are pooled
+    across runs, which is how the first reading of this data was written. They
+    are told apart by counting distinct realized molecules per pair, which is
+    what this does. A modal share near 1.0 is convergence; near 0.5 is scatter.
+
+    Native arms only. A crossed arm is given a reflected reference conformer on
+    purpose, so including it would mix a deliberate manipulation into a measure
+    of the model's own behaviour.
+
+    Runs whose structure could not be read back are counted and excluded rather
+    than dropped silently: they would otherwise shrink the denominator and push
+    the modal share up, manufacturing convergence out of missing data.
+    """
+    rows = []
+    native = table[~table.is_crossed] if "is_crossed" in table else table
+    for pair_id, group in native.groupby("pair_id"):
+        realized = group.get("realized_smiles", pd.Series(dtype=str))
+        readable = [s for s in realized if isinstance(s, str) and s]
+        unreadable = len(group) - len(readable)
+        counts = Counter(readable)
+        modal = max(counts.values()) if counts else 0
+        rows.append(
+            {
+                "pair_id": pair_id,
+                "n_runs": len(group),
+                "n_unreadable": unreadable,
+                "n_distinct_isomers": len(counts),
+                "n_modal": modal,
+                # Share of READABLE runs that built the single most common
+                # isomer. 1.0 means every run agreed regardless of request.
+                "modal_share": modal / len(readable) if readable else float("nan"),
+                # What a fair coin would average at this many runs. Not
+                # 0.5: see null_modal_share.
+                "modal_share_null": null_modal_share(len(readable)),
+            }
+        )
+    return pd.DataFrame(rows)
 
 
 def crossover_effect(table: pd.DataFrame) -> dict:
@@ -386,6 +463,39 @@ def main() -> None:
             ]
         ).to_csv(gate_path, index=False)
         print(f"\nwrote {gate_path}")
+
+    convergence = isomer_convergence(table)
+    if not convergence.empty and convergence.n_modal.sum():
+        print("\n--- which stereoisomer did Boltz actually build? ---")
+        print(
+            "Native arms only. A pair requests two different molecules, so "
+            "distinct=1\nmeans every run built one isomer whatever was asked "
+            "for."
+        )
+        for row in convergence.itertuples():
+            flag = "  <- total convergence" if row.n_distinct_isomers == 1 else ""
+            unread = f" unreadable={row.n_unreadable}" if row.n_unreadable else ""
+            print(
+                f"  {str(row.pair_id)[:40]:42s} runs={row.n_runs:3d} "
+                f"distinct={row.n_distinct_isomers} "
+                f"modal={row.modal_share:.0%}{unread}{flag}"
+            )
+        pooled = convergence.modal_share.mean()
+        null = convergence.modal_share_null.mean()
+        print(f"\n  mean modal share {pooled:.0%} against a null of {null:.0%}")
+        print(
+            "  The null is NOT 50%. Modal share is a maximum over two counts,\n"
+            "  so independent fair-coin inversion already averages well above\n"
+            "  half at these run counts; scoring against 50% would read\n"
+            "  sampling noise as a preference."
+        )
+        if pooled > null:
+            print(
+                "  Above the null means the model prefers one isomer per\n"
+                "  scaffold and the requested configuration has little\n"
+                "  influence -- which is why paired comparisons so often end up\n"
+                "  comparing a molecule with itself."
+            )
 
     print("\n--- crossover: which input drives affinity? ---")
     effect = crossover_effect(table)
