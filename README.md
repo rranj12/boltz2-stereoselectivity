@@ -61,7 +61,12 @@ Next steps:
 
 1. Finish the [primary-source and construct audit](data/pilot/AUDIT.md); the pilot includes
    a review-derived Ki pair and two IC50 pairs from one assay.
-2. Curate additional targets and diastereomer controls before expanding to 40–80 pairs.
+2. Curate additional targets before expanding to 40–80 pairs. Diastereomer controls
+   are needed too, but not from this archive: StereoAtlas holds eutomer/distomer
+   pairs, which invert every centre at once, so 180 of 180 sampled multi-stereocentre
+   candidates classify as enantiomers. They require a separate ChEMBL epimer pass
+   — see *The graph channel was not measured* in
+   [`results/crossover_SUMMARY.md`](results/crossover_SUMMARY.md).
 3. Add controlled coordinate substitutions with fixed upstream representations for claims
    about information pathways. The capture hook alone does not perform those interventions.
 

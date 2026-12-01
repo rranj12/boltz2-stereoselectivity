@@ -93,8 +93,29 @@ cells, and half the GPU time computed duplicate inputs.
 
 **More enantiomer pairs cannot fix this.** For enantiomers, flipping the graph
 and reflecting the conformer are the same manipulation. Separating the two
-channels requires diastereomers (≥2 stereocentres), of which the curated set
-contains none. That is a `shortlist.py` curation filter, not new machinery.
+channels requires diastereomers: a pair differing at *some but not all*
+stereocentres, so that the graph changes without the conformer being a pure
+reflection.
+
+**StereoAtlas cannot supply them, and relaxing the filters will not help.** An
+earlier revision of this file called that a `shortlist.py` curation filter
+rather than new machinery. That was wrong, and wrong in an expensive way: the
+filter change it suggests returns an empty set, which looks like a curation
+accident rather than a structural limit.
+
+The archive is built from eutomer/distomer pairs, and that relationship means
+inversion of the *whole* molecule. Every centre flips together, so a candidate
+with five stereocentres is no more likely to yield a diastereomer than one with
+a single centre. Checked directly against `classify_pair`, over the 2456 human
+candidates in `candidates.csv` with ≥2 stereocentres: the first 80, and a
+further random 100 (`sample(100, random_state=0)`, spanning 2–5 stereocentres).
+
+    180 of 180 classified `enantiomers`. Zero diastereomers.
+
+So the graph channel is not measurable on this archive at any sample size. A
+diastereomer arm needs epimer pairs assembled from ChEMBL directly — a second
+curation path with its own same-assay requirement, not a flag on the existing
+one. Budget it as new work.
 
 What the degeneracy *does* establish: those paired inputs differ only in their
 stored CIP labels, and the predictions agree bit for bit. Declared graph
