@@ -1,0 +1,2 @@
+run_name,pred_pic50,realized_stereo,realized_smiles,stereo_parsed_input,stereo_reference_conformer,stereo_initial,elapsed_seconds
+nf0__substituted__r0,6.284105598926544,correct,C[C@@H](C(=O)Nc1cc(C(=O)Nc2ccc(-c3ccccc3F)nc2)ccc1OC(F)(F)F)N1CCOCC1,correct,correct,flipped,107.164790171

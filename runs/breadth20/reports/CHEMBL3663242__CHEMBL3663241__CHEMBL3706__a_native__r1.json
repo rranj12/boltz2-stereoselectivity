@@ -1,0 +1,66 @@
+{
+  "parsed_input": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C[C@H]1Cn2c(nnc2-c2cnccn2)C(=O)N1Cc1cccc(C(F)(F)F)c1Cl"
+  },
+  "reference_conformer": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C[C@H]1Cn2c(nnc2-c2cnccn2)C(=O)N1Cc1cccc(C(F)(F)F)c1Cl"
+  },
+  "affinity": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C[C@H]1Cn2c(nnc2-c2cnccn2)C(=O)N1Cc1cccc(C(F)(F)F)c1Cl"
+  },
+  "initial": {
+    "status": "flipped",
+    "n_centres": 1,
+    "n_inverted": 1,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C[C@@H]1Cn2c(nnc2-c2cnccn2)C(=O)N1Cc1cccc(C(F)(F)F)c1Cl"
+  },
+  "affinity_ensemble_coordinate_match": true,
+  "boltz_commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+  "affinity_capture": "CHEMBL3663242__CHEMBL3663241__CHEMBL3706__a_native__r1_affinity_call_0.npz",
+  "case": {
+    "run_name": "CHEMBL3663242__CHEMBL3663241__CHEMBL3706__a_native__r1",
+    "boltz_seed": 1001,
+    "smiles": "C[C@H]1Cn2c(nnc2-c2cnccn2)C(=O)N1Cc1cccc(C(F)(F)F)c1Cl",
+    "ligand_code": "",
+    "use_msa_server": false,
+    "yaml": "version: 1\nsequences:\n  - protein:\n      id: A\n      sequence: MPACCSCSDVFQYETNKVTRIQSMNYGTIKWFFHVIIFSYVCFALVSDKLYQRKEPVISSVHTKVKGIAEVKEEIVENGVKKLVHSVFDTADYTFPLQGNSFFVMTNFLKTEGQEQRLCPEYPTRRTLCSSDRGCKKGWMDPQSKGIQTGRCVVYEGNQKTCEVSAWCPIEAVEEAPRPALLNSAENFTVLIKNNIDFPGHNYTTRNILPGLNITCTFHKTQNPQCPIFRLGDIFRETGDNFSDVAIQGGIMGIEIYWDCNLDRWFHHCRPKYSFRRLDDKTTNVSLYPGYNFRYAKYYKENNVEKRTLIKVFGIRFDILVFGTGGKFDIIQLVVYIGSTLSYFGLAAVFIDFLIDTYSSNCCRSHIYPWCKCCQPCVVNEYYYRKKCESIVEPKPTLKYVSFVDESHIRMVNQQLLGRSLQDVKGQEVPRPAMDFTDLSRLPLALHDTPPIPGQPEEIQLLRKEATPRSRDSPVWCQCGSCLPSQLPESHRCLEELCCRKKPGACITTSELFRKLVLSRHVLQFLLLYQEPLLALDVDSTNSRLRHCAYRCYATWRFGSQDMADFAILPSCCRWRIRKEFPKSEGQYSGFKSPY\n      msa: /data/msa/CHEMBL4805.csv\n  - ligand:\n      id: B\n      smiles: 'C[C@H]1Cn2c(nnc2-c2cnccn2)C(=O)N1Cc1cccc(C(F)(F)F)c1Cl'\nproperties:\n  - affinity:\n      binder: B\n"
+  },
+  "pic50": 7.893968105316162,
+  "affinity_pred_value": -1.893968105316162,
+  "elapsed_seconds": 122.32834501499997,
+  "mirror_probe": {
+    "delta_pic50_mirrored": -0.021462797407529356,
+    "delta_pic50_far": 0.0012655955483794213,
+    "calls": [
+      {
+        "call": 0,
+        "pred_orig": -2.096442222595215,
+        "pred_mirrored": -2.057483673095703,
+        "pred_far": -2.0826468467712402,
+        "delta_pic50_mirrored": -0.040332203800563814,
+        "delta_pic50_far": -0.014281792222394944
+      },
+      {
+        "call": 1,
+        "pred_orig": -1.691494107246399,
+        "pred_mirrored": -1.6889890432357788,
+        "pred_far": -1.70773446559906,
+        "delta_pic50_mirrored": -0.002593391014494896,
+        "delta_pic50_far": 0.016812983319153787
+      }
+    ]
+  }
+}

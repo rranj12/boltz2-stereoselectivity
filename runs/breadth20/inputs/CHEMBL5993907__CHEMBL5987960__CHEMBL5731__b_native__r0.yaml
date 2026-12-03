@@ -1,0 +1,12 @@
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MCDAFVGTWKLVSSENFDDYMKEVGVGFATRKVAGMAKPNMIISVNGDVITIKSESTFKNTEISFILGQEFDEVTADDRKVKSTITLDGGVLVHVQKWDGKSTTIKRKREDDKLVVECVMKGVTSTRVYERA
+      msa: /Users/rishabhranjan/cs279/boltz2-stereoselectivity/data/msa/CHEMBL2083.csv
+  - ligand:
+      id: B
+      smiles: 'O=C(O)C1=C(C(=O)Nc2sc3c(c2-c2nc(C4CC4)no2)CC[C@@H](F)C3)CCCC1'
+properties:
+  - affinity:
+      binder: B

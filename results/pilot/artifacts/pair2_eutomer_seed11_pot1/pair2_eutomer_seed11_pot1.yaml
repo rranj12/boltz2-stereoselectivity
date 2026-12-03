@@ -1,0 +1,12 @@
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: MADEEKLPPGWEKRMSRSSGRVYYFNHITNASQWERPSGNSSSGGKNGQGEPARVRCSHLLVKHSQSRRPSSWRQEKITRTKEEALELINGYIQKIKSGEEDFESLASQFSDCSSAKARGDLGAFSRGQMQKPFEDASFALRTGEMSGPVFTDSGIHIILRTE
+      msa: empty
+  - ligand:
+      id: B
+      smiles: 'CO[C@@H]1CCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1'
+properties:
+  - affinity:
+      binder: B

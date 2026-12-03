@@ -1,0 +1,98 @@
+✓ Initialized. View run at 
+https://modal.com/apps/rishabh12ranjan/main/ap-B5QxQhgaSBXO9s2hrd4RJZ
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/rishabhranjan/cs279/boltz2-stereoselectivity/scripts/modal_msas.py
+├── ✓ Uploaded /Users/rishabhranjan/cs279/boltz2-stereoselectivity/src
+└── ✓ Created Function fetch_one.
+20 target(s) needed, 7 already local, fetching 13
+
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]COMPLETE: 100%|██████████| 150/150 [elapsed: 00:01 remaining: 00:00]
+
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]COMPLETE: 100%|██████████| 150/150 [elapsed: 00:01 remaining: 00:00]
+
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:01 remaining: 00:00]
+
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:01 remaining: 00:00]
+
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]COMPLETE: 100%|██████████| 150/150 [elapsed: 00:01 remaining: 00:00]
+COMPLETE: 100%|██████████| 150/150 [elapsed: 00:01 remaining: 00:00]
+
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:01 remaining: 00:00]
+COMPLETE: 100%|██████████| 150/150 [elapsed: 00:01 remaining: 00:00]
+
+  CHEMBL1825: 1712 sequences -> data/msa/CHEMBL1825.csv
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:01 remaining: 00:00]
+
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1A  0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]COMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ASUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+  CHEMBL3371: 9948 sequences -> data/msa/CHEMBL3371.csv
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+[1ACOMPLETE:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:01 remaining: 00:00]
+
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:00 remaining: 00:00]
+[1ACOMPLETE: 100%|██████████| 150/150 [elapsed: 00:02 remaining: 00:00]
+  CHEMBL3714079: 4790 sequences -> data/msa/CHEMBL3714079.csv
+COMPLETE: 100%|██████████| 150/150 [elapsed: 00:03 remaining: 00:00]
+  CHEMBL340: 14302 sequences -> data/msa/CHEMBL340.csv
+  CHEMBL1741186: 12641 sequences -> data/msa/CHEMBL1741186.csv
+  CHEMBL301: 16384 sequences -> data/msa/CHEMBL301.csv
+  CHEMBL4805: 4806 sequences -> data/msa/CHEMBL4805.csv
+  CHEMBL227: 7536 sequences -> data/msa/CHEMBL227.csv
+  CHEMBL249: 10584 sequences -> data/msa/CHEMBL249.csv
+  CHEMBL2083: 9460 sequences -> data/msa/CHEMBL2083.csv
+  CHEMBL224: 11901 sequences -> data/msa/CHEMBL224.csv
+  CHEMBL236: 9694 sequences -> data/msa/CHEMBL236.csv
+  CHEMBL332: 16384 sequences -> data/msa/CHEMBL332.csv
+
+wrote 13 alignment(s) into data/msa and onto the volume
+Now rebuild with --msa-dir data/msa so every arm points at the same file.
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/rishabh12ranjan/main/ap-B5QxQhgaSBXO9s2hrd4RJZ

@@ -1,0 +1,26 @@
+stereochemical_family_id,target_name,target_chembl_id,organism,activity_type,activity_units,compound_chembl_id,compound_name,n_stereoforms,min_variant,min_value,max_variant,max_value,fold_difference,log10_fold_difference,classification
+FAM_43f93ecb33,Thymidine kinase,CHEMBL3308966,Varicella-zoster virus,Vmax,uM/hr,CHEMBL565370,,2,"S,R,S,R",3.4,"S,R,S,S",50.0,14.705882352941178,1.1674910872937636,Strong
+FAM_473180839f,"Alanine racemase, biosynthetic",CHEMBL2833,Escherichia coli K-12,Vmax,/min,CHEMBL4640591,,2,S,820.0,R,11730.0,14.304878048780488,1.1554841597318126,Strong
+FAM_fbcca60a03,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Vmax,nmol/min,CHEMBL4225024,,2,R,0.002,S,0.021,10.5,1.021189299069938,Strong
+FAM_d04899a9fd,UDP-glucuronosyltransferase 2B17,CHEMBL4978,Homo sapiens,Vmax,pmol/min,CHEMBL4169671,,2,"R,R",8.05,"R,S",30.5,3.7888198757763973,0.5785039589789173,Mild
+FAM_f7124c1fec,UDP-glucuronosyltransferase 2B7,CHEMBL4370,Homo sapiens,Vmax,pmol/min/mg protein,CHEMBL1743322,,2,R,2.0,S,7.0,3.5,0.5440680443502757,Mild
+FAM_71dc9ada6c,"Beta 1,3 N-acetylglucosaminyltransferase",CHEMBL1795154,Neisseria meningitidis,Vmax,mM/min,CHEMBL1817950,,2,"R,S,R,S,R,S,R,R,S",0.115,"R,S,R,S,R,S,R,S,S",0.343,2.982608695652174,0.47459627968915885,Mild
+FAM_65680105de,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Vmax,nM/s,CHEMBL2147254,,4,"S,R,R,R,R,S",9.1,"R,R,R,R,S,R",21.7,2.3846153846153846,0.3774183415274359,Mild
+FAM_22ee4a5169,Cytochrome P450 2D6,CHEMBL289,Homo sapiens,Vmax,1/min,CHEMBL195390,,2,S,2.5,R,5.9,2.3600000000000003,0.3729120029701066,Mild
+FAM_331182e1fe,Catechol O-methyltransferase,CHEMBL2023,Homo sapiens,Vmax,nmol/min,CHEMBL3527427,,3,"R,R,S,R",0.59,"R,R,S,S",1.3,2.203389830508475,0.34309134066469266,Mild
+FAM_cd9cd3d57b,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Vmax,nM/s,CHEMBL2147238,,2,"R,R,R,R,S,R",11.1,"R,R,R,R,R,S",24.3,2.1891891891891895,0.3402832948116548,Mild
+FAM_9fc5efbdfe,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Vmax,nmol/min,CHEMBL4228335,,2,S,0.049,R,0.103,2.1020408163265305,0.3226411446766585,Mild
+FAM_e0ca3f7fd4,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Vmax,nM/s,CHEMBL2147242,,2,"S,R,R,R",5.2,"R,R,R,R",8.9,1.7115384615384615,0.2333866630101136,None
+FAM_bfd7e3b592,Sulfotransferase 1A1,CHEMBL4886,Rattus norvegicus,Vmax,nM min-1,CHEMBL151062,,2,S,20.6,R,33.7,1.6359223300970873,0.21376268050218522,None
+FAM_b0395b8646,Trehalose-phosphatase,CHEMBL4105873,Brugia malayi,Vmax,microM/s,CHEMBL4104072,,2,"S,R,S,R,R",0.5839,"R,R,S,R,R",0.9244,1.5831477992806988,0.19952146155578443,None
+FAM_d6447aca19,"Alanine racemase, biosynthetic",CHEMBL2833,Escherichia coli K-12,Vmax,/min,CHEMBL4633056,,2,S,2860.0,R,4475.0,1.5646853146853146,0.19442700652288775,None
+FAM_342d2ab27f,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Vmax,nM/s,CHEMBL2147376,,2,"R,R,R,R,R,S",8.4,"R,R,R,R,S,R",11.8,1.4047619047619049,0.14760272124424376,None
+FAM_331182e1fe,Catechol O-methyltransferase,CHEMBL2372,Rattus norvegicus,Vmax,nmol/min,CHEMBL3527536,,3,"S,R,S,S",2.4,"R,R,S,S",3.3,1.375,0.13830269816628146,None
+FAM_a8c9e0367a,Trehalose-phosphatase,CHEMBL4105873,Brugia malayi,Vmax,microM/s,CHEMBL4094282,,2,"R,R,R,S,S",0.4956,"R,S,R,S,S",0.5703,1.150726392251816,0.06097207388107975,None
+FAM_bf3f26ce99,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Vmax,nM/s,CHEMBL2147374,,3,"R,R,R,R,S,R",10.5,"R,R,R,R,S,S",11.7,1.1142857142857143,0.04699656267622358,None
+FAM_61f66a7ebc,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Vmax,nM/s,CHEMBL2147380,,2,"S,R,R,R,R",12.4,"R,R,R,R,R",13.7,1.1048387096774193,0.04329888199417166,None
+FAM_22275ec9f3,Fatty-acid amide hydrolase 1,CHEMBL3229,Rattus norvegicus,Vmax,nM min-1 mg-1,CHEMBL120526,METHANANDAMIDE,2,R,0.37,S,0.39,1.0540540540540542,0.02286288295950426,None
+FAM_5c30712a0f,Leukotriene A-4 hydrolase,CHEMBL4618,Homo sapiens,Vmax,nM min-1 mg-1,CHEMBL69903,,2,R,135.0,S,140.0,1.037037037037037,0.015794267183231885,None
+FAM_45f59607ca,Amine oxidase [flavin-containing] B,CHEMBL2039,Homo sapiens,Vmax,nmol,CHEMBL408592,,2,"R,S",135.0,"R,S",135.0,1.0,0.0,None
+FAM_0a0bfcf555,Leukotriene A-4 hydrolase,CHEMBL4618,Homo sapiens,Vmax,nM min-1 mg-1,CHEMBL431949,,2,R,30.0,R,30.0,1.0,0.0,None
+FAM_d9a80b0832,Leukotriene A-4 hydrolase,CHEMBL4618,Homo sapiens,Vmax,nM min-1 mg-1,CHEMBL69531,,2,R,265.0,R,265.0,1.0,0.0,None

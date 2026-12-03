@@ -1,0 +1,33 @@
+stereochemical_family_id,target_name,target_chembl_id,organism,activity_type,activity_units,compound_chembl_id,compound_name,n_stereoforms,variant_a,value_a,variant_b,value_b,fold_difference,log10_fold_difference,classification,direction
+FAM_b1eedfa5e5,D-alanyl-D-alanine carboxypeptidase,CHEMBL3350,Streptomyces sp. R61,Kcat,/s,CHEMBL590554,,2,R,7.63,S,0.12,63.583333333333336,1.8033432919072556,Extreme,b_more_potent
+FAM_b1398ed716,2-dehydro-3-deoxy-6-phosphogalactonate aldolase,CHEMBL4296324,Escherichia coli (strain K12),Kcat,/s,CHEMBL1162150,,2,"R,R",0.0085,"R,S",0.35,41.17647058823529,1.6146491186359828,Strong,a_more_potent
+FAM_31afd956b8,Glutamate racemase,CHEMBL6078,Helicobacter pylori (strain ATCC 700392 / 26695) (Campylobacterpylori),Kcat,/min,CHEMBL76232,D-GLUTAMATE,2,R,5.0,S,107.0,21.4,1.3304137733491908,Strong,a_more_potent
+FAM_b1398ed716,KHG/KDPG aldolase,CHEMBL4296292,Escherichia coli (strain K12),Kcat,/s,CHEMBL1162150,,2,"R,R",4.91,"R,S",0.254,19.330708661417322,1.2862477755030304,Strong,b_more_potent
+FAM_4993274ad2,"25-hydroxyvitamin D-1 alpha hydroxylase, mitochondrial",CHEMBL3329080,Mus musculus,Kcat,nmol/min,CHEMBL3623499,,2,"R,S,R,S,S,R",1.76,"R,S,R,S,S,S",31.2,17.727272727272727,1.248641926204293,Strong,a_more_potent
+FAM_525d8eb133,Carbonic anhydrase 3,CHEMBL2885,Homo sapiens,Kcat,10'4/s,CHEMBL104875,D-HISTIDINE,2,R,16.9,S,1.8,9.388888888888888,0.9726141995103674,Moderate,b_more_potent
+FAM_629761f06f,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kcat,10'5/s,CHEMBL379630,D-PHENYLALANINE,2,R,2.3,S,19.8,8.608695652173914,0.9349373542439383,Moderate,a_more_potent
+FAM_629761f06f,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kcat,10^5/s,CHEMBL379630,D-PHENYLALANINE,2,R,2.3,S,19.8,8.608695652173914,0.9349373542439383,Moderate,a_more_potent
+FAM_bad93199ad,Cytochrome P450 2B6,CHEMBL4729,Homo sapiens,Kcat,/min,CHEMBL5220410,,2,R,0.2319,S,1.477,6.369124622682191,0.8040797466739622,Moderate,a_more_potent
+FAM_fb343010ba,Deoxycytidine kinase,CHEMBL2447,Homo sapiens,Kcat,/s,CHEMBL1210987,,2,"S,S,R,R",0.0214,"S,S,R,S",0.1221,5.705607476635515,0.7563018905956916,Moderate,a_more_potent
+FAM_b1eedfa5e5,Beta-lactamase,CHEMBL2725,Enterobacter cloacae,Kcat,/s,CHEMBL590554,,2,R,1.17,S,6.6,5.641025641025641,0.7513580737957071,Moderate,a_more_potent
+FAM_31afd956b8,Glutamate racemase,CHEMBL5298,Enterococcus faecalis (strain ATCC 700802 / V583),Kcat,/min,CHEMBL76232,D-GLUTAMATE,2,R,704.0,S,1500.0,2.1306818181818183,0.3285185999135691,Mild,a_more_potent
+FAM_79b07c40ac,"25-hydroxyvitamin D-1 alpha hydroxylase, mitochondrial",CHEMBL3329080,Mus musculus,Kcat,/min,CHEMBL3823776,,2,"R,S,R,S,S,R",1.17,"R,S,R,S,S,S",2.46,2.1025641025641026,0.3227492453572175,Mild,a_more_potent
+FAM_629761f06f,Carbonic anhydrase 6,CHEMBL3025,Homo sapiens,Kcat,10^5/s,CHEMBL379630,D-PHENYLALANINE,2,R,4.9,S,10.3,2.1020408163265305,0.3226411446766585,Mild,a_more_potent
+FAM_629761f06f,Carbonic anhydrase 14,CHEMBL3510,Homo sapiens,Kcat,10^5/s,CHEMBL379630,D-PHENYLALANINE,2,R,6.1,S,12.5,2.0491803278688527,0.31158017799728943,Mild,a_more_potent
+FAM_0f48eb2aca,Carbonic anhydrase 6,CHEMBL3025,Homo sapiens,Kcat,10'5/s,CHEMBL292303,D-TRYPTOPHAN,2,R,4.8,S,9.5,1.9791666666666667,0.29648236791326055,None,a_more_potent
+FAM_525d8eb133,Carbonic anhydrase 15,CHEMBL5973,Mus musculus,Kcat,10'5/s,CHEMBL104875,D-HISTIDINE,2,R,15.0,S,8.5,1.7647058823529411,0.2466723333413885,None,b_more_potent
+FAM_525d8eb133,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kcat,10'6/s,CHEMBL104875,D-HISTIDINE,2,R,2.7,S,4.3,1.5925925925925923,0.20210469142059914,None,a_more_potent
+FAM_525d8eb133,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kcat,10'5/s,CHEMBL104875,D-HISTIDINE,2,R,9.1,S,13.4,1.4725274725274726,0.16806340604371406,None,a_more_potent
+FAM_0f48eb2aca,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kcat,10'5/s,CHEMBL292303,D-TRYPTOPHAN,2,R,2.3,S,3.15,1.3695652173913044,0.13658271777200767,None,a_more_potent
+FAM_629761f06f,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kcat,10^5/s,CHEMBL379630,D-PHENYLALANINE,2,R,16.7,S,12.4,1.346774193548387,0.1292947859853482,None,b_more_potent
+FAM_0f48eb2aca,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kcat,10'5/s,CHEMBL292303,D-TRYPTOPHAN,2,R,6.1,S,4.6,1.3260869565217392,0.12257200332919299,None,b_more_potent
+FAM_629761f06f,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kcat,10^5/s,CHEMBL379630,D-PHENYLALANINE,2,R,6.1,S,4.7,1.297872340425532,0.11323197707504956,None,b_more_potent
+FAM_23ab10e8ea,"25-hydroxyvitamin D-1 alpha hydroxylase, mitochondrial",CHEMBL3329080,Mus musculus,Kcat,/min,CHEMBL3355590,,2,"R,R,S,R,S",0.43,"R,R,S,S,S",0.53,1.232558139534884,0.09080741402120258,None,a_more_potent
+FAM_525d8eb133,Carbonic anhydrase 4,CHEMBL3729,Homo sapiens,Kcat,10'6/s,CHEMBL104875,D-HISTIDINE,2,R,3.8,S,4.3,1.131578947368421,0.053684858962776354,None,a_more_potent
+FAM_629761f06f,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kcat,10'6/s,CHEMBL379630,D-PHENYLALANINE,2,R,5.2,S,5.7,1.0961538461538463,0.03987151203769228,None,a_more_potent
+FAM_629761f06f,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kcat,10^6/s,CHEMBL379630,D-PHENYLALANINE,2,R,5.2,S,5.7,1.0961538461538463,0.03987151203769228,None,a_more_potent
+FAM_454a48b1c8,Cytochrome P450 2B6,CHEMBL4729,Homo sapiens,Kcat,/min,CHEMBL5220856,,2,R,3.347,S,3.66,1.0935165820137438,0.03882537303663359,None,a_more_potent
+FAM_629761f06f,Carbonic anhydrase 7,CHEMBL2326,Homo sapiens,Kcat,10^5/s,CHEMBL379630,D-PHENYLALANINE,2,R,15.8,S,14.6,1.082191780821918,0.03430423116998557,None,b_more_potent
+FAM_331182e1fe,Cytochrome P450 2C19,CHEMBL3622,Homo sapiens,Kcat,/min,CHEMBL1688934,,3,"R,R,S,S",14.0,"S,R,S,S",15.0,1.0714285714285714,0.029963223377443202,None,a_more_potent
+FAM_331182e1fe,Cytochrome P450 2C19,CHEMBL3622,Homo sapiens,Kcat,/min,CHEMBL3527427,,3,"R,R,S,R",15.0,"R,R,S,S",14.0,1.0714285714285714,0.029963223377443202,None,b_more_potent
+FAM_331182e1fe,Cytochrome P450 2C19,CHEMBL3622,Homo sapiens,Kcat,/min,CHEMBL3527427,,3,"R,R,S,R",15.0,"S,R,S,S",15.0,1.0,0.0,None,b_more_potent

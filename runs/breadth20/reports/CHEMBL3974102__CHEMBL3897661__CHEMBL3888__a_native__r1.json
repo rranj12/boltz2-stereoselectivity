@@ -1,0 +1,66 @@
+{
+  "parsed_input": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "O=C(Nc1ccc(-c2n[nH]c(=O)c3ccccc23)cc1)N1Cc2ccc(CN3CC[C@H](F)C3)cc2C1"
+  },
+  "reference_conformer": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "O=C(Nc1ccc(-c2n[nH]c(=O)c3ccccc23)cc1)N1Cc2ccc(CN3CC[C@H](F)C3)cc2C1"
+  },
+  "affinity": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "O=C(Nc1ccc(-c2n[nH]c(=O)c3ccccc23)cc1)N1Cc2ccc(CN3CC[C@H](F)C3)cc2C1"
+  },
+  "initial": {
+    "status": "flipped",
+    "n_centres": 1,
+    "n_inverted": 1,
+    "n_changed_bonds": 0,
+    "realized_smiles": "O=C(Nc1ccc(-c2n[nH]c(=O)c3ccccc23)cc1)N1Cc2ccc(CN3CC[C@@H](F)C3)cc2C1"
+  },
+  "affinity_ensemble_coordinate_match": true,
+  "boltz_commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+  "affinity_capture": "CHEMBL3974102__CHEMBL3897661__CHEMBL3888__a_native__r1_affinity_call_0.npz",
+  "case": {
+    "run_name": "CHEMBL3974102__CHEMBL3897661__CHEMBL3888__a_native__r1",
+    "boltz_seed": 1001,
+    "smiles": "O=C(Nc1ccc(-c2n[nH]c(=O)c3ccccc23)cc1)N1Cc2ccc(CN3CC[C@H](F)C3)cc2C1",
+    "ligand_code": "",
+    "use_msa_server": false,
+    "yaml": "version: 1\nsequences:\n  - protein:\n      id: A\n      sequence: MNPAAEAEFNILLATDSYKVTHYKQYPPNTSKVYSYFECREKKTENSKLRKVKYEETVFYGLQYILNKYLKGKVVTKEKIQEAKDVYKEHFQDDVFNEKGWNYILEKYDGHLPIEIKAVPEGFVIPRGNVLFTVENTDPECYWLTNWIETILVQSWYPITVATNSREQKKILAKYLLETSGNLDGLEYKLHDFGYRGVSSQETAGIGASAHLVNFKGTDTVAGLALIKKYYGTKDPVPGYSVPAAEHSTITAWGKDHEKDAFEHIVTQFSSVPVSVVSDSYDIYNACEKIWGEDLRHLIVSRSTQAPLIIRPDSGNPLDTVLKVLEILGKKFPVTENSKGYKLLPPYLRVIQGDGVDINTLQEIVEGMKQKMWSIENIAFGSGGGLLQKLTRDLLNCSFKCSYVVTNGLGINVFKDPVADPNKRSKKGRLSLHRTPAGNFVTLEEGKGDLEEYGQDLLHTVFKNGKVTKSYSFDEIRKNAQLNIELEAAHH\n      msa: /data/msa/CHEMBL1744525.csv\n  - ligand:\n      id: B\n      smiles: 'O=C(Nc1ccc(-c2n[nH]c(=O)c3ccccc23)cc1)N1Cc2ccc(CN3CC[C@H](F)C3)cc2C1'\nproperties:\n  - affinity:\n      binder: B\n"
+  },
+  "pic50": 6.529730558395386,
+  "affinity_pred_value": -0.5297305583953857,
+  "elapsed_seconds": 111.20508017199995,
+  "mirror_probe": {
+    "delta_pic50_mirrored": 0.08063182669183731,
+    "delta_pic50_far": -0.01436545049468726,
+    "calls": [
+      {
+        "call": 0,
+        "pred_orig": -0.3267296850681305,
+        "pred_mirrored": -0.4856504499912262,
+        "pred_far": -0.3275357484817505,
+        "delta_pic50_mirrored": 0.16452421256340982,
+        "delta_pic50_far": 0.0008344847098249198
+      },
+      {
+        "call": 1,
+        "pred_orig": -0.7327314615249634,
+        "pred_mirrored": -0.7295819520950317,
+        "pred_far": -0.7041730284690857,
+        "delta_pic50_mirrored": -0.003260559179735184,
+        "delta_pic50_far": -0.02956538569919944
+      }
+    ]
+  }
+}

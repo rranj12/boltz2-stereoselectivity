@@ -1,0 +1,66 @@
+{
+  "parsed_input": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "COc1ccc2c(c1F)C(=O)N(C[C@]1(C#Cc3ccc(CN4CCN(C5CCCCC5)CC4)cc3)NC(=O)NC1=O)C2"
+  },
+  "reference_conformer": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "COc1ccc2c(c1F)C(=O)N(C[C@]1(C#Cc3ccc(CN4CCN(C5CCCCC5)CC4)cc3)NC(=O)NC1=O)C2"
+  },
+  "affinity": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "COc1ccc2c(c1F)C(=O)N(C[C@]1(C#Cc3ccc(CN4CCN(C5CCCCC5)CC4)cc3)NC(=O)NC1=O)C2"
+  },
+  "initial": {
+    "status": "flipped",
+    "n_centres": 1,
+    "n_inverted": 1,
+    "n_changed_bonds": 0,
+    "realized_smiles": "COc1ccc2c(c1F)C(=O)N(C[C@@]1(C#Cc3ccc(CN4CCN(C5CCCCC5)CC4)cc3)NC(=O)NC1=O)C2"
+  },
+  "affinity_ensemble_coordinate_match": true,
+  "boltz_commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+  "affinity_capture": "CHEMBL3640347__CHEMBL3640350__CHEMBL3705__b_native__r1_affinity_call_0.npz",
+  "case": {
+    "run_name": "CHEMBL3640347__CHEMBL3640350__CHEMBL3705__b_native__r1",
+    "boltz_seed": 1001,
+    "smiles": "COc1ccc2c(c1F)C(=O)N(C[C@]1(C#Cc3ccc(CN4CCN(C5CCCCC5)CC4)cc3)NC(=O)NC1=O)C2",
+    "ligand_code": "",
+    "use_msa_server": false,
+    "yaml": "version: 1\nsequences:\n  - protein:\n      id: A\n      sequence: MSTESMIRDVELAEEALPKKTGGPQGSRRCLFLSLFSFLIVAGATTLFCLLHFGVIGPQREEFPRDLSLISPLAQAVRSSSRTPSDKPVAHVVANPQAEGQLQWLNRRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL\n      msa: /data/msa/CHEMBL1825.csv\n  - ligand:\n      id: B\n      smiles: 'COc1ccc2c(c1F)C(=O)N(C[C@]1(C#Cc3ccc(CN4CCN(C5CCCCC5)CC4)cc3)NC(=O)NC1=O)C2'\nproperties:\n  - affinity:\n      binder: B\n"
+  },
+  "pic50": 6.4301095604896545,
+  "affinity_pred_value": -0.43010956048965454,
+  "elapsed_seconds": 100.72609827899998,
+  "mirror_probe": {
+    "delta_pic50_mirrored": 0.04151512837693244,
+    "delta_pic50_far": 0.028188178939307036,
+    "calls": [
+      {
+        "call": 0,
+        "pred_orig": -0.19625023007392883,
+        "pred_mirrored": -0.27096694707870483,
+        "pred_far": -0.26481157541275024,
+        "delta_pic50_mirrored": 0.07735118212199986,
+        "delta_pic50_far": 0.07097877586743415
+      },
+      {
+        "call": 1,
+        "pred_orig": -0.6639688611030579,
+        "pred_mirrored": -0.6694545149803162,
+        "pred_far": -0.6498637795448303,
+        "delta_pic50_mirrored": 0.005679074631865025,
+        "delta_pic50_far": -0.014602417988820077
+      }
+    ]
+  }
+}

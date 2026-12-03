@@ -1,0 +1,137 @@
+stereochemical_family_id,target_name,target_chembl_id,organism,activity_type,activity_units,compound_chembl_id,compound_name,n_stereoforms,variant_a,value_a,variant_b,value_b,fold_difference,log10_fold_difference,classification,direction
+FAM_a087fc3d86,Beta-galactosidase,CHEMBL1293264,Escherichia coli,Km,nM,CHEMBL162077,,2,"R,R,S,R",48000.0,"R,R,S,S",32600000.0,679.1666666666666,2.8319763626923518,Extreme,a_more_potent
+FAM_c4f7a96912,Beta-galactosidase,CHEMBL1293264,Escherichia coli,Km,nM,CHEMBL346520,,2,"R,S,R",48000.0,"R,S,S",32600000.0,679.1666666666666,2.8319763626923518,Extreme,a_more_potent
+FAM_d6447aca19,"Alanine racemase, biosynthetic",CHEMBL2833,Escherichia coli K-12,Km,nM,CHEMBL2111117,FLUDALANINE,2,R,2400000.0,S,50000.0,48.0,1.6812412373755872,Strong,b_more_potent
+FAM_b1eedfa5e5,Beta-lactamase,CHEMBL2725,Enterobacter cloacae,Km,nM,CHEMBL590554,,2,R,60000.0,S,2800000.0,46.666666666666664,1.6690067809585756,Strong,a_more_potent
+FAM_61f66a7ebc,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147232,,2,"R,R,R,R,R",16000.0,"S,R,R,R,R",514000.0,32.125,1.5068431363393509,Strong,a_more_potent
+FAM_e94882b90b,Tyrosine-protein kinase SYK,CHEMBL2599,Homo sapiens,Km,nM,CHEMBL408890,,2,"R,R,R,R,R,R,R,S",98000.0,"R,R,R,S,R,R,R,S",3600.0,27.22222222222222,1.4349235749252076,Strong,b_more_potent
+FAM_31afd956b8,Glutamate racemase,CHEMBL6078,Helicobacter pylori (strain ATCC 700392 / 26695) (Campylobacterpylori),Km,nM,CHEMBL76232,D-GLUTAMATE,2,R,275000.0,S,7360000.0,26.763636363636362,1.4275451205072363,Strong,a_more_potent
+FAM_a3e4c71d54,Phenylethanolamine N-methyltransferase,CHEMBL2331,Bos taurus,Km,nM,CHEMBL46085,,2,"R,R",4500.0,"S,S",108500.0,24.11111111111111,1.3822172244092046,Strong,a_more_potent
+FAM_65680105de,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147236,,4,"R,R,R,R,R,S",8600.0,"R,R,R,R,S,R",204000.0,23.72093023255814,1.375131716182331,Strong,a_more_potent
+FAM_36e99eb1cf,Monocarboxylate transporter 4,CHEMBL5291501,Rattus norvegicus,Km,nM,CHEMBL330546,L-LACTIC ACID,2,R,22000000.0,S,519000000.0,23.59090909090909,1.3727446770262517,Strong,a_more_potent
+FAM_65680105de,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147236,,4,"R,R,R,R,R,S",8600.0,"S,R,R,R,R,S",188000.0,21.86046511627907,1.3396593980201121,Strong,a_more_potent
+FAM_cd9cd3d57b,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147237,,2,"R,R,R,R,R,S",230000.0,"R,R,R,R,S,R",15100.0,15.2317880794702,1.1827508887244234,Strong,b_more_potent
+FAM_f507ee459c,Excitatory amino acid transporter 2,CHEMBL4973,Homo sapiens,Km,nM,CHEMBL197110,,2,"S,R",67000.0,"S,S",1000000.0,14.925373134328359,1.1739251972991736,Strong,a_more_potent
+FAM_bf3f26ce99,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147375,,3,"R,R,R,R,R,S",43100.0,"R,R,R,R,S,R",587000.0,13.619489559164734,1.134160831086883,Strong,a_more_potent
+FAM_e0ca3f7fd4,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147241,,2,"R,R,R,R",70300.0,"S,R,R,R",907000.0,12.901849217638691,1.1106519620402713,Strong,a_more_potent
+FAM_f507ee459c,Excitatory amino acid transporter 3,CHEMBL2721,Homo sapiens,Km,nM,CHEMBL197110,,2,"S,R",81000.0,"S,S",1000000.0,12.345679012345679,1.0915149811213503,Strong,a_more_potent
+FAM_342d2ab27f,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147376,,2,"R,R,R,R,R,S",397000.0,"R,R,R,R,S,R",36300.0,10.9366391184573,1.0388838817270025,Strong,b_more_potent
+FAM_97c42ec3e3,Tyrosine-protein kinase SYK,CHEMBL2599,Homo sapiens,Km,nM,CHEMBL2371905,,2,"R,R,R,R,R,R,R,S,S",63200.0,"R,R,R,S,R,R,R,S,S",6500.0,9.723076923076922,0.9878037216395295,Moderate,b_more_potent
+FAM_629761f06f,Large neutral amino acids transporter small subunit 1,CHEMBL4459,Homo sapiens,Km,nM,CHEMBL379630,D-PHENYLALANINE,2,R,121000.0,S,12600.0,9.603174603174603,0.9824148251988871,Moderate,b_more_potent
+FAM_aa2915952c,Tyrosine-protein kinase SYK,CHEMBL2599,Homo sapiens,Km,nM,CHEMBL373387,,2,"R,R,R,R,R,R,R,S",17300.0,"R,R,R,S,R,R,R,S",145600.0,8.416184971098266,0.925115271848223,Moderate,a_more_potent
+FAM_94d4c08d8f,Solute carrier family 22 member 1,CHEMBL2073670,Rattus norvegicus,Km,nM,CHEMBL170,QUININE,2,"R,R,R,R",270.0,"R,R,S,S",2200.0,8.148148148148149,0.9110589166632189,Moderate,a_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL592011,,7,"R,S,R",300.0,"S,R,R",2400.0,8.0,0.9030899869919435,Moderate,a_more_potent
+FAM_f507ee459c,Excitatory amino acid transporter 1,CHEMBL3085,Homo sapiens,Km,nM,CHEMBL197110,,2,"S,R",140000.0,"S,S",1000000.0,7.142857142857143,0.853871964321762,Moderate,a_more_potent
+FAM_65680105de,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147235,,4,"R,R,R,R,S,R",204000.0,"R,R,R,R,S,S",28700.0,7.10801393728223,0.8517482706919064,Moderate,b_more_potent
+FAM_bfd7e3b592,Sulfotransferase 1A1,CHEMBL4886,Rattus norvegicus,Km,nM,CHEMBL348446,,2,R,250000.0,S,1730000.0,6.92,0.8401060944567578,Moderate,a_more_potent
+FAM_4023efff29,Phenylethanolamine N-methyltransferase,CHEMBL2331,Bos taurus,Km,nM,CHEMBL2093108,,2,R,92000.0,S,14000.0,6.571428571428571,0.8176597916673173,Moderate,b_more_potent
+FAM_65680105de,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147239,,4,"R,R,R,R,S,S",28700.0,"S,R,R,R,R,S",188000.0,6.550522648083624,0.8162759525296875,Moderate,a_more_potent
+FAM_d54bae00d7,Monocarboxylate transporter 4,CHEMBL2073663,Homo sapiens,Km,nM,CHEMBL1162497,,2,R,824000000.0,S,130000000.0,6.338461538461538,0.801983859390279,Moderate,b_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591819,,7,"R,R,R",1900.0,"R,S,R",300.0,6.333333333333333,0.8016323462331665,Moderate,b_more_potent
+FAM_a087fc3d86,Beta-glucosidase,CHEMBL4192,Prunus avium,Km,nM,CHEMBL162077,,2,"R,R,S,R",15700000.0,"R,R,S,S",2500000.0,6.28,0.7979596437371962,Moderate,b_more_potent
+FAM_c4f7a96912,Beta-glucosidase,CHEMBL4192,Prunus avium,Km,nM,CHEMBL346520,,2,"R,S,R",15700000.0,"R,S,S",2500000.0,6.28,0.7979596437371962,Moderate,b_more_potent
+FAM_bf3f26ce99,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147374,,3,"R,R,R,R,S,R",587000.0,"R,R,R,R,S,S",103000.0,5.699029126213592,0.7558008765424422,Moderate,b_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL592011,,7,"R,S,R",300.0,"R,S,S",1700.0,5.666666666666667,0.7533276666586115,Moderate,a_more_potent
+FAM_e83403d68d,Solute carrier organic anion transporter family member 1A2,CHEMBL1743123,Homo sapiens,Km,nM,CHEMBL2074787,,2,"R,R,R,R",5100.0,"R,R,S,S",25600.0,5.019607843137255,0.7006697892139132,Moderate,a_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591586,,7,"R,R,S",1500.0,"R,S,R",300.0,5.0,0.6989700043360189,Moderate,b_more_potent
+FAM_8fb89c69fa,NAD(P)H dehydrogenase [quinone] 1,CHEMBL3623,Homo sapiens,Km,nM,CHEMBL21046,,2,R,25000.0,S,122000.0,4.88,0.6884198220027106,Mild,a_more_potent
+FAM_9fc5efbdfe,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL4226179,,2,R,48500000.0,S,10100000.0,4.801980198019802,0.6814203648196211,Mild,b_more_potent
+FAM_31afd956b8,Glutamate racemase,CHEMBL5298,Enterococcus faecalis (strain ATCC 700802 / V583),Km,nM,CHEMBL76232,D-GLUTAMATE,2,R,250000.0,S,1200000.0,4.8,0.6812412373755872,Mild,a_more_potent
+FAM_4023efff29,Phenylethanolamine N-methyltransferase,CHEMBL4617,Homo sapiens,Km,nM,CHEMBL2093108,,2,R,150000.0,S,32000.0,4.6875,0.6709412807357753,Mild,b_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL592011,,7,"R,S,R",300.0,"S,R,S",1400.0,4.666666666666667,0.6690067809585756,Mild,a_more_potent
+FAM_22275ec9f3,Fatty-acid amide hydrolase 1,CHEMBL3229,Rattus norvegicus,Km,nM,CHEMBL120526,METHANANDAMIDE,2,R,33000.0,S,7940.0,4.156171284634761,0.6186934374507912,Mild,b_more_potent
+FAM_b1eedfa5e5,D-alanyl-D-alanine carboxypeptidase,CHEMBL3350,Streptomyces sp. R61,Km,nM,CHEMBL590554,,2,R,320000.0,S,90000.0,3.5555555555555554,0.5509074688805811,Mild,b_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL592229,,7,"S,R,R",2400.0,"S,S,S",700.0,3.4285714285714284,0.5351132016973492,Mild,b_more_potent
+FAM_65680105de,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147236,,4,"R,R,R,R,R,S",8600.0,"R,R,R,R,S,S",28700.0,3.3372093023255816,0.5233834454904246,Mild,a_more_potent
+FAM_4993274ad2,"25-hydroxyvitamin D-1 alpha hydroxylase, mitochondrial",CHEMBL3329080,Mus musculus,Km,nM,CHEMBL3623499,,2,"R,S,R,S,S,R",2490000.0,"R,S,R,S,S,S",7990000.0,3.208835341365462,0.5063474322182551,Mild,a_more_potent
+FAM_629761f06f,SLC16A10 protein,CHEMBL2073719,Homo sapiens,Km,nM,CHEMBL379630,D-PHENYLALANINE,2,R,2301900.0,S,740500.0,3.108575286968265,0.49256139006316785,Mild,b_more_potent
+FAM_71dedde684,Phenylethanolamine N-methyltransferase,CHEMBL2331,Bos taurus,Km,nM,CHEMBL19363,,2,R,286000.0,S,96000.0,2.9791666666666665,0.4740948000894746,Mild,b_more_potent
+FAM_a04636098a,NAD(P)H dehydrogenase [quinone] 1,CHEMBL3623,Homo sapiens,Km,nM,CHEMBL20272,,2,R,46600.0,S,15800.0,2.949367088607595,0.46972882973557756,Mild,b_more_potent
+FAM_87b31959d8,NAD(P)H dehydrogenase [quinone] 1,CHEMBL3623,Homo sapiens,Km,nM,CHEMBL19806,,2,R,17400.0,S,5900.0,2.9491525423728815,0.46969723664045554,Mild,b_more_potent
+FAM_22ee4a5169,Cytochrome P450 2D6,CHEMBL289,Homo sapiens,Km,nM,CHEMBL382757,,2,R,16900.0,S,5900.0,2.864406779661017,0.4570346929715293,Mild,b_more_potent
+FAM_616708a4fc,Hepatic sodium/bile acid cotransporter,CHEMBL4847,Rattus norvegicus,Km,nM,CHEMBL185878,TAUROCHENODEOXYCHOLATE,2,"R,R,R,S,R,S,R,R,R,R",5000.0,"R,R,R,S,S,S,R,R,R,R",14000.0,2.8,0.4471580313422192,Mild,a_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591819,,7,"R,R,R",1900.0,"S,S,S",700.0,2.7142857142857144,0.43365556093857216,Mild,b_more_potent
+FAM_adfd947528,NAD(P)H dehydrogenase [quinone] 1,CHEMBL3623,Homo sapiens,Km,nM,CHEMBL1907925,,2,R,5100.0,S,1900.0,2.6842105263157894,0.4288165751451074,Mild,b_more_potent
+FAM_36e99eb1cf,Monocarboxylate transporter 1,CHEMBL2073709,Rattus norvegicus,Km,nM,CHEMBL330546,L-LACTIC ACID,2,R,1751140.0,S,4550000.0,2.598307388329888,0.4146905282453191,Mild,a_more_potent
+FAM_616708a4fc,Bile salt export pump,CHEMBL6020,Homo sapiens,Km,nM,CHEMBL185878,TAUROCHENODEOXYCHOLATE,2,"R,R,R,S,R,S,R,R,R,R",4800.0,"R,R,R,S,S,S,R,R,R,R",11900.0,2.4791666666666665,0.3943057240169435,Mild,a_more_potent
+FAM_dace1f7ae2,Dopamine beta-hydroxylase,CHEMBL4702,Bos taurus,Km,nM,CHEMBL269466,,2,R,7700000.0,S,19000000.0,2.4675324675324677,0.39226287578034713,Mild,a_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL589417,,7,"R,S,S",1700.0,"S,S,S",700.0,2.4285714285714284,0.3853508813640171,Mild,b_more_potent
+FAM_79b6b5ce9c,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL601463,,3,"R,S",23800.0,"S,S",9800.0,2.4285714285714284,0.3853508813640171,Mild,b_more_potent
+FAM_79b6b5ce9c,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL589355,,3,"R,R",9800.0,"R,S",23800.0,2.4285714285714284,0.3853508813640171,Mild,a_more_potent
+FAM_bf3f26ce99,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147375,,3,"R,R,R,R,R,S",43100.0,"R,R,R,R,S,S",103000.0,2.3897911832946637,0.3783599545444406,Mild,a_more_potent
+FAM_43f93ecb33,Thymidine kinase,CHEMBL3308966,Varicella-zoster virus,Km,nM,CHEMBL565370,,2,"S,R,S,R",470.0,"S,R,S,S",1110.0,2.3617021276595747,0.37322512085094,Mild,a_more_potent
+FAM_331182e1fe,Catechol O-methyltransferase,CHEMBL2023,Homo sapiens,Km,nM,CHEMBL3527427,,3,"R,R,S,R",2400.0,"R,R,S,S",5600.0,2.3333333333333335,0.36797678529459443,Mild,a_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL592011,,7,"R,S,R",300.0,"S,S,S",700.0,2.3333333333333335,0.36797678529459443,Mild,a_more_potent
+FAM_e83403d68d,Solute carrier family 22 member 1,CHEMBL2073670,Rattus norvegicus,Km,nM,CHEMBL2074787,,2,"R,R,R,R",17150.0,"R,R,S,S",7400.0,2.3175675675675675,0.3650324046478131,Mild,b_more_potent
+FAM_4390608117,Thioesterase GrsT homolog tycF,CHEMBL3939,Brevibacillus brevis,Km,nM,CHEMBL436785,,2,"R,R,S,R,R,R,R,R,S,R",4800.0,"R,R,S,R,R,R,S,R,S,R",11100.0,2.3125,0.3640817414110702,Mild,a_more_potent
+FAM_71dc9ada6c,"Beta 1,3 N-acetylglucosaminyltransferase",CHEMBL1795154,Neisseria meningitidis,Km,nM,CHEMBL1817950,,2,"R,S,R,S,R,S,R,R,S",3050000.0,"R,S,R,S,R,S,R,S,S",1320000.0,2.3106060606060606,0.36372590814093597,Mild,b_more_potent
+FAM_79b07c40ac,"25-hydroxyvitamin D-1 alpha hydroxylase, mitochondrial",CHEMBL3329080,Mus musculus,Km,10'-3mol/mol,CHEMBL3823776,,2,"R,S,R,S,S,R",2.3,"R,S,R,S,S,S",5.2,2.2608695652173916,0.35427550761720633,Mild,a_more_potent
+FAM_92cb641df6,NAD(P)H dehydrogenase [quinone] 1,CHEMBL3623,Homo sapiens,Km,nM,CHEMBL112348,,2,R,3600.0,S,1600.0,2.25,0.3521825181113625,Mild,b_more_potent
+FAM_fbcca60a03,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL4225024,,2,R,6500000.0,S,2900000.0,2.2413793103448274,0.35051535874389944,Mild,b_more_potent
+FAM_331182e1fe,Catechol O-methyltransferase,CHEMBL2023,Homo sapiens,Km,nM,CHEMBL1688934,,3,"R,R,S,S",5600.0,"S,R,S,S",2500.0,2.24,0.35024801833416286,Mild,b_more_potent
+FAM_5721c2ae8e,Phenylethanolamine N-methyltransferase,CHEMBL2331,Bos taurus,Km,nM,CHEMBL2448117,,2,R,76000.0,S,34000.0,2.235294117647059,0.34933467523853623,Mild,b_more_potent
+FAM_b1398ed716,KHG/KDPG aldolase,CHEMBL4296292,Escherichia coli (strain K12),Km,nM,CHEMBL1162150,,2,"R,R",200000.0,"R,S",90000.0,2.2222222222222223,0.3467874862246563,Mild,b_more_potent
+FAM_616708a4fc,Solute carrier organic anion transporter family member 1A1,CHEMBL1781859,Rattus norvegicus,Km,nM,CHEMBL185878,TAUROCHENODEOXYCHOLATE,2,"R,R,R,S,R,S,R,R,R,R",5950.0,"R,R,R,S,S,S,R,R,R,R",13000.0,2.1848739495798317,0.33942638657828716,Mild,a_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591586,,7,"R,R,S",1500.0,"S,S,S",700.0,2.142857142857143,0.3309932190414244,Mild,b_more_potent
+FAM_454a48b1c8,Cytochrome P450 2B6,CHEMBL4729,Homo sapiens,Km,nM,CHEMBL5220856,,2,R,130670.0,S,266240.0,2.03749904339175,0.3090974135102808,Mild,a_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591585,,7,"S,R,S",1400.0,"S,S,S",700.0,2.0,0.3010299956639812,Mild,b_more_potent
+FAM_71dedde684,Phenylethanolamine N-methyltransferase,CHEMBL4617,Homo sapiens,Km,nM,CHEMBL19363,,2,R,170000.0,S,88500.0,1.92090395480226,0.28350565068044853,None,b_more_potent
+FAM_616708a4fc,Bile salt export pump,CHEMBL2073674,Rattus norvegicus,Km,nM,CHEMBL185878,TAUROCHENODEOXYCHOLATE,2,"R,R,R,S,R,S,R,R,R,R",2200.0,"R,R,R,S,S,S,R,R,R,R",4100.0,1.8636363636363635,0.2703611758975292,None,a_more_potent
+FAM_9b7cd99323,Cholinesterase,CHEMBL1914,Homo sapiens,Km,nM,CHEMBL458500,,2,"R,R,S,R",6100000000000.0,"S,R,S,S",11100000000000.0,1.819672131147541,0.2599931437758904,None,a_more_potent
+FAM_758a9be169,Adenosine deaminase,CHEMBL2966,Bos taurus,Km,nM,CHEMBL174661,,2,"S,R,S,R",250000.0,"S,R,S,S",430000.0,1.72,0.2355284469075489,None,a_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL592229,,7,"S,R,R",2400.0,"S,R,S",1400.0,1.7142857142857142,0.23408320603336796,None,b_more_potent
+FAM_e83403d68d,Solute carrier family 22 member 1,CHEMBL5685,Homo sapiens,Km,nM,CHEMBL2074787,,2,"R,R,R,R",19750.0,"R,R,S,S",11750.0,1.6808510638297873,0.225529233354724,None,b_more_potent
+FAM_331182e1fe,Catechol O-methyltransferase,CHEMBL2372,Rattus norvegicus,Km,nM,CHEMBL1688934,,3,"R,R,S,S",9200.0,"S,R,S,S",5500.0,1.6727272727272726,0.2234251378513114,None,b_more_potent
+FAM_f7124c1fec,UDP-glucuronosyltransferase 2B7,CHEMBL4370,Homo sapiens,Km,nM,CHEMBL1743322,,2,R,203000.0,S,333000.0,1.6403940886699508,0.214948195593107,None,a_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591586,,7,"R,R,S",1500.0,"S,R,R",2400.0,1.6,0.2041199826559248,None,a_more_potent
+FAM_d1f03d2cf8,Glutamate carboxypeptidase 2,CHEMBL1892,Homo sapiens,Km,nM,CHEMBL247685,,2,"R,R",415.0,"R,S",643.0,1.5493975903614459,0.19016287621212938,None,a_more_potent
+FAM_50f3bcea4f,NAD(P)H dehydrogenase [quinone] 1,CHEMBL3623,Homo sapiens,Km,nM,CHEMBL1907709,,2,R,3000.0,S,2000.0,1.5,0.17609125905568124,None,b_more_potent
+FAM_b0395b8646,Trehalose-phosphatase,CHEMBL4105873,Brugia malayi,Km,nM,CHEMBL4086163,,2,"R,R,S,R,R",228800.0,"S,R,S,R,R",156100.0,1.4657270980140935,0.1660531170585691,None,b_more_potent
+FAM_3ceeec8e79,Cytochrome P450 3A4,CHEMBL340,Homo sapiens,Km,nM,CHEMBL3542380,,2,"R,S,R,R,S,S,S",7100.0,"R,S,R,S,S,S,S",4900.0,1.4489795918367347,0.16106226869056164,None,b_more_potent
+FAM_331182e1fe,Cytochrome P450 2C19,CHEMBL3622,Homo sapiens,Km,nM,CHEMBL3527427,,3,"R,R,S,R",7300.0,"R,R,S,S",5100.0,1.4313725490196079,0.15575268402251954,None,b_more_potent
+FAM_331182e1fe,Cytochrome P450 2C19,CHEMBL3622,Homo sapiens,Km,nM,CHEMBL1688934,,3,"R,R,S,S",5100.0,"S,R,S,S",7300.0,1.4313725490196079,0.15575268402251954,None,a_more_potent
+FAM_616708a4fc,Solute carrier organic anion transporter family member 1A4,CHEMBL1781860,Rattus norvegicus,Km,nM,CHEMBL185878,TAUROCHENODEOXYCHOLATE,2,"R,R,R,S,R,S,R,R,R,R",12000.0,"R,R,R,S,S,S,R,R,R,R",17000.0,1.4166666666666667,0.15126767533064914,None,a_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL589417,,7,"R,S,S",1700.0,"S,R,R",2400.0,1.411764705882353,0.14976232033333212,None,a_more_potent
+FAM_331182e1fe,Catechol O-methyltransferase,CHEMBL2372,Rattus norvegicus,Km,nM,CHEMBL3527427,,3,"R,R,S,R",7700.0,"S,R,S,S",5500.0,1.4,0.146128035678238,None,b_more_potent
+FAM_b5392ba463,Ileal sodium/bile acid cotransporter,CHEMBL2778,Homo sapiens,Km,nM,CHEMBL1552,GLYCOCHENODEOXYCHOLATE,2,"R,R,R,S,R,S,R,R,R,R",5700.0,"R,R,R,S,S,S,R,R,R,R",4100.0,1.3902439024390243,0.14309099895275587,None,b_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591819,,7,"R,R,R",1900.0,"S,R,S",1400.0,1.3571428571428572,0.13262556527459096,None,b_more_potent
+FAM_fb343010ba,Deoxycytidine kinase,CHEMBL2447,Homo sapiens,Km,nM,CHEMBL1210987,,2,"S,S,R,R",60950.0,"S,S,R,S",81100.0,1.3305988515176375,0.12404714425675532,None,a_more_potent
+FAM_6adc88129d,Cytochrome P450 3A4,CHEMBL340,Homo sapiens,Km,nM,CHEMBL3542403,,2,"R,S,R,R,S,S,S",7500.0,"R,S,R,S,S,S,S",5900.0,1.271186440677966,0.10420925174955584,None,b_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591819,,7,"R,R,R",1900.0,"R,R,S",1500.0,1.2666666666666666,0.1026623418971477,None,b_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591819,,7,"R,R,R",1900.0,"S,R,R",2400.0,1.263157894736842,0.10145764075877704,None,a_more_potent
+FAM_d1bd2660d1,Hexokinase-4,CHEMBL3820,Homo sapiens,Km,nM,CHEMBL3358444,,2,"R,R",690000.0,"R,S",560000.0,1.2321428571428572,0.09066106373105492,None,b_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL589417,,7,"R,S,S",1700.0,"S,R,S",1400.0,1.2142857142857142,0.08432088570003587,None,b_more_potent
+FAM_c13ca77ebc,Phenylethanolamine N-methyltransferase,CHEMBL2331,Bos taurus,Km,nM,CHEMBL2092756,,2,R,5700.0,S,4700.0,1.2127659574468086,0.08377699773677397,None,b_more_potent
+FAM_331182e1fe,Catechol O-methyltransferase,CHEMBL2372,Rattus norvegicus,Km,nM,CHEMBL3527427,,3,"R,R,S,R",7700.0,"R,R,S,S",9200.0,1.1948051948051948,0.07729710217307338,None,a_more_potent
+FAM_b1398ed716,2-dehydro-3-deoxy-6-phosphogalactonate aldolase,CHEMBL4296324,Escherichia coli (strain K12),Km,nM,CHEMBL1162150,,2,"R,R",295000.0,"R,S",350000.0,1.1864406779661016,0.07424602837211262,None,a_more_potent
+FAM_94d4c08d8f,ATP-dependent translocase ABCB1,CHEMBL4302,Homo sapiens,Km,nM,CHEMBL170,QUININE,2,"R,R,R,R",10000.0,"R,R,S,S",11810.0,1.181,0.07224989761351482,None,a_more_potent
+FAM_a8c9e0367a,Trehalose-phosphatase,CHEMBL4105873,Brugia malayi,Km,nM,CHEMBL4094282,,2,"R,R,R,S,S",108600.0,"R,S,R,S,S",126300.0,1.1629834254143647,0.06557352530250263,None,a_more_potent
+FAM_e410f17121,Prostaglandin reductase 1,CHEMBL4166,Rattus norvegicus,Km,nM,CHEMBL205439,,2,R,465000.0,S,538000.0,1.156989247311828,0.06332932277643526,None,a_more_potent
+FAM_bd3ce11046,Hexokinase-4,CHEMBL3820,Homo sapiens,Km,nM,CHEMBL3358887,,2,"R,R",630000.0,"R,S",720000.0,1.1428571428571428,0.05799194697768673,None,a_more_potent
+FAM_66e1c0ca2d,Prostaglandin reductase 1,CHEMBL4166,Rattus norvegicus,Km,nM,CHEMBL380919,,2,R,243000.0,S,213000.0,1.1408450704225352,0.05722667015957448,None,b_more_potent
+FAM_473180839f,"Alanine racemase, biosynthetic",CHEMBL2833,Escherichia coli K-12,Km,nM,CHEMBL4635699,,2,R,116000000.0,S,102000000.0,1.1372549019607843,0.0558578174650009,None,b_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591586,,7,"R,R,S",1500.0,"R,S,S",1700.0,1.1333333333333333,0.054357662322592676,None,a_more_potent
+FAM_c0f23b26f2,Cholinesterase,CHEMBL1914,Homo sapiens,Km,nM,CHEMBL457443,,2,"R,R,S,R",8100000000000.0,"S,R,S,S",9100000000000.0,1.123456790123457,0.05055637344244389,None,a_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591819,,7,"R,R,R",1900.0,"R,S,S",1700.0,1.1176470588235294,0.048304679574555046,None,b_more_potent
+FAM_72de88fd63,Tyrosine-protein kinase SYK,CHEMBL2599,Homo sapiens,Km,nM,CHEMBL374786,,2,"R,R,R,R,R,R,R,S",136100.0,"R,R,R,S,R,R,R,S",124500.0,1.0931726907630521,0.03868877377157951,None,b_more_potent
+FAM_65680105de,Insulin-like growth factor 1 receptor,CHEMBL1957,Homo sapiens,Km,nM,CHEMBL2147235,,4,"R,R,R,R,S,R",204000.0,"S,R,R,R,R,S",188000.0,1.0851063829787233,0.03547231816221886,None,b_more_potent
+FAM_12bbe02b14,Phenylethanolamine N-methyltransferase,CHEMBL2331,Bos taurus,Km,nM,CHEMBL19488,,2,R,43000.0,S,40000.0,1.075,0.03140846425162412,None,b_more_potent
+FAM_3b6361c82b,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL591586,,7,"R,R,S",1500.0,"S,R,S",1400.0,1.0714285714285714,0.029963223377443202,None,b_more_potent
+FAM_23ab10e8ea,"25-hydroxyvitamin D-1 alpha hydroxylase, mitochondrial",CHEMBL3329080,Mus musculus,Km,nM,CHEMBL3355590,,2,"R,R,S,R,S",420.0,"R,R,S,S,S",450.0,1.0714285714285714,0.029963223377443202,None,a_more_potent
+FAM_532927d133,NAD(P)H dehydrogenase [quinone] 1,CHEMBL3623,Homo sapiens,Km,nM,CHEMBL1907926,,2,R,4500.0,S,4200.0,1.0714285714285714,0.029963223377443202,None,b_more_potent
+FAM_778749b044,Hexokinase-4,CHEMBL3820,Homo sapiens,Km,nM,CHEMBL3358442,,2,"R,R",710000.0,"R,S",760000.0,1.0704225352112675,0.029555243561716026,None,a_more_potent
+FAM_053441f2c5,Hexokinase-4,CHEMBL3820,Homo sapiens,Km,nM,CHEMBL3358439,,2,"R,R",940000.0,"S,S",880000.0,1.0681818181818181,0.02864518144953001,None,b_more_potent
+FAM_616708a4fc,Solute carrier organic anion transporter family member 1A5,CHEMBL2073692,Rattus norvegicus,Km,nM,CHEMBL185878,TAUROCHENODEOXYCHOLATE,2,"R,R,R,S,R,S,R,R,R,R",7000.0,"R,R,R,S,S,S,R,R,R,R",6600.0,1.0606060606060606,0.025554104472388137,None,b_more_potent
+FAM_120aeda509,Guanylate kinase,CHEMBL4989,Homo sapiens,Km,nM,CHEMBL1242996,E626,2,"S,R,R,S",17000.0,"S,R,S,R",18000.0,1.0588235294117647,0.024823583725032145,None,a_more_potent
+FAM_bad93199ad,Cytochrome P450 2B6,CHEMBL4729,Homo sapiens,Km,nM,CHEMBL5220410,,2,R,264400.0,S,279400.0,1.0567322239031771,0.023964950964560517,None,a_more_potent
+FAM_b5392ba463,Solute carrier organic anion transporter family member 1A5,CHEMBL2073692,Rattus norvegicus,Km,nM,CHEMBL1552,GLYCOCHENODEOXYCHOLATE,2,"R,R,R,S,R,S,R,R,R,R",5600.0,"R,R,R,S,S,S,R,R,R,R",5300.0,1.0566037735849056,0.023912157405411364,None,b_more_potent
+FAM_d04899a9fd,UDP-glucuronosyltransferase 2B17,CHEMBL4978,Homo sapiens,Km,nM,CHEMBL4169671,,2,"R,R",21500.0,"R,S",20500.0,1.048780487804878,0.02068459885985105,None,b_more_potent
+FAM_331182e1fe,Catechol O-methyltransferase,CHEMBL2023,Homo sapiens,Km,nM,CHEMBL3527427,,3,"R,R,S,R",2400.0,"S,R,S,S",2500.0,1.0416666666666667,0.017728766960431616,None,a_more_potent
+FAM_36e99eb1cf,Monocarboxylate transporter 2,CHEMBL2073718,Rattus norvegicus,Km,nM,CHEMBL330546,L-LACTIC ACID,2,R,750000.0,S,740000.0,1.0135135135135136,0.005829543660723891,None,b_more_potent
+FAM_d9a80b0832,Leukotriene A-4 hydrolase,CHEMBL4618,Homo sapiens,Km,nM,CHEMBL69531,,2,R,500000.0,S,500000.0,1.0,0.0,None,b_more_potent
+FAM_331182e1fe,Cytochrome P450 2C19,CHEMBL3622,Homo sapiens,Km,nM,CHEMBL3527427,,3,"R,R,S,R",7300.0,"S,R,S,S",7300.0,1.0,0.0,None,b_more_potent
+FAM_79b6b5ce9c,Liver carboxylesterase 1,CHEMBL2265,Homo sapiens,Km,nM,CHEMBL589355,,3,"R,R",9800.0,"S,S",9800.0,1.0,0.0,None,b_more_potent
+FAM_592c13dd4c,Adenosine deaminase,CHEMBL2966,Bos taurus,Km,nM,CHEMBL290077,,2,"S,R,S,R",81000.0,"S,R,S,S",81000.0,1.0,0.0,None,b_more_potent
+FAM_0a0bfcf555,Leukotriene A-4 hydrolase,CHEMBL4618,Homo sapiens,Km,nM,CHEMBL431949,,2,R,100000.0,S,100000.0,1.0,0.0,None,b_more_potent
+FAM_5c30712a0f,Leukotriene A-4 hydrolase,CHEMBL4618,Homo sapiens,Km,nM,CHEMBL69903,,2,R,200000.0,S,200000.0,1.0,0.0,None,b_more_potent
+FAM_45f59607ca,Amine oxidase [flavin-containing] B,CHEMBL2039,Homo sapiens,Km,nM,CHEMBL408592,,2,"R,S",221000.0,"S,R",221000.0,1.0,0.0,None,b_more_potent

@@ -1,0 +1,32 @@
+{
+  "source": "data/pairs/pilot.csv",
+  "filters": {
+    "has_sequence": true,
+    "max_chain_length": 700,
+    "within_recommended_atoms": true,
+    "suspicious_cutoff": false
+  },
+  "strata": {
+    "tail": 9,
+    "near_zero": 8,
+    "middle": 3
+  },
+  "selection_order": "prior crossover pair, cached MSA, delta descending for tail / ascending otherwise, pair_id",
+  "middle_shortfall": "Only three eligible middle targets; allocated the remaining slot to tail.",
+  "cached_targets_at_selection": [
+    "CHEMBL1075115",
+    "CHEMBL1250344",
+    "CHEMBL1255137",
+    "CHEMBL1255163",
+    "CHEMBL1744525",
+    "CHEMBL2007625",
+    "CHEMBL3988583"
+  ],
+  "previous_five_targets": [
+    "CHEMBL1075115",
+    "CHEMBL1250344",
+    "CHEMBL1255137",
+    "CHEMBL1255163",
+    "CHEMBL1744525"
+  ]
+}

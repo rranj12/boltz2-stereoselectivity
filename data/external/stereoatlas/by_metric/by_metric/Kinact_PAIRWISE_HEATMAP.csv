@@ -1,0 +1,96 @@
+stereochemical_family_id,target_name,target_chembl_id,organism,activity_type,activity_units,compound_chembl_id,compound_name,n_stereoforms,variant_a,value_a,variant_b,value_b,fold_difference,log10_fold_difference,classification,direction
+FAM_ecc0500867,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL237270,,3,"R,R,S,S",8600.0,"S,R,S,S",120.0,71.66666666666667,1.855317205195943,Extreme,b_more_potent
+FAM_ecc0500867,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL237482,,3,"R,R,R,S",4.3,"S,R,S,S",0.1,42.99999999999999,1.6334684555795864,Strong,b_more_potent
+FAM_ecc0500867,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL237482,,3,"R,R,R,S",4.3,"R,R,S,S",0.1,42.99999999999999,1.6334684555795864,Strong,b_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL237481,,3,"R,R,R,S",9.6,"S,R,S,S",393.0,40.9375,1.6121213173358584,Strong,a_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL398085,,3,"R,R,S,S",389.0,"S,R,S,S",9.7,40.103092783505154,1.603177867059463,Strong,b_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL237271,,3,"R,R,R,S",3.6,"S,R,S,S",0.12,30.000000000000004,1.4771212547196624,Strong,b_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL398086,,3,"R,R,R,S",0.1,"R,R,S,S",2.8,27.999999999999996,1.4471580313422192,Strong,a_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL398086,,3,"R,R,R,S",0.1,"S,R,S,S",2.7,27.0,1.4313637641589874,Strong,a_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL237053,,3,"R,R,S,S",2.7,"S,R,S,S",0.12,22.500000000000004,1.3521825181113625,Strong,b_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL237481,,3,"R,R,R,S",870.0,"S,R,S,S",18900.0,21.724137931034484,1.3369425515546256,Strong,a_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL237481,,3,"R,R,R,S",870.0,"R,R,S,S",15400.0,17.701149425287355,1.2480014682178444,Strong,a_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL398086,,3,"R,R,R,S",8.4,"R,R,S,S",131.0,15.595238095238095,1.1929920095938826,Strong,a_more_potent
+FAM_ecc0500867,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL237482,,3,"R,R,R,S",14.0,"R,R,S,S",207.0,14.785714285714286,1.1698423097786796,Strong,a_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL237271,,3,"R,R,R,S",104.0,"R,R,S,S",7.9,13.164556962025316,1.1194062480083389,Strong,b_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL237053,,3,"R,R,S,S",7.9,"S,R,S,S",94.0,11.89873417721519,1.0755007623092572,Strong,a_more_potent
+FAM_720fcbb90b,Cytochrome P450 monooxygenase,CHEMBL4538,Arabidopsis thaliana,Kinact,uM,CHEMBL240289,,2,R,2.32,S,27.2,11.724137931034484,1.069080919143299,Strong,a_more_potent
+FAM_2d7118dcb7,Cytochrome P450 monooxygenase,CHEMBL4538,Arabidopsis thaliana,Kinact,uM,CHEMBL241692,,2,"R,R",5.27,"S,S",0.45,11.71111111111111,1.0685981014372028,Strong,b_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL237481,,3,"R,R,R,S",13.0,"R,R,S,S",139.0,10.692307692307692,1.0290714479472582,Strong,a_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL398086,,3,"R,R,R,S",910.0,"R,R,S,S",9200.0,10.10989010989011,1.0047464350244617,Strong,a_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL237481,,3,"R,R,R,S",1.3,"S,R,S,S",0.13,10.0,1.0,Strong,b_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL398086,,3,"R,R,R,S",95.0,"S,R,S,S",9.7,9.793814432989691,0.990951871022603,Moderate,b_more_potent
+FAM_e0b9a13820,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,nM,CHEMBL236052,,2,"R,R,R",6.0,"R,R,S",58.0,9.666666666666666,0.9852767431792936,Moderate,a_more_potent
+FAM_ecc0500867,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL237482,,3,"R,R,R,S",940.0,"R,R,S,S",8600.0,9.148936170212766,0.961370597643869,Moderate,a_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL237481,,3,"R,R,R,S",9.6,"R,R,S,S",87.0,9.0625,0.9572480195790501,Moderate,a_more_potent
+FAM_0b0bc8ceaf,Cytochrome P450 monooxygenase,CHEMBL4538,Arabidopsis thaliana,Kinact,uM,CHEMBL241693,,4,"R,R",2.5,"S,R",0.3,8.333333333333334,0.9208187539523752,Moderate,b_more_potent
+FAM_ecc0500867,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL237482,,3,"R,R,R,S",940.0,"S,R,S,S",120.0,7.833333333333333,0.8939466075520738,Moderate,b_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL398086,,3,"R,R,R,S",8.4,"S,R,S,S",63.0,7.5,0.8750612633917001,Moderate,a_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL398086,,3,"R,R,R,S",910.0,"S,R,S,S",6800.0,7.472527472527473,0.8734675203851427,Moderate,a_more_potent
+FAM_ecc0500867,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL237270,,3,"R,R,S,S",9.0,"S,R,S,S",64.0,7.111111111111111,0.8519374645445623,Moderate,a_more_potent
+FAM_ecc0500867,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL237482,,3,"R,R,R,S",14.0,"S,R,S,S",95.0,6.785714285714286,0.8315955696106098,Moderate,a_more_potent
+FAM_0b0bc8ceaf,Cytochrome P450 monooxygenase,CHEMBL4538,Arabidopsis thaliana,Kinact,uM,CHEMBL241580,,4,"S,R",0.3,"S,S",1.63,5.433333333333334,0.7350663496842954,Moderate,a_more_potent
+FAM_a0b863b35a,Proteasome subunit beta type-8,CHEMBL5620,Homo sapiens,Kinact,10'3/s,CHEMBL3259880,,2,R,0.53,S,0.1,5.3,0.724275869600789,Moderate,b_more_potent
+FAM_8adc68cd6d,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,nM,CHEMBL483723,,2,R,9.3,S,44.5,4.784946236559139,0.6798770624269964,Mild,a_more_potent
+FAM_ecc0500867,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL237482,,3,"R,R,R,S",42.0,"R,R,S,S",9.0,4.666666666666667,0.6690067809585756,Mild,b_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL237269,,3,"R,R,S,S",0.6,"S,R,S,S",0.13,4.615384615384615,0.6642078980768068,Mild,b_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL237269,,3,"R,R,S,S",87.0,"S,R,S,S",393.0,4.517241379310345,0.6548732977568082,Mild,a_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL237481,,3,"R,R,R,S",13.0,"S,R,S,S",57.0,4.384615384615385,0.6419315033656546,Mild,a_more_potent
+FAM_0b0bc8ceaf,Cytochrome P450 monooxygenase,CHEMBL4538,Arabidopsis thaliana,Kinact,uM,CHEMBL199619,,4,"R,S",1.28,"S,R",0.3,4.266666666666667,0.630088714928206,Mild,b_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL398086,,3,"R,R,R,S",95.0,"R,R,S,S",389.0,4.094736842105263,0.6122259960368599,Mild,a_more_potent
+FAM_bfa9c1ded5,Adenosylhomocysteinase,CHEMBL2664,Homo sapiens,Kinact,1/min,CHEMBL610303,,2,"R,R,S,R",0.03,"R,S,S,R",0.1,3.3333333333333335,0.5228787452803376,Mild,a_more_potent
+FAM_1f54f3a4f1,Cytochrome P450 1A2,CHEMBL3356,Homo sapiens,Kinact,min-1,CHEMBL1743359,,2,R,0.012,S,0.037,3.083333333333333,0.48902047801937015,Mild,a_more_potent
+FAM_b7e664fb6e,Protein arginine N-methyltransferase 5,CHEMBL1795116,Homo sapiens,Kinact,/min,CHEMBL4859105,,2,R,0.715,S,0.245,2.9183673469387754,0.4651399574365481,Mild,b_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL237269,,3,"R,R,S,S",139.0,"S,R,S,S",57.0,2.43859649122807,0.38713994458160367,Mild,b_more_potent
+FAM_fc1061581b,GTPase KRas,CHEMBL2189121,Homo sapiens,Kinact,/min,CHEMBL3945018,,2,"S,R,S,R,S,R",1.0,"S,R,S,S,S,R",2.3,2.3,0.36172783601759284,Mild,a_more_potent
+FAM_5a9f46cd0c,Protein-glutamine gamma-glutamyltransferase,CHEMBL2730,Homo sapiens,Kinact,/min,CHEMBL5272528,,2,"R,R",3.1,"R,S",1.4,2.2142857142857144,0.3452336581560347,Mild,b_more_potent
+FAM_ecc0500867,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL237270,,3,"R,R,S,S",207.0,"S,R,S,S",95.0,2.1789473684210527,0.33824674016807,Mild,b_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL237481,,3,"R,R,R,S",1.3,"R,R,S,S",0.6,2.166666666666667,0.3357921019231932,Mild,b_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL398085,,3,"R,R,S,S",131.0,"S,R,S,S",63.0,2.0793650793650795,0.3179307462021826,Mild,b_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL237271,,3,"R,R,R,S",7700.0,"S,R,S,S",15700.0,2.038961038961039,0.30940892723675184,Mild,a_more_potent
+FAM_0b0bc8ceaf,Cytochrome P450 monooxygenase,CHEMBL4538,Arabidopsis thaliana,Kinact,uM,CHEMBL241693,,4,"R,R",2.5,"R,S",1.28,1.953125,0.2907300390241692,None,b_more_potent
+FAM_e9f63aef04,S-adenosylmethionine decarboxylase proenzyme,CHEMBL4181,Homo sapiens,kinact,min-1,CHEMBL3392222,,2,"S,R,S,R,R,R",0.1704999999999999,"S,R,S,S,S,R",0.088,1.937499999999999,0.2872417111783476,None,b_more_potent
+FAM_dadde5b863,Protein-glutamine gamma-glutamyltransferase,CHEMBL2730,Homo sapiens,Kinact,/min,CHEMBL5279745,,2,"R,R",1.4,"R,S",0.75,1.8666666666666665,0.2710667722865379,None,b_more_potent
+FAM_2e7610ac51,Protein arginine N-methyltransferase 5,CHEMBL1795116,Homo sapiens,Kinact,/min,CHEMBL4848846,,2,R,1.949,S,1.051,1.8544243577545196,0.2682091230893792,None,b_more_potent
+FAM_e681b6cec8,Lysine-specific histone demethylase 1A,CHEMBL6136,Homo sapiens,Kinact,10^-4/s,CHEMBL5207485,,2,"R,S",0.0014,"S,R",0.00076,1.8421052631578947,0.26531444339744664,None,b_more_potent
+FAM_d9fad82e08,Prostaglandin G/H synthase 1,CHEMBL2949,Ovis aries,Kinact,uM,CHEMBL24957,,2,R,2.3,S,4.0,1.7391304347826089,0.24033215531036956,None,a_more_potent
+FAM_90e975ab69,Cytochrome P450 3A4,CHEMBL340,Homo sapiens,Kinact,min-1,CHEMBL197,DEXVERAPAMIL,2,R,0.235,S,0.385,1.6382978723404256,0.21439286723676443,None,a_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL237053,,3,"R,R,S,S",9700.0,"S,R,S,S",15700.0,1.6185567010309279,0.2091279181429889,None,a_more_potent
+FAM_0b0bc8ceaf,Cytochrome P450 monooxygenase,CHEMBL4538,Arabidopsis thaliana,Kinact,uM,CHEMBL241693,,4,"R,R",2.5,"S,S",1.63,1.5337423312883436,0.18575240426807982,None,b_more_potent
+FAM_ecc0500867,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL237482,,3,"R,R,R,S",42.0,"S,R,S,S",64.0,1.5238095238095237,0.1829306835859867,None,a_more_potent
+FAM_e80b155b6b,Protein-glutamine gamma-glutamyltransferase,CHEMBL2730,Homo sapiens,Kinact,/min,CHEMBL5285828,,2,"R,R",3.95,"R,S",5.59,1.4151898734177215,0.15081471225996307,None,a_more_potent
+FAM_d1f23d30b0,Rhodesain,CHEMBL4188,Trypanosoma brucei rhodesiense,Kinact,/s,CHEMBL1079105,,2,"R,R,S",0.0007,"R,S,R",0.00051,1.372549019607843,0.1375278639163204,None,b_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL398085,,3,"R,R,S,S",9200.0,"S,R,S,S",6800.0,1.3529411764705883,0.13127891463931898,None,b_more_potent
+FAM_8adc68cd6d,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,nM,CHEMBL483723,,2,R,10.1,S,13.5,1.3366336633663367,0.12601239471236356,None,a_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL237271,,3,"R,R,R,S",3.6,"R,R,S,S",2.7,1.3333333333333333,0.12493873660829993,None,b_more_potent
+FAM_e0b9a13820,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,nM,CHEMBL236052,,2,"R,R,R",590.0,"R,R,S",780.0,1.3220338983050848,0.12124259104833622,None,a_more_potent
+FAM_a707633783,Protein-glutamine gamma-glutamyltransferase,CHEMBL2730,Homo sapiens,Kinact,/min,CHEMBL5286731,,2,"R,R",0.29,"R,S",0.22,1.3181818181818181,0.11997531707674983,None,b_more_potent
+FAM_cd0a9de38a,Replicase polyprotein 1ab,CHEMBL4523582,Severe acute respiratory syndrome coronavirus 2,Kinact,10^-3/s,CHEMBL5527903,,2,"R,R",4.3,"S,R",5.6,1.3023255813953487,0.11471957142661385,None,a_more_potent
+FAM_8adc68cd6d,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL483723,,2,R,9.8,S,12.6,1.2857142857142856,0.109144469425068,None,a_more_potent
+FAM_0b0bc8ceaf,Cytochrome P450 monooxygenase,CHEMBL4538,Arabidopsis thaliana,Kinact,uM,CHEMBL199619,,4,"R,S",1.28,"S,S",1.63,1.2734375,0.10497763475608944,None,a_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL237271,,3,"R,R,R,S",7700.0,"R,R,S,S",9700.0,1.2597402597402598,0.10028100909376302,None,a_more_potent
+FAM_740599912c,Sphingosine kinase 2,CHEMBL1075305,Mus musculus,Kinact,uM,CHEMBL1092716,,2,R,25.0,S,20.0,1.25,0.09691001300805642,None,b_more_potent
+FAM_057b58316a,Protein-glutamine gamma-glutamyltransferase,CHEMBL2730,Homo sapiens,Kinact,/min,CHEMBL5281708,,2,"R,R",0.99,"R,S",0.8,1.2374999999999998,0.09254520760560626,None,b_more_potent
+FAM_3bddc5c64b,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL237269,,3,"R,R,S,S",15400.0,"S,R,S,S",18900.0,1.2272727272727273,0.08894108333678108,None,a_more_potent
+FAM_e0b9a13820,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,nM,CHEMBL236052,,2,"R,R,R",11.0,"R,R,S",9.0,1.2222222222222223,0.0871501757189002,None,b_more_potent
+FAM_613032b24f,Tyrosine-protein kinase BTK,CHEMBL5251,Homo sapiens,Kinact,/s,CHEMBL4871745,,2,R,0.000302,S,0.00034605,1.1458609271523177,0.059131910619624015,None,a_more_potent
+FAM_809b44ba50,"Carbonic anhydrase 5B, mitochondrial",CHEMBL3969,Homo sapiens,Kinact,nM,CHEMBL228274,ENDIANDRIN A,2,"S,S,R,R",69.0,"S,S,S,S",79.0,1.144927536231884,0.058778000553186105,None,a_more_potent
+FAM_6b41df64a2,"Carbonic anhydrase 5A, mitochondrial",CHEMBL4789,Homo sapiens,Kinact,nM,CHEMBL463133,(-)-XYLARIAMIDE A,2,R,95.0,S,108.0,1.1368421052631579,0.05570015019810193,None,a_more_potent
+FAM_e0b9a13820,Carbonic anhydrase-related protein 11,CHEMBL2420,Homo sapiens,Kinact,nM,CHEMBL236052,,2,"R,R,R",9.8,"R,R,S",11.0,1.1224489795918366,0.05016660946573015,None,a_more_potent
+FAM_6b41df64a2,"Carbonic anhydrase 5B, mitochondrial",CHEMBL3969,Homo sapiens,Kinact,nM,CHEMBL463133,(-)-XYLARIAMIDE A,2,R,114.0,S,102.0,1.1176470588235294,0.048304679574555046,None,b_more_potent
+FAM_38fceb963a,"[Pyruvate dehydrogenase (acetyl-transferring)] kinase isozyme 1, mitochondrial",CHEMBL4766,Homo sapiens,Kinact,10'-4/s,CHEMBL4081635,,2,"R,S",4.95,"S,R",4.43,1.1173814898419865,0.04820147271049917,None,b_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 12,CHEMBL3242,Homo sapiens,Kinact,uM,CHEMBL237271,,3,"R,R,R,S",104.0,"S,R,S,S",94.0,1.1063829787234043,0.04390548569908171,None,b_more_potent
+FAM_e0b9a13820,Carbonic anhydrase 4,CHEMBL3729,Homo sapiens,Kinact,nM,CHEMBL236052,,2,"R,R,R",63.0,"R,R,S",58.0,1.0862068965517242,0.035912555890644446,None,b_more_potent
+FAM_809b44ba50,"Carbonic anhydrase 5A, mitochondrial",CHEMBL4789,Homo sapiens,Kinact,nM,CHEMBL228274,ENDIANDRIN A,2,"S,S,R,R",91.0,"S,S,S,S",98.0,1.0769230769230769,0.032184683371401235,None,a_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL237053,,3,"R,R,S,S",77.0,"S,R,S,S",72.0,1.0694444444444444,0.0291582287412134,None,b_more_potent
+FAM_788007effd,Protein-glutamine gamma-glutamyltransferase,CHEMBL2730,Homo sapiens,Kinact,/min,CHEMBL5286079,,2,"R,R",0.75,"R,S",0.79,1.0533333333333335,0.022565827898741432,None,a_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL237271,,3,"R,R,R,S",74.0,"R,R,S,S",77.0,1.0405405405405406,0.01725900544150569,None,a_more_potent
+FAM_809b44ba50,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL228274,ENDIANDRIN A,2,"S,S,R,R",368.0,"S,S,S,S",354.0,1.03954802259887,0.016844556647729825,None,b_more_potent
+FAM_6b41df64a2,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL463133,(-)-XYLARIAMIDE A,2,R,8.3,S,8.0,1.0375,0.015988105384130355,None,b_more_potent
+FAM_01e2d928e6,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL398085,,3,"R,R,S,S",2.8,"S,R,S,S",2.7,1.037037037037037,0.015794267183231885,None,b_more_potent
+FAM_6b41df64a2,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL463133,(-)-XYLARIAMIDE A,2,R,239.0,S,231.0,1.0346320346320346,0.01478592105599335,None,b_more_potent
+FAM_809b44ba50,Carbonic anhydrase 2,CHEMBL205,Homo sapiens,Kinact,uM,CHEMBL228274,ENDIANDRIN A,2,"S,S,R,R",11.7,"S,S,S,S",12.1,1.0341880341880343,0.01459950857028848,None,a_more_potent
+FAM_ad3b6c8394,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,uM,CHEMBL237271,,3,"R,R,R,S",74.0,"S,R,S,S",72.0,1.0277777777777777,0.01189922329970769,None,b_more_potent
+FAM_8adc68cd6d,Carbonic anhydrase 9,CHEMBL3594,Homo sapiens,Kinact,nM,CHEMBL483723,,2,R,11.5,S,11.6,1.008695652173913,0.0037601488733067724,None,a_more_potent
+FAM_d857d3ca45,Cytochrome P450 3A4,CHEMBL340,Homo sapiens,Kinact,/min,CHEMBL4209316,,2,R,0.47,S,0.47,1.0,0.0,None,b_more_potent
+FAM_ecc0500867,Carbonic anhydrase 1,CHEMBL261,Homo sapiens,Kinact,uM,CHEMBL237270,,3,"R,R,S,S",0.1,"S,R,S,S",0.1,1.0,0.0,None,b_more_potent

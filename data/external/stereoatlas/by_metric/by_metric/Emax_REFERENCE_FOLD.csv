@@ -1,0 +1,1072 @@
+stereochemical_family_id,target_name,target_chembl_id,organism,activity_type,activity_units,compound_chembl_id,compound_name,n_stereoforms,reference_variant,reference_value,reference_selection_reason,comparison_variant,comparison_value,fold_difference,log10_fold_difference,classification
+FAM_5319d2ac27,Melanocortin receptor 5,CHEMBL4608,Homo sapiens,Emax,%,CHEMBL4062443,,2,"R,S,R,S,S,S,S,S",1.0,most_potent,"R,S,R,S,S,R,S,S",120.0,120.0,2.0791812460476247,Extreme
+FAM_847a2682c5,D(1A) dopamine receptor,CHEMBL2056,Homo sapiens,Emax,%,CHEMBL4513262,,2,R,0.6325,most_potent,S,19.98,31.588932806324113,1.499534954042108,Strong
+FAM_e7276f8f9d,Orexin receptor type 2,CHEMBL4792,Homo sapiens,Emax,%,CHEMBL5278013,,4,"R,S,R,S,S",72.6,highest_count,"S,R,S,R,R",2.59,28.03088803088803,1.4476368566188418,Strong
+FAM_e7276f8f9d,Orexin receptor type 2,CHEMBL4792,Homo sapiens,Emax,%,CHEMBL5278013,,4,"R,S,R,S,S",72.6,highest_count,"S,S,R,S,S",2.72,26.691176470588232,1.426367716665895,Strong
+FAM_13202aa385,Orexin receptor type 2,CHEMBL4792,Homo sapiens,Emax,%,CHEMBL5275530,,4,"R,S,R,S,S",76.30000000000001,highest_count,"S,S,R,S,S",3.17,24.06940063091483,1.381465275737129,Strong
+FAM_c45f66b59c,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2385468,,4,"R,S",5.0,most_potent,"R,R",100.0,20.0,1.3010299956639813,Strong
+FAM_b72a29d7cd,Glucocorticoid receptor,CHEMBL3368,Rattus norvegicus,Emax,%,CHEMBL5173367,,2,"R,S,R",1.35,most_potent,"R,S,S",26.65,19.740740740740737,1.2953634448675848,Strong
+FAM_8d02420e6c,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5568740,,2,R,4.0,most_potent,S,74.0,18.5,1.2671717284030137,Strong
+FAM_f5360b42bb,Glucocorticoid receptor,CHEMBL2034,Homo sapiens,Emax,%,CHEMBL1911149,,2,S,36.5,highest_count,R,2.0,18.25,1.2612628687924936,Strong
+FAM_282e4064b8,Glucocorticoid receptor,CHEMBL2034,Homo sapiens,Emax,%,CHEMBL1911270,,2,S,71.0,highest_count,R,4.0,17.75,1.249198357391113,Strong
+FAM_6b39ea3c22,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL484264,,2,R,6.0,most_potent,S,104.0,17.333333333333332,1.2388820889151366,Strong
+FAM_9f71114fa0,Peroxisome proliferator-activated receptor alpha,CHEMBL2128,Mus musculus,Emax,%,CHEMBL5279586,,2,S,1.1,most_potent,R,19.0,17.27272727272727,1.237360915794604,Strong
+FAM_62a0464388,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5571593,,2,R,7.0,most_potent,S,86.0,12.285714285714286,1.089400411229311,Strong
+FAM_af03fd098b,Glucocorticoid receptor,CHEMBL2034,Homo sapiens,Emax,%,CHEMBL455662,,2,R,9.8,most_potent,S,117.0,11.938775510204081,1.0769597860536668,Strong
+FAM_b60f5300d8,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL611926,,2,"S,R,R,S,S,S,S",11.0,most_potent,"S,R,R,S,R,S,S",110.0,10.0,1.0,Strong
+FAM_e244c795d9,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2385478,,4,"S,R,S",10.0,most_potent,"R,S,S",99.0,9.9,0.9956351945975499,Moderate
+FAM_e4729f20ca,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL521796,,2,R,8.0,most_potent,S,71.0,8.875,0.9481683617271317,Moderate
+FAM_96323fd9ec,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL178467,,2,"R,S",7.0,most_potent,"R,R",59.0,8.428571428571429,0.9257539716278874,Moderate
+FAM_e7276f8f9d,Orexin/Hypocretin receptor type 1,CHEMBL5113,Homo sapiens,Emax,%,CHEMBL5278013,,4,"R,S,R,S,S",17.585,highest_count,"S,S,R,S,S",2.21,7.957013574660634,0.9007500989678507,Moderate
+FAM_063c6f9781,Peroxisome proliferator-activated receptor alpha,CHEMBL2128,Mus musculus,Emax,%,CHEMBL5277165,,2,R,1.3,most_potent,S,10.3,7.923076923076923,0.8988938723983354,Moderate
+FAM_7237e866eb,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL213752,,3,"S,S,S",13.0,most_potent,"R,R,S",102.0,7.846153846153846,0.8946568194550808,Moderate
+FAM_e34e8d79a4,N-formyl peptide receptor 2,CHEMBL4227,Homo sapiens,Emax,%,CHEMBL5283998,,2,S,6.0,most_potent,R,46.5,7.75,0.8893017025063102,Moderate
+FAM_7e27d4b6c8,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL4243327,,3,"S,R",8.0,most_potent,"R,S",61.0,7.625,0.8822398480188235,Moderate
+FAM_c08a59352e,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL1946952,,2,S,4.0,most_potent,R,28.0,7.0,0.8450980400142568,Moderate
+FAM_9796b77081,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL1813205,,2,S,8.0,most_potent,R,54.0,6.75,0.829303772831025,Moderate
+FAM_a14b8f8898,Putative P2Y purinoceptor 10,CHEMBL3562168,Mus musculus,Emax,%,CHEMBL4751008,,4,"R,R,R",3.2,most_potent,"S,S,R",19.3,6.03125,0.7804073306878678,Moderate
+FAM_a0633868b4,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL218327,,2,"S,S,S,S,S,S",14.0,most_potent,"S,S,S,R,S,S",84.0,6.0,0.7781512503836436,Moderate
+FAM_a0633868b4,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL218327,,2,"S,S,S,S,S,S",50.0,most_potent,"S,S,S,R,S,S",300.0,6.0,0.7781512503836436,Moderate
+FAM_a6b7ed3401,Delta-type opioid receptor,CHEMBL269,Rattus norvegicus,Emax,%,CHEMBL76086,,3,"S,R,R,S,S",10.0,most_potent,"R,R,R,S,S",58.0,5.8,0.7634279935629372,Moderate
+FAM_5621b62127,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL181784,,2,"R,S",5.0,most_potent,"R,R",29.0,5.8,0.7634279935629372,Moderate
+FAM_2ccf01f124,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL1765248,,2,"R,R,R",6.0,most_potent,"R,R,S",34.0,5.666666666666667,0.7533276666586115,Moderate
+FAM_d5cb6bad62,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416043,,2,"R,S",8.0,most_potent,"S,R",45.0,5.625,0.7501225267834001,Moderate
+FAM_d894dcba9d,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL442657,,3,"R,R",20.0,most_potent,"R,S",111.0,5.55,0.7442929831226762,Moderate
+FAM_119c23e332,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL1765153,,2,"R,R,S",14.0,most_potent,"R,R,R",76.0,5.428571428571429,0.7346855566025533,Moderate
+FAM_cb44080ea5,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5417814,,2,"R,S,R,S,R",11.27,most_potent,"S,S,R,S,R",60.87,5.401064773735581,0.7324793857069019,Moderate
+FAM_c45f66b59c,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2385468,,4,"R,S",5.0,most_potent,"S,R",27.0,5.4,0.7323937598229685,Moderate
+FAM_6b4c7411b2,Peroxisome proliferator-activated receptor alpha,CHEMBL2128,Mus musculus,Emax,%,CHEMBL5289017,,2,R,1.7,most_potent,S,9.0,5.294117647058823,0.723793588061051,Moderate
+FAM_9796b77081,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL1813205,,2,S,7.0,most_potent,R,36.0,5.142857142857143,0.7112044607530305,Moderate
+FAM_f51f811cd1,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL1813201,,2,R,8.0,most_potent,S,41.0,5.125,0.7096938697277919,Moderate
+FAM_06210a8c7b,D(3) dopamine receptor,CHEMBL234,Homo sapiens,Emax,%,CHEMBL4072171,,2,S,11.6,most_potent,R,58.6,5.051724137931035,0.7034396267911722,Moderate
+FAM_eb1aacb002,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4800666,,2,"S,R",15.0,most_potent,"R,S",74.0,4.933333333333334,0.693140460675295,Mild
+FAM_8d02420e6c,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5568740,,2,R,12.0,most_potent,S,58.0,4.833333333333333,0.6842467475153124,Mild
+FAM_ccd678a04d,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL206974,,2,"S,S,S,S,S,S",56.0,most_potent,"S,S,S,R,S,S",270.0,4.821428571428571,0.6831757371527869,Mild
+FAM_bed8004f03,Neuropeptide S receptor,CHEMBL5497,Mus musculus,Emax,%,CHEMBL526492,,2,"R,S,S,S,R,R,R,S,S,S,S,R,S,S,S,S,S,S,S,S",59.0,most_potent,"R,S,S,R,R,R,R,S,S,S,S,R,S,S,S,S,S,S,S,S",280.0,4.745762711864407,0.676306019700075,Mild
+FAM_a36cf88601,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5405800,,2,"R,S,R,S,R",14.93,most_potent,"S,S,R,S,R",70.4,4.715338245144006,0.6735128514170868,Mild
+FAM_7e27d4b6c8,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL4243327,,3,"S,R",8.0,most_potent,"R,R",37.0,4.625,0.6651117370750514,Mild
+FAM_a6b7ed3401,Delta-type opioid receptor,CHEMBL269,Rattus norvegicus,Emax,%,CHEMBL76086,,3,"S,R,R,S,S",10.0,most_potent,"S,S,R,S,S",46.0,4.6,0.6627578316815741,Mild
+FAM_7f97e4a2f4,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5425108,,2,"R,S,R,S,R",13.22,most_potent,"S,S,R,S,R",59.51,4.501512859304085,0.6533584951151731,Mild
+FAM_c62eb3f03e,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4762225,,2,"S,R",22.0,most_potent,"R,S",98.0,4.454545454545454,0.6488033948702886,Mild
+FAM_a8d5ce0968,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5403273,,2,"R,S,R,S,R",8.37,most_potent,"S,S,R,S,R",36.23,4.328554360812426,0.6363428760412769,Mild
+FAM_6cef406f81,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL359495,,2,"R,S",10.0,most_potent,"R,R",43.0,4.3,0.6334684555795865,Mild
+FAM_b1e0d06f8c,Cystic fibrosis transmembrane conductance regulator,CHEMBL4051,Homo sapiens,Emax,%,CHEMBL4465098,,2,"S,S,R,S",143.5,highest_count,"R,R,S,R",590.0,4.111498257839721,0.6140001105721331,Mild
+FAM_f7c4b10f9c,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL375359,,2,"S,S,R,R,R,S,S",20.0,most_potent,"R,R,S,S,R,S,S",82.0,4.1,0.6127838567197355,Mild
+FAM_85bb490b29,Glucocorticoid receptor,CHEMBL3368,Rattus norvegicus,Emax,%,CHEMBL5185246,,2,"R,S,R",5.8,most_potent,"R,S,S",23.7,4.086206896551724,0.6113203524471665,Mild
+FAM_e7276f8f9d,Orexin/Hypocretin receptor type 1,CHEMBL5113,Homo sapiens,Emax,%,CHEMBL5278013,,4,"R,S,R,S,S",17.585,highest_count,"S,R,S,R,R",4.31,4.080046403712298,0.6106651024922298,Mild
+FAM_761084f6fc,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL4213101,,2,"R,S,R,R,S,S,S,S",25.0,most_potent,"R,S,R,S,S,S,S,S",100.0,4.0,0.6020599913279624,Mild
+FAM_b60f5300d8,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL592969,,2,"S,R,R,S,R,S,S",9.0,most_potent,"S,R,R,S,S,S,S",36.0,4.0,0.6020599913279624,Mild
+FAM_07d0537746,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4560853,,2,"R,S,R,S,R",18.88,most_potent,"S,S,R,S,R",75.43,3.995233050847458,0.6015421177538939,Mild
+FAM_7e63d3cbfa,Neuronal acetylcholine receptor subunit alpha-7,CHEMBL4980,Rattus norvegicus,Emax,%,CHEMBL194082,,4,"S,S",20.0,most_potent,"S,R",76.0,3.8,0.5797835966168101,Mild
+FAM_efa30859ad,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL3416066,,2,"S,R",20.0,most_potent,"R,S",76.0,3.8,0.5797835966168101,Mild
+FAM_f827b959c2,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5555224,,2,S,9.0,most_potent,R,34.0,3.7777777777777777,0.5772364076029303,Mild
+FAM_c83da81d13,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL5208385,,2,"R,R,R,R,S",23.7,most_potent,"S,R,R,R,S",87.7,3.7004219409282704,0.5682512473559367,Mild
+FAM_fbc14c36e5,Lysophosphatidic acid receptor 1,CHEMBL3819,Homo sapiens,Emax,%,CHEMBL4643694,,2,S,32.0,most_potent,R,118.0,3.6875,0.5667320289862194,Mild
+FAM_aa7257b46d,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL180817,,2,"R,S",22.0,most_potent,"R,R",80.0,3.6363636363636362,0.5606673061697374,Mild
+FAM_d894dcba9d,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL442657,,3,"R,R",20.0,most_potent,"S,R",72.0,3.6,0.5563025007672873,Mild
+FAM_a14b8f8898,Putative P2Y purinoceptor 10,CHEMBL3562168,Mus musculus,Emax,%,CHEMBL4751008,,4,"R,R,R",3.2,most_potent,"R,S,R",11.1,3.4687499999999996,0.5401730004667514,Mild
+FAM_7aa9a4a6c2,Lysophosphatidic acid receptor 2,CHEMBL3724,Homo sapiens,Emax,%,CHEMBL202242,,2,S,17.0,most_potent,R,58.0,3.411764705882353,0.5329790721846633,Mild
+FAM_1964deae16,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5425838,,2,"R,S,R,S,R",11.45,most_potent,"S,S,R,S,R",38.84,3.392139737991267,0.5304737345600605,Mild
+FAM_3b334cbb8d,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL492047,,2,R,48.0,most_potent,S,162.0,3.375,0.5282737771670437,Mild
+FAM_a14b8f8898,Putative P2Y purinoceptor 10,CHEMBL3562168,Mus musculus,Emax,%,CHEMBL4751008,,4,"R,R,R",3.2,most_potent,"S,R,R",10.6,3.3124999999999996,0.5201558869448643,Mild
+FAM_5c86a1c372,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL3104459,,2,"R,S,R,R,S,S,S,S",42.0,most_potent,"R,S,R,R,S,R,S,S",139.0,3.3095238095238093,0.5197655098561946,Mild
+FAM_23d132d2cb,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL481747,,2,"R,S",20.0,most_potent,"R,R",66.0,3.3,0.5185139398778874,Mild
+FAM_7ab9863185,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5406491,,2,"S,S,R,S,R",6.23,most_potent,"R,S,R,S,R",20.53,3.2953451043338684,0.5179009027114223,Mild
+FAM_60a82d61a9,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL4296725,,2,"R,R,R,R",38.63,most_potent,"R,S,R,R",126.9,3.2850116489774788,0.5165369139498844,Mild
+FAM_5319d2ac27,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL4062443,,2,"R,S,R,S,S,S,S,S",32.0,most_potent,"R,S,R,S,S,R,S,S",105.0,3.28125,0.5160393207500321,Mild
+FAM_461f0c7fcc,Peroxisome proliferator-activated receptor alpha,CHEMBL2128,Mus musculus,Emax,%,CHEMBL5272996,,2,S,2.8,most_potent,R,9.1,3.25,0.5118833609788743,Mild
+FAM_9ee2675353,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4552608,,2,"R,S,R,S,R",18.11,most_potent,"S,S,R,S,R",58.71,3.241855328547764,0.5107936300636052,Mild
+FAM_7ad065c76f,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5175717,,2,"R,R,R,R,S",8.7,most_potent,"S,R,R,R,S",28.2,3.241379310344828,0.5107298557007426,Mild
+FAM_559f4688f5,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL4852835,,2,"S,R",17.0,most_potent,"R,S",55.0,3.235294117647059,0.5099137681159699,Mild
+FAM_cd9ec5b589,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4862035,,2,"R,S,R,S,R",12.26,most_potent,"S,S,R,S,R",39.56,3.2267536704730833,0.5087658127427456,Mild
+FAM_d45600680a,Peroxisome proliferator-activated receptor alpha,CHEMBL2128,Mus musculus,Emax,%,CHEMBL5289740,,2,R,1.4,most_potent,S,4.5,3.2142857142857144,0.5070844780971057,Mild
+FAM_62a0464388,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5571593,,2,R,33.0,most_potent,S,106.0,3.212121212121212,0.5067919253868828,Mild
+FAM_2327049e06,D(3) dopamine receptor,CHEMBL234,Homo sapiens,Emax,%,CHEMBL1627306,,2,S,17.73,highest_count,R,55.7,3.141567963902989,0.49714645957281106,Mild
+FAM_e7276f8f9d,Orexin/Hypocretin receptor type 1,CHEMBL5113,Homo sapiens,Emax,%,CHEMBL5278013,,4,"R,S,R,S,S",17.585,highest_count,"S,S,R,S,R",54.0,3.070798976400341,0.4872513871700071,Mild
+FAM_0e706b3ede,Mas-related G-protein coupled receptor member X2,CHEMBL5849,Homo sapiens,Emax,%,CHEMBL5665396,,2,"S,S",2.975,most_potent,"R,R",9.06,3.0453781512605045,0.48364122761224476,Mild
+FAM_f3ea5270a1,Glucocorticoid receptor,CHEMBL2034,Homo sapiens,Emax,%,CHEMBL3666807,VELSECORAT,6,"R,R,S",91.0,most_potent,"S,R,R",30.0,3.033333333333333,0.48192013760143115,Mild
+FAM_c62eb3f03e,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL4762225,,2,"S,R",34.0,most_potent,"R,S",103.0,3.0294117647058822,0.48135830766291704,Mild
+FAM_6965a0c9cb,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416060,,2,"S,R",11.0,most_potent,"R,S",33.0,3.0,0.47712125471966244,Mild
+FAM_2ccf01f124,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL1765158,,2,"R,R,S",34.0,most_potent,"R,R,R",102.0,3.0,0.47712125471966244,Mild
+FAM_31766f67a4,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL3104466,,2,"R,S,R,R,S,R,S,S",43.0,most_potent,"R,S,R,R,S,S,S,S",128.0,2.9767441860465116,0.47374151406828185,Mild
+FAM_e2df71b00e,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL499240,,7,"R,R,R,R,S,R,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",37.6,most_potent,"R,R,R,R,R,S,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",111.8,2.973404255319149,0.47325395862274344,Mild
+FAM_a791e441a8,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4439371,,2,"R,S,R,S,R",17.66,most_potent,"S,S,R,S,R",52.23,2.9575311438278593,0.47092932659544384,Mild
+FAM_fd93ff3524,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL3331511,,2,"R,S,S,R,R,S",162.2,most_potent,"S,S,S,R,S,S",474.5,2.925400739827374,0.4661853668881743,Mild
+FAM_4dc750753c,Relaxin receptor 1,CHEMBL1293316,Homo sapiens,Emax,%,CHEMBL5564747,,3,"R,S,R,S",37.0,most_potent,"R,S,S,R",108.0,2.918918918918919,0.4652220314199547,Mild
+FAM_c2da8d7d89,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL3104460,,2,"R,S,R,R,S,R,S,S",51.0,most_potent,"R,S,R,R,S,S,S,S",148.0,2.9019607843137254,0.462691539297021,Mild
+FAM_e270985ca4,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL379490,,4,"S,R,S,R",38.0,most_potent,"S,R,S,S",109.0,2.8684210526315788,0.45764290132381347,Mild
+FAM_c22f0994c4,Type-1 angiotensin II receptor A,CHEMBL329,Rattus norvegicus,Emax,%,CHEMBL4574199,,2,"R,R,S,S,S,S,R",27.84,most_potent,"R,R,R,S,S,S,R",79.27,2.8473419540229883,0.45443962725487486,Mild
+FAM_e2df71b00e,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL499240,,7,"R,R,R,R,S,R,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",37.6,most_potent,"R,R,S,R,S,S,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",106.5,2.832446808510638,0.4521617628470954,Mild
+FAM_601c76cbcd,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5409840,,4,"S,S",17.0,most_potent,"S,R",48.0,2.823529411764706,0.45079231599731334,Mild
+FAM_588616bf63,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5411900,,2,"R,S,R,S,R",15.65,most_potent,"S,S,R,S,R",43.95,2.808306709265176,0.44844453752732344,Mild
+FAM_601c76cbcd,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5409840,,4,"S,S",17.0,most_potent,"R,R",47.0,2.764705882352941,0.4416489365574435,Mild
+FAM_5626b6d916,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL2312703,,2,R,12.0,most_potent,S,33.0,2.75,0.43933269383026263,Mild
+FAM_d5d93acbb1,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL1093306,,4,"S,R,S",15.0,most_potent,"R,R,S",41.0,2.7333333333333334,0.43669259766405427,Mild
+FAM_5a05151523,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL4248276,,2,S,25.0,most_potent,R,68.0,2.72,0.43456890403419873,Mild
+FAM_e2df71b00e,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL499240,,7,"R,R,R,R,S,R,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",37.6,most_potent,"R,R,R,R,S,S,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",102.2,2.7180851063829787,0.4342630508710329,Mild
+FAM_814f1c3a7d,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5426766,,2,"R,S,R,S,R",13.35,most_potent,"S,S,R,S,R",36.19,2.710861423220974,0.43310731740760533,Mild
+FAM_9d29933610,D(3) dopamine receptor,CHEMBL234,Homo sapiens,Emax,%,CHEMBL4081424,,2,S,19.9,most_potent,R,53.9,2.7085427135678395,0.4327356887770321,Mild
+FAM_13202aa385,Orexin/Hypocretin receptor type 1,CHEMBL5113,Homo sapiens,Emax,%,CHEMBL5275530,,4,"R,S,R,S,S",8.73,highest_count,"S,S,R,S,R",23.6,2.7033218785796107,0.4318977592645369,Mild
+FAM_d2870701a3,Probable G-protein coupled receptor 34,CHEMBL1075291,Mus musculus,Emax,%,CHEMBL4754776,,3,"R,R,R",3.7,most_potent,"S,R,R",10.0,2.7027027027027026,0.431798275933005,Mild
+FAM_4dc750753c,Relaxin receptor 1,CHEMBL1293316,Homo sapiens,Emax,%,CHEMBL5564747,,3,"R,S,R,S",37.0,most_potent,"S,R,R,S",100.0,2.7027027027027026,0.431798275933005,Mild
+FAM_da12e8f15b,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL1813203,,2,S,23.0,most_potent,R,62.0,2.6956521739130435,0.430663853480661,Mild
+FAM_60a2b3bd09,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL2022189,,2,"R,S",1.5,highest_count,"S,R",4.0,2.6666666666666665,0.4259687322722811,Mild
+FAM_e2df71b00e,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL499240,,7,"R,R,R,R,S,R,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",37.6,most_potent,"R,R,R,S,S,S,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",100.0,2.6595744680851063,0.42481215507233894,Mild
+FAM_6337364491,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL129453,,2,"S,R,S,R",2.98,most_potent,"R,R,S,R",7.92,2.6577181208053693,0.42450891751323827,Mild
+FAM_9cfaf4274a,Lysosomal acid glucosylceramidase,CHEMBL2179,Homo sapiens,Emax,%,CHEMBL4592003,,2,S,296.0,most_potent,R,780.0,2.635135135135135,0.42080289163154183,Mild
+FAM_063c6f9781,Peroxisome proliferator-activated receptor gamma,CHEMBL2459,Mus musculus,Emax,%,CHEMBL5290260,,2,S,2.4,most_potent,R,6.3,2.625,0.4191293077419757,Mild
+FAM_910196ffaa,Alpha-1A adrenergic receptor,CHEMBL229,Homo sapiens,Emax,%,CHEMBL133451,,2,S,24.0,most_potent,R,63.0,2.625,0.4191293077419757,Mild
+FAM_9ef3849d55,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5415668,,2,"R,S,R,S,R",14.8,most_potent,"S,S,R,S,R",38.52,2.602702702702703,0.41542456305753955,Mild
+FAM_941f336ef3,Neuropeptide FF receptor 1,CHEMBL5951,Homo sapiens,Emax,%,CHEMBL4749564,,2,"S,R,S,S,R,S,S,S",26.6,most_potent,"R,R,S,S,R,S,S,S",69.2,2.601503759398496,0.4152244578256908,Mild
+FAM_f3ea5270a1,Glucocorticoid receptor,CHEMBL2034,Homo sapiens,Emax,%,CHEMBL3666807,VELSECORAT,6,"R,R,S",91.0,most_potent,"S,R,S",35.0,2.6,0.414973347970818,Mild
+FAM_d5d93acbb1,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL1093306,,4,"S,R,S",15.0,most_potent,"R,S,R",39.0,2.6,0.414973347970818,Mild
+FAM_ec80db3c07,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5423403,,2,"R,S,R,S,R",8.24,most_potent,"S,S,R,S,R",21.33,2.5885922330097086,0.4130636437523129,Mild
+FAM_e270985ca4,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL213026,,4,"S,R,R,R",46.0,most_potent,"S,R,R,S",119.0,2.5869565217391304,0.41278912971095666,Mild
+FAM_71e55960bb,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4552786,,2,"R,S,R,S,R",22.91,most_potent,"S,S,R,S,R",59.05,2.577477084242689,0.4111948127601361,Mild
+FAM_e270985ca4,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL379490,,4,"S,R,S,R",38.0,most_potent,"S,R,R,S",97.0,2.5526315789473686,0.4069881376494347,Mild
+FAM_f51f811cd1,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL1813201,,2,R,40.0,most_potent,S,102.0,2.55,0.4065401804339551,Mild
+FAM_8d0919d3d3,Neuropeptide S receptor,CHEMBL5497,Mus musculus,Emax,%,CHEMBL440059,,2,"R,S,S,R,R,R,S,S,S,S,S,S,S,S,S,S,S,S",66.0,most_potent,"R,S,S,S,R,R,S,S,S,S,S,S,S,S,S,S,S,S",167.0,2.5303030303030303,0.4031725356057146,Mild
+FAM_a2eb2d36e1,Peroxisome proliferator-activated receptor alpha,CHEMBL2128,Mus musculus,Emax,%,CHEMBL5278892,,2,R,8.3,most_potent,S,21.0,2.5301204819277108,0.40314120235784534,Mild
+FAM_750c429102,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL3104638,,2,"R,S,R,R,S,R,S,S",34.0,most_potent,"R,S,R,R,S,S,S,S",86.0,2.5294117647058822,0.4030195342013126,Mild
+FAM_311c98ef72,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL4862890,,2,"R,S",29.0,highest_count,"S,R",11.5,2.5217391304347827,0.40170015754534444,Mild
+FAM_fe8d30f985,Glucocorticoid receptor,CHEMBL3368,Rattus norvegicus,Emax,%,CHEMBL5200995,,2,"S,R,S",13.6,most_potent,"R,R,S",34.25,2.5183823529411766,0.4011216674582269,Mild
+FAM_24609157ea,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416058,,2,"S,R",24.0,most_potent,"R,S",60.0,2.5,0.3979400086720376,Mild
+FAM_04f3c5df41,Type-1 angiotensin II receptor A,CHEMBL329,Rattus norvegicus,Emax,%,CHEMBL4515848,,4,"R,R,R,S,R,R,S,R,R",33.0,highest_count,"R,R,R,S,R,R,S,R,S",81.7,2.475757575757576,0.39370811665452804,Mild
+FAM_34ea3c7c3c,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5565379,,2,S,40.0,most_potent,R,98.0,2.45,0.3891660843645325,Mild
+FAM_74881e7487,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4588474,,2,"S,S,R,S,R",31.505000000000003,highest_count,"R,S,R,S,R",12.89,2.4441427463149727,0.3881265665977426,Mild
+FAM_da12e8f15b,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL1813203,,2,S,12.0,most_potent,R,29.0,2.4166666666666665,0.38321675185133125,Mild
+FAM_4612897203,Neurotensin receptor type 1,CHEMBL4123,Homo sapiens,Emax,%,CHEMBL496585,,2,S,17.0,most_potent,R,40.9,2.4058823529411764,0.3812743866290679,Mild
+FAM_c45f66b59c,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2385468,,4,"R,S",5.0,most_potent,"S,S",12.0,2.4,0.38021124171160603,Mild
+FAM_f7f304d52b,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL378571,,3,"R,R,R,R",45.0,most_potent,"R,R,S,S",108.0,2.4,0.38021124171160603,Mild
+FAM_c53aec88d3,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4872376,,2,"R,S,R,S,R",33.34,most_potent,"S,S,R,S,R",79.48,2.3839232153569285,0.377292262945791,Mild
+FAM_34ea3c7c3c,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5565379,,2,S,57.0,most_potent,R,135.0,2.3684210526315788,0.3744589128225147,Mild
+FAM_e7276f8f9d,Orexin receptor type 2,CHEMBL4792,Homo sapiens,Emax,%,CHEMBL5278013,,4,"R,S,R,S,S",72.6,highest_count,"S,S,R,S,R",171.9,2.3677685950413228,0.3743392559869588,Mild
+FAM_71efc1a5b4,Glucocorticoid receptor,CHEMBL3368,Rattus norvegicus,Emax,%,CHEMBL420767,,2,"R,R,S",27.549999999999997,highest_count,"S,R,S",11.7,2.3547008547008548,0.3719357414416422,Mild
+FAM_e2df71b00e,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL499240,,7,"R,R,R,R,S,R,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",37.6,most_potent,"R,S,R,R,S,S,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",88.0,2.3404255319148937,0.36929482722250756,Mild
+FAM_4d6a4b69d9,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL211419,,4,"S,R,R,R",60.0,most_potent,"S,R,R,S",140.0,2.3333333333333335,0.36797678529459443,Mild
+FAM_1fb73ab052,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416038,,2,"S,R",37.0,most_potent,"R,S",86.0,2.324324324324324,0.3662967271765727,Mild
+FAM_a3fa426b86,Glucocorticoid receptor,CHEMBL3368,Rattus norvegicus,Emax,%,CHEMBL5183169,,2,"R,S,R",15.15,most_potent,"R,S,S",35.2,2.3234323432343236,0.3661300306398072,Mild
+FAM_fcd4ff90fc,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416034,,2,"S,R",31.0,most_potent,"R,S",72.0,2.3225806451612905,0.3659708025969958,Mild
+FAM_fcacfe0032,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL477119,,2,S,50.0,most_potent,R,116.0,2.32,0.3654879848908996,Mild
+FAM_b410fa1ecd,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4789310,,2,"S,R",35.0,most_potent,"R,S",81.0,2.3142857142857145,0.3644169745283741,Mild
+FAM_4287d735fe,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4439476,,2,"R,S,R,S,R",18.68,most_potent,"S,S,R,S,R",43.23,2.31423982869379,0.3644083636395772,Mild
+FAM_18835d761c,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL611925,,2,"R,S,R,S,S,S,S",7.0,most_potent,"R,S,S,S,S,S,S",16.0,2.2857142857142856,0.3590219426416679,Mild
+FAM_04f3c5df41,Type-1 angiotensin II receptor,CHEMBL227,Homo sapiens,Emax,%,CHEMBL4515848,,4,"R,R,R,S,R,R,S,R,R",35.3,most_potent,"R,R,R,S,R,S,S,R,S",80.5,2.2804532577903687,0.35802117498004604,Mild
+FAM_4d9acaf721,G-protein coupled receptor 183,CHEMBL3259471,Mus musculus,Emax,%,CHEMBL4757291,,2,"R,R,R,R,R,R,S,R,S",60.0,most_potent,"R,R,R,R,R,R,S,R,R",136.0,2.2666666666666666,0.35538765798657385,Mild
+FAM_13202aa385,Orexin/Hypocretin receptor type 1,CHEMBL5113,Homo sapiens,Emax,%,CHEMBL5275530,,4,"R,S,R,S,S",8.73,highest_count,"S,S,R,S,S",3.86,2.261658031088083,0.3544269390338148,Mild
+FAM_c22f0994c4,Type-1 angiotensin II receptor,CHEMBL227,Homo sapiens,Emax,%,CHEMBL4574199,,2,"R,R,S,S,S,S,R",19.49,most_potent,"R,R,R,S,S,S,R",44.02,2.2585941508465885,0.3538381990997078,Mild
+FAM_a8e67a0be0,Stimulator of interferon genes protein,CHEMBL4523311,Mus musculus,Emax,%,CHEMBL5183186,,2,"S,S,R,S,R,S,S,S",155.0,most_potent,"S,S,R,R,R,S,S,S",350.0,2.2580645161290325,0.3537363461799842,Mild
+FAM_39178f18e7,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4472830,,2,"S,S",47.0,most_potent,"R,R",106.0,2.25531914893617,0.3532080073290528,Mild
+FAM_443b64cbd3,Nuclear receptor subfamily 1 group I member 2,CHEMBL3401,Homo sapiens,Emax,%,CHEMBL5288911,,2,"S,R,R",28.0,most_potent,"R,R,R",63.0,2.25,0.3521825181113625,Mild
+FAM_680b438eba,Neuropeptide FF receptor 1,CHEMBL5951,Homo sapiens,Emax,%,CHEMBL4784329,,2,"S,R,S,S,R,S,S,S",30.7,most_potent,"R,R,S,S,R,S,S,S",68.4,2.228013029315961,0.34791772624292977,Mild
+FAM_e270985ca4,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL213026,,4,"S,R,R,R",46.0,most_potent,"S,R,S,R",102.0,2.217391304347826,0.3458423400803435,Mild
+FAM_d6707b6a8b,Orexin receptor type 2,CHEMBL4792,Homo sapiens,Emax,%,CHEMBL5393867,,2,R,47.4,most_potent,S,105.0,2.2151898734177218,0.34541095739585304,Mild
+FAM_d40bde3d7d,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL3577346,,2,R,96.0,highest_count,S,43.75,2.1942857142857144,0.3412931756812364,Mild
+FAM_04f3c5df41,Type-1 angiotensin II receptor A,CHEMBL329,Rattus norvegicus,Emax,%,CHEMBL4515848,,4,"R,R,R,S,R,R,S,R,R",33.0,highest_count,"R,R,R,S,R,S,S,R,S",72.2,2.187878787878788,0.3400232576917517,Mild
+FAM_5e38057941,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416044,,2,"S,R",11.0,most_potent,"R,S",24.0,2.1818181818181817,0.33881855655338095,Mild
+FAM_f827b959c2,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5555224,,2,S,17.0,most_potent,R,37.0,2.176470588235294,0.33775280268872104,Mild
+FAM_7d4163fe94,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL210008,,3,"S,R,S",48.0,most_potent,"S,S,S",104.0,2.1666666666666665,0.3357921019231931,Mild
+FAM_b3f3f1309f,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL5415990,,2,R,41.6,most_potent,S,89.8,2.158653846153846,0.33418300604056156,Mild
+FAM_fe87e20ca2,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL129053,,3,"S,R,S",3.88,highest_count,"S,R,R",1.8,2.1555555555555554,0.33355922049090114,Mild
+FAM_4199040cb0,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5085221,,2,"S,S,R,S,R",31.2,most_potent,"R,S,R,S,R",66.8,2.141025641025641,0.33062186845710284,Mild
+FAM_e24bf43844,G-protein coupled receptor 55,CHEMBL1075322,Homo sapiens,Emax,%,CHEMBL5414902,,2,R,51.0,most_potent,S,109.0,2.1372549019607843,0.32985632184268726,Mild
+FAM_d9d84c03ad,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL181680,,2,"R,S",44.0,most_potent,"R,R",94.0,2.1363636363636362,0.3296751771135112,Mild
+FAM_a10d57f22c,Trace amine-associated receptor 1,CHEMBL5857,Homo sapiens,Emax,%,CHEMBL3781208,,2,R,47.0,most_potent,S,100.0,2.127659574468085,0.32790214206428253,Mild
+FAM_0eba2ce1c6,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2381288,,2,"S,R",61.0,most_potent,"S,S",129.0,2.1147540983606556,0.32525987528848194,Mild
+FAM_063c6f9781,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL5290260,,2,S,3.0,most_potent,R,6.3,2.1,0.3222192947339193,Mild
+FAM_9dd90db6e7,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL4289942,,4,"R,S",41.0,most_potent,"S,R",86.0,2.097560975609756,0.3217145945238322,Mild
+FAM_559a9bb877,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4572619,,2,"R,S,R,S,R",14.26,most_potent,"S,S,R,S,R",29.91,2.097475455820477,0.32169688751547143,Mild
+FAM_fe88933b2b,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL256956,,2,"S,S,R,S",21.0,most_potent,"R,S,R,S",44.0,2.0952380952380953,0.3212333817522682,Mild
+FAM_8e6a56c6b8,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL482266,,2,"R,S",34.0,most_potent,"R,R",71.0,2.088235294117647,0.3197794316768202,Mild
+FAM_a98ec41eaa,Glucocorticoid receptor,CHEMBL3368,Rattus norvegicus,Emax,%,CHEMBL5197908,,2,"S,R,S",8.55,most_potent,"R,R,S",17.849999999999998,2.0877192982456134,0.31967210572003923,Mild
+FAM_e270985ca4,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL213026,,4,"S,R,R,R",46.0,most_potent,"S,R,S,S",96.0,2.0869565217391304,0.31951340135799433,Mild
+FAM_2b3da4c87a,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL522201,,2,"R,S,R,S,R",58.0,most_potent,"S,S,R,S,R",120.9,2.0844827586206898,0.3189983072978346,Mild
+FAM_d108b7e644,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4786831,,2,"S,R",38.0,most_potent,"R,S",79.0,2.0789473684210527,0.31784349467363127,Mild
+FAM_908ba02881,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5568261,,2,"S,S,R,S,R",11.0,most_potent,"R,S,R,S,R",22.85,2.0772727272727276,0.3174935192476441,Mild
+FAM_eb59c6b2ae,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5086477,,2,"S,S,R,S,R",10.0,most_potent,"R,S,R,S,R",20.7,2.07,0.3159703454569177,Mild
+FAM_9ceadec30b,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL1765156,,2,"R,R,S",31.0,most_potent,"R,R,R",64.0,2.064516129032258,0.3148182801496145,Mild
+FAM_84c4e0430f,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL307696,,2,"S,S",212.55,highest_count,"R,R",103.0,2.0635922330097087,0.3146238845979694,Mild
+FAM_ffe8a6d146,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5086902,,2,"R,S,R,S,R",14.95,most_potent,"S,S,R,S,R",30.83,2.0622073578595317,0.31433233206605976,Mild
+FAM_ef4cb5eb51,Son of sevenless homolog 1,CHEMBL2079846,Homo sapiens,Emax,%,CHEMBL4177215,,2,R,311.0,most_potent,S,641.0,2.0610932475884245,0.3140976404919799,Mild
+FAM_165ac59a95,Cystic fibrosis transmembrane conductance regulator,CHEMBL4051,Homo sapiens,Emax,%,CHEMBL4581904,,2,"R,R,S,R,R",351.0,most_potent,"R,R,S,S,R",720.0,2.051282051282051,0.3120253799654443,Mild
+FAM_51278bcc5b,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL405192,,2,"R,R,R,S,R,S,S",83.0,most_potent,"R,R,R,S,R,S,R",170.0,2.0481927710843375,0.31137082900220003,Mild
+FAM_d4eb2cda0c,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5094496,,2,"R,S,R,S,R",21.77,most_potent,"S,S,R,S,R",44.53,2.045475424896647,0.3107942660901286,Mild
+FAM_bf76470185,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5517731,,2,"R,S,R,S,R",11.22,most_potent,"S,S,R,S,R",22.95,2.0454545454545454,0.31078983295313745,Mild
+FAM_dca6107b76,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5080554,,2,"S,R",32.45,highest_count,"S,S",66.3,2.043143297380585,0.31029882726838504,Mild
+FAM_8ceb03cd94,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL427411,,2,R,39.0,most_potent,S,78.5,2.0128205128205128,0.30380504971875333,Mild
+FAM_99cb69216e,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL501331,,2,R,16.0,most_potent,S,32.0,2.0,0.3010299956639812,Mild
+FAM_1568dcf791,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL1257852,,2,"S,S,R,S,R,R,R",46.0,most_potent,"S,R,R,S,R,R,R",92.0,2.0,0.3010299956639812,Mild
+FAM_7d4163fe94,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL210008,,3,"S,R,S",48.0,most_potent,"R,R,S",96.0,2.0,0.3010299956639812,Mild
+FAM_7237e866eb,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL213752,,3,"S,S,S",13.0,most_potent,"S,R,S",26.0,2.0,0.3010299956639812,Mild
+FAM_ac66aa7b83,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL1214024,,2,"R,S,S,R,S,S,S",14.0,most_potent,"R,S,R,R,S,S,S",28.0,2.0,0.3010299956639812,Mild
+FAM_f7f304d52b,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL378571,,3,"R,R,R,R",45.0,most_potent,"R,R,S,R",89.0,1.9777777777777779,0.2961774928695691,None
+FAM_f37eed0c6e,Neuropeptide S receptor,CHEMBL5497,Mus musculus,Emax,%,CHEMBL263801,,2,"R,S,S,S,R,R,R,S,S,S,S,R,S,S,S,S,S,S,S,S",90.0,most_potent,"R,S,S,R,R,R,R,S,S,S,S,R,S,S,S,S,S,S,S,S",178.0,1.9777777777777779,0.2961774928695691,None
+FAM_461f0c7fcc,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL5268424,,2,R,11.0,most_potent,S,21.7,1.9727272727272727,0.2950670486903045,None
+FAM_7237e866eb,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL213752,,3,"S,S,S",46.0,most_potent,"R,R,S",90.0,1.9565217391304348,0.29148467775775083,None
+FAM_1fb73ab052,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416038,,2,"S,R",19.0,most_potent,"R,S",37.0,1.9473684210526316,0.28944812311416607,None
+FAM_a00f439daf,Stimulator of interferon genes protein,CHEMBL4523311,Mus musculus,Emax,%,CHEMBL5186267,,2,"S,S,R,S,R,S,S,S",56.0,most_potent,"S,S,R,R,R,S,S,S",109.0,1.9464285714285714,0.28923847093442323,None
+FAM_11f578a1d1,"Neurolysin, mitochondrial",CHEMBL5465352,Homo sapiens,Emax,%,CHEMBL5436327,,2,R,137.9,most_potent,S,268.0,1.943437273386512,0.2885705278529391,None
+FAM_d45600680a,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL5289740,,2,R,3.5,most_potent,S,6.8,1.9428571428571428,0.28844086835596067,None
+FAM_e2df71b00e,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL499240,,7,"R,R,R,R,S,R,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",37.6,most_potent,"R,R,R,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S",72.8,1.9361702127659572,0.28694353438537606,None
+FAM_ce3527beae,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5089759,,2,"R,S,R,S,R",33.4,most_potent,"S,S,R,S,R",64.66,1.9359281437125748,0.28688923346397277,None
+FAM_6b4c7411b2,Peroxisome proliferator-activated receptor gamma,CHEMBL2459,Mus musculus,Emax,%,CHEMBL5273427,,2,S,3.1,most_potent,R,6.0,1.9354838709677418,0.28678955654937094,None
+FAM_b765fd6155,Transient receptor potential cation channel subfamily V member 1,CHEMBL4794,Homo sapiens,Emax,%,CHEMBL483143,,2,"R,R",39.4,most_potent,"R,S",76.2,1.934010152284264,0.2864587495140264,None
+FAM_b410fa1ecd,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL4789310,,2,"S,R",30.0,most_potent,"R,S",58.0,1.9333333333333333,0.28630673884327484,None
+FAM_7ad065c76f,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL5175717,,2,"R,R,R,R,S",35.8,most_potent,"S,R,R,R,S",68.4,1.9106145251396651,0.28117307507624195,None
+FAM_abc97ca261,Mas-related G-protein coupled receptor member X2,CHEMBL5849,Homo sapiens,Emax,%,CHEMBL5665438,,2,"R,R,S",32.51,most_potent,"S,S,R",62.105,1.910335281451861,0.2811095966224154,None
+FAM_9184be4ed6,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5070123,,2,R,132.0,most_potent,S,252.0,1.9090909090909092,0.2808266095756942,None
+FAM_ceade7886c,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416046,,2,"S,R",42.0,most_potent,"R,S",80.0,1.9047619047619047,0.2798406965940431,None
+FAM_35eaa25484,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5074403,,2,"R,S,R,S,R",47.8,most_potent,"S,S,R,S,R",90.8,1.899581589958159,0.2786579519089662,None
+FAM_c886d8a39d,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4447404,,2,"R,S,R,S,R",33.99,most_potent,"S,S,R,S,R",64.52,1.898205354516034,0.2783431941338642,None
+FAM_06e9bc8264,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4754352,,3,"R,S,S",78.975,highest_count,"S,R,R",42.0,1.8803571428571426,0.27424034417928606,None
+FAM_949dac7779,Neuropeptides B/W receptor type 1,CHEMBL1293293,Homo sapiens,Emax,%,CHEMBL5204006,,3,"R,R,R,R,R,R,R,S",90.0,highest_count,"R,R,R,R,R,R,R,R",48.0,1.875,0.27300127206373764,None
+FAM_1990f75427,Type-1 angiotensin II receptor,CHEMBL227,Homo sapiens,Emax,%,CHEMBL4543860,,2,"R,R,S,S,S,S,R",26.045,highest_count,"R,R,R,S,S,S,R",48.67,1.8686888078325974,0.2715369844747904,None
+FAM_cc0750dc35,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5569765,,2,S,66.0,most_potent,R,123.0,1.8636363636363635,0.2703611758975292,None
+FAM_c1c5bffc9a,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL389652,,2,"R,R,S,S,R,S,S",46.5,highest_count,"R,R,S,S,S,S,S",25.0,1.86,0.26951294421791633,None
+FAM_9295babfd6,Free fatty acid receptor 2,CHEMBL5493,Homo sapiens,Emax,%,CHEMBL4170872,,2,R,57.0,most_potent,S,106.0,1.8596491228070176,0.26943100959227884,None
+FAM_51278bcc5b,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL405192,,2,"R,R,R,S,R,S,S",54.0,most_potent,"R,R,R,S,R,S,R",100.0,1.8518518518518519,0.2676062401770315,None
+FAM_9b362d5915,B-cell lymphoma 6 protein,CHEMBL4105786,Homo sapiens,Emax,%,CHEMBL5203177,,2,"R,S",45.0,most_potent,"S,S",83.0,1.8444444444444446,0.26586557860073023,None
+FAM_6f5c0b13dc,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4866007,,2,"R,S,R,S,R",22.07,most_potent,"S,S,R,S,R",40.7,1.8441323062981423,0.265792076063565,None
+FAM_f57032af6f,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL2206303,,2,S,32.0,most_potent,R,59.0,1.84375,0.26570203332223824,None
+FAM_89710ee286,Probable G-protein coupled receptor 34,CHEMBL1075291,Mus musculus,Emax,%,CHEMBL3814092,,2,"S,S,S",18.05,highest_count,"S,R,S",9.8,1.8418367346938775,0.26525113054918187,None
+FAM_d4eb2cda0c,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5090637,,2,"S,S,R,S,R",40.91,most_potent,"R,S,R,S,R",75.25,1.8394035688095822,0.26467702476750726,None
+FAM_04f3c5df41,Type-1 angiotensin II receptor A,CHEMBL329,Rattus norvegicus,Emax,%,CHEMBL4515848,,4,"R,R,R,S,R,R,S,R,R",33.0,highest_count,"R,R,R,S,R,S,S,R,R",60.6,1.8363636363636364,0.26395868428839875,None
+FAM_da12e8f15b,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL1813202,,2,R,69.0,most_potent,S,126.0,1.826086956521739,0.26152145438030755,None
+FAM_9e8a426619,Neurotensin receptor type 1,CHEMBL4123,Homo sapiens,Emax,%,CHEMBL3099773,,2,S,91.25,highest_count,R,50.0,1.825,0.2612628687924935,None
+FAM_ac44bbf300,Nuclear receptor ROR-gamma,CHEMBL1741186,Homo sapiens,Emax,%,CHEMBL5072973,,2,S,50.0,most_potent,R,91.0,1.82,0.2600713879850748,None
+FAM_cd4d64c61f,Metabotropic glutamate receptor 5,CHEMBL3227,Homo sapiens,Emax,%,CHEMBL2151641,,2,S,66.0,most_potent,R,120.0,1.8181818181818181,0.2596373105057561,None
+FAM_16bd529d06,Metabotropic glutamate receptor 5,CHEMBL3227,Homo sapiens,Emax,%,CHEMBL2151637,,2,S,88.0,most_potent,R,160.0,1.8181818181818181,0.2596373105057561,None
+FAM_4d6a4b69d9,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL211419,,4,"S,R,R,R",60.0,most_potent,"S,R,S,S",109.0,1.8166666666666667,0.25927524755698,None
+FAM_9967fa5dd6,Neuropeptide S receptor,CHEMBL5497,Mus musculus,Emax,%,CHEMBL525809,,2,"R,S,S,S,R,R,R,S,S,S,S,R,S,S,S,S,S,S,S,S",118.0,most_potent,"R,S,S,R,R,R,R,S,S,S,S,R,S,S,S,S,S,S,S,S",214.0,1.8135593220338984,0.25853176604306544,None
+FAM_fcb0a9bbdb,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5432371,,2,"R,S,R,S,R",12.04,most_potent,"S,S,R,S,R",21.79,1.8098006644518272,0.25763074332444985,None
+FAM_461f0c7fcc,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL5268424,,2,R,4.2,most_potent,S,7.6,1.8095238095238093,0.2575643018828908,None
+FAM_f51ace959b,Sphingosine 1-phosphate receptor 1,CHEMBL4333,Homo sapiens,Emax,%,CHEMBL3806205,,2,"S,R,R",85.0,highest_count,"R,R,R",47.0,1.8085106382978724,0.2573210677785753,None
+FAM_dab4aa7bb5,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5069828,,2,"S,S,R,S,R",10.9,most_potent,"R,S,R,S,R",19.6,1.798165137614679,0.25482957341585244,None
+FAM_4741b367ef,Cannabinoid receptor 1,CHEMBL3571,Rattus norvegicus,Emax,%,CHEMBL208282,,2,R,227.0,most_potent,S,407.0,1.7929515418502202,0.2535685520320973,None
+FAM_b127b0ddd3,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL452845,,2,"S,S,S,S,R,S,R",24.0,most_potent,"S,S,S,R,R,S,R",43.0,1.7916666666666667,0.2532572138679805,None
+FAM_f0672ed612,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2381290,,2,"S,R",55.6,most_potent,"S,S",99.5,1.789568345323741,0.252748289163668,None
+FAM_52ea740301,Probable G-protein coupled receptor 142,CHEMBL2069161,Homo sapiens,Emax,%,CHEMBL2164847,,2,"S,S",60.0,most_potent,"R,S",107.0,1.7833333333333334,0.25123252730156603,None
+FAM_e6507554c8,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4245818,,2,"R,S,S,R,S,R",128.2,highest_count,"R,S,S,S,S,R",228.1,1.7792511700468019,0.25023726009384994,None
+FAM_e0d1e7d419,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL481512,,2,S,30.0,most_potent,R,53.0,1.7666666666666666,0.24715461488112658,None
+FAM_a5590ae2c8,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5087486,,2,"R,S,R,S,R",25.01,most_potent,"S,S,R,S,R",44.17,1.76609356257497,0.24701370752788862,None
+FAM_4199040cb0,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5083572,,2,"R,S,R,S,R",22.65,most_potent,"S,S,R,S,R",40.0,1.7660044150110377,0.24699178497911176,None
+FAM_6b4c7411b2,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL5273427,,2,S,3.5,most_potent,R,6.1,1.7428571428571427,0.24126179066049136,None
+FAM_e13675991f,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5594163,,2,S,57.0,most_potent,R,99.0,1.736842105263158,0.23976033892505855,None
+FAM_7ec37966fc,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4085380,,2,"R,S",34.0,most_potent,"S,R",59.0,1.7352941176470589,0.2393730945998891,None
+FAM_6a2422bedd,Extracellular calcium-sensing receptor,CHEMBL1878,Homo sapiens,Emax,%,CHEMBL1224424,,2,"S,R",94.0,most_potent,"R,R",163.0,1.7340425531914894,0.23905975080425915,None
+FAM_c6422d98ec,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL1214026,,2,"S,R,S,S,R,R,S,S,S",15.0,most_potent,"S,R,S,S,S,R,S,S,S",26.0,1.7333333333333334,0.23888208891513674,None
+FAM_910196ffaa,Alpha-1A adrenergic receptor,CHEMBL319,Rattus norvegicus,Emax,%,CHEMBL133451,,2,S,45.0,most_potent,R,78.0,1.7333333333333334,0.23888208891513674,None
+FAM_885a59a98b,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL4867794,,2,"S,R",41.0,most_potent,"R,S",71.0,1.7317073170731707,0.2384744919993398,None
+FAM_43852c7c87,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416032,,2,"S,R",26.0,most_potent,"R,S",45.0,1.7307692307692308,0.23823916580452573,None
+FAM_d2870701a3,Probable G-protein coupled receptor 34,CHEMBL1075291,Mus musculus,Emax,%,CHEMBL4754776,,3,"R,R,R",3.7,most_potent,"S,S,R",6.4,1.7297297297297298,0.2379782499168922,None
+FAM_3ec763f5ef,CAI-1 autoinducer sensor kinase/phosphatase CqsS,CHEMBL1921662,Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961),Emax,%,CHEMBL1922848,,2,S,83.0,highest_count,R,48.0,1.7291666666666667,0.2378368550004867,None
+FAM_c04aaefed9,fMet-Leu-Phe receptor,CHEMBL3359,Homo sapiens,Emax,%,CHEMBL5282050,,2,R,55.0,most_potent,S,95.0,1.7272727272727273,0.23736091579460392,None
+FAM_7dc2296789,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5424642,,2,"R,S,R,S,R",12.35,most_potent,"S,S,R,S,R",21.32,1.7263157894736842,0.23712024275885013,None
+FAM_49e40069fb,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5555907,,2,"S,S,R,S,R",7.33,most_potent,"R,S,R,S,R",12.65,1.7257844474761255,0.23698655087070877,None
+FAM_1c6f2d6e47,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL372787,,2,"S,R,R,S,S,R",58.0,most_potent,"S,S,S,S,S,R",100.0,1.7241379310344827,0.2365720064370627,None
+FAM_c63a41a15a,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL490665,NALFURAFINE HYDROCHLORIDE,2,"S,S,R,S,R",65.68,most_potent,"R,S,R,S,R",113.0,1.720462850182704,0.23564529937203535,None
+FAM_b28d17eae1,Probable G-protein coupled receptor 34,CHEMBL1075291,Mus musculus,Emax,%,CHEMBL4750036,,2,"R,R",7.5,most_potent,"S,R",12.9,1.72,0.2355284469075489,None
+FAM_55f7977a09,5-hydroxytryptamine receptor 2A,CHEMBL322,Rattus norvegicus,Emax,%,CHEMBL234683,,2,"S,S",56.0,most_potent,"S,R",96.0,1.7142857142857142,0.23408320603336796,None
+FAM_d7258fb06c,Heat sensitive channel TRPV3,CHEMBL3879847,Rattus norvegicus,Emax,%,CHEMBL3922508,,2,"R,S,R",38.0,most_potent,"R,S,S",65.1,1.713157894736842,0.23379739195138177,None
+FAM_063c6f9781,Peroxisome proliferator-activated receptor delta,CHEMBL2458,Mus musculus,Emax,%,CHEMBL5277165,,2,R,14.6,most_potent,S,25.0,1.7123287671232876,0.2335871528876005,None
+FAM_791f279a32,Neurotensin receptor type 1,CHEMBL4123,Homo sapiens,Emax,%,CHEMBL508044,,2,S,63.0,highest_count,R,37.0,1.7027027027027026,0.2311388253865867,None
+FAM_e244c795d9,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2385478,,4,"S,R,S",10.0,most_potent,"R,S,R",17.0,1.7,0.2304489213782739,None
+FAM_6b39ea3c22,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL484264,,2,R,102.0,most_potent,S,173.0,1.696078431372549,0.22944593136687785,None
+FAM_93b5cad21b,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL2371978,,2,"R,S,S,R,S,S,S",23.0,most_potent,"R,S,R,R,S,S,S",39.0,1.6956521739130435,0.22933677100890631,None
+FAM_ccd678a04d,Gastrin/cholecystokinin type B receptor,CHEMBL298,Homo sapiens,Emax,%,CHEMBL206974,,2,"S,S,S,S,S,S",13.0,most_potent,"S,S,S,R,S,S",22.0,1.6923076923076923,0.22847932851536945,None
+FAM_23e1cd7b17,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5085729,,2,"R,S,R,S,R",31.56,most_potent,"S,S,R,S,R",53.26,1.6875792141951838,0.22726416756553972,None
+FAM_7534f6ade6,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL525230,,7,"R,R,R,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",63.3,most_potent,"R,R,R,R,R,S,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",106.8,1.6872037914691944,0.22716754267518255,None
+FAM_d12cf0a40e,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5082472,,2,"S,S,R,S,R",13.2,most_potent,"R,S,R,S,R",22.2,1.6818181818181819,0.22577904324478879,None
+FAM_7c344cad98,Melatonin receptor type 1A,CHEMBL1945,Homo sapiens,Emax,%,CHEMBL4066279,,2,R,37.0,most_potent,S,62.0,1.6756756756756757,0.22418996543125888,None
+FAM_dc571d3401,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5558458,,2,"S,S,R,S,R",55.78,most_potent,"R,S,R,S,R",93.13,1.6695948368590892,0.22261109302489043,None
+FAM_cd9ae6ef98,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL5613053,,2,S,50.0,most_potent,R,83.0,1.66,0.22010808804005508,None
+FAM_ccd678a04d,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL206974,,2,"S,S,S,S,S,S",44.0,most_potent,"S,S,S,R,S,S",73.0,1.6590909090909092,0.2198701836342685,None
+FAM_f2eae06f8c,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL3322463,,2,"S,R",38.19,most_potent,"S,S",63.05,1.6509557475779,0.2177354325357826,None
+FAM_13202aa385,Orexin/Hypocretin receptor type 1,CHEMBL5113,Homo sapiens,Emax,%,CHEMBL5275530,,4,"R,S,R,S,S",8.73,highest_count,"S,R,S,R,R",5.29,1.6502835538752363,0.21755857167038398,None
+FAM_ff589c9ee0,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5089829,,2,"S,S,R,S,R",46.59,most_potent,"R,S,R,S,R",76.87,1.6499248765829577,0.21746417062104645,None
+FAM_30e2430c72,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4790992,,2,"R,S",61.25,highest_count,"S,R",101.0,1.6489795918367347,0.2172152807460725,None
+FAM_3a98bf383a,N-formyl peptide receptor 2,CHEMBL4227,Homo sapiens,Emax,%,CHEMBL5267880,,2,R,70.0,most_potent,S,115.0,1.6428571428571428,0.21559980033935483,None
+FAM_4f8d183384,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL522143,,2,"S,S,R,S,R",83.3,most_potent,"R,S,R,S,R",136.8,1.6422569027611047,0.2154410959773099,None
+FAM_4981fc8999,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL568982,,2,R,53.0,most_potent,S,87.0,1.6415094339622642,0.2152433830178295,None
+FAM_12d66302f9,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5088200,,2,"R,S,R,S,R",23.97,most_potent,"S,S,R,S,R",39.34,1.6412181894034212,0.21516632154966417,None
+FAM_680b438eba,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4784329,,2,"S,R,S,S,R,S,S,S",59.1,most_potent,"R,R,S,S,R,S,S,S",96.8,1.637901861252115,0.21428787642713829,None
+FAM_18835d761c,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL611925,,2,"R,S,R,S,S,S,S",22.0,most_potent,"R,S,S,S,S,S,S",36.0,1.6363636363636365,0.21387981994508107,None
+FAM_d95b673d6a,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4476318,,2,"R,S,R,S,R",14.45,highest_count,"S,S,R,S,R",23.61,1.633910034602076,0.21322813998616033,None
+FAM_e9673a3d78,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5559382,,2,"S,S,R,S,R",38.64,most_potent,"R,S,R,S,R",63.07,1.6322463768115942,0.2127857132498641,None
+FAM_46140cb083,Putative P2Y purinoceptor 10,CHEMBL3562168,Mus musculus,Emax,%,CHEMBL3813843,,2,"R,S,R",7.6,most_potent,"R,R,R",12.4,1.6315789473684212,0.21260809288144378,None
+FAM_9f71114fa0,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL5279586,,2,S,6.5,most_potent,R,10.6,1.6307692307692307,0.21239250862191467,None
+FAM_fe87e20ca2,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL129053,,3,"S,R,S",3.88,highest_count,"R,R,R",2.38,1.6302521008403361,0.2122547685376953,None
+FAM_9ce59584fe,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL4746919,,4,"R,R,S,R,R,R,S,S",35.8,most_potent,"R,R,S,S,R,S,S,S",58.3,1.6284916201117319,0.21178552811513973,None
+FAM_47ffbcbbd0,Lysophosphatidic acid receptor 3,CHEMBL4424,Rattus norvegicus,Emax,%,CHEMBL425218,,4,"R,S",78.0,most_potent,"R,R",127.0,1.6282051282051282,0.21170911826547645,None
+FAM_e2c2578dcc,Probable G-protein coupled receptor 139,CHEMBL3632455,Homo sapiens,Emax,%,CHEMBL3633715,,2,"R,S",88.0,most_potent,"S,S",143.0,1.625,0.21085336531489318,None
+FAM_e9c0e7ef99,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL492046,,2,R,71.0,most_potent,S,115.0,1.619718309859155,0.2094394916345364,None
+FAM_6cfe55f288,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5087687,,2,"S,S,R,S,R",15.7,most_potent,"R,S,R,S,R",25.4,1.6178343949044587,0.20893406421070435,None
+FAM_dc571d3401,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5560202,,2,"R,S,R,S,R",8.8,most_potent,"S,S,R,S,R",14.19,1.6124999999999998,0.20749972330730532,None
+FAM_78863fd75e,Metabotropic glutamate receptor 3,CHEMBL2888,Homo sapiens,Emax,%,CHEMBL3616849,,2,"S,S,R,R,R",51.5,highest_count,"S,R,R,R,R",83.0,1.6116504854368932,0.20727086333488287,None
+FAM_6901aa962d,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL3322457,,2,"R,R",38.8,most_potent,"R,S",62.37,1.6074742268041238,0.2061440184569244,None
+FAM_949dac7779,Neuropeptides B/W receptor type 1,CHEMBL1293293,Homo sapiens,Emax,%,CHEMBL5204006,,3,"R,R,R,R,R,R,R,S",90.0,highest_count,"R,R,R,R,R,S,R,S",56.0,1.6071428571428572,0.20605448243312446,None
+FAM_951588f735,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL386186,,2,"S,R,R,R,R,S,S",106.0,most_potent,"R,S,S,S,R,S,S",170.0,1.6037735849056605,0.20514305611350372,None
+FAM_f7f304d52b,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL378571,,3,"R,R,R,R",58.0,most_potent,"R,R,S,S",93.0,1.603448275862069,0.20505495499099782,None
+FAM_7f2bfb95d9,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416041,,2,"R,S",20.0,most_potent,"S,R",32.0,1.6,0.2041199826559248,None
+FAM_bb52910444,Nuclear receptor subfamily 1 group I member 2,CHEMBL3401,Homo sapiens,Emax,%,CHEMBL5270256,,2,"R,R,R",10.0,most_potent,"S,R,R",16.0,1.6,0.2041199826559248,None
+FAM_15a996fb04,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL494854,,2,"S,S,R,S,R",149.8,most_potent,"R,S,R,S,R",239.6,1.5994659546061414,0.20397500035382607,None
+FAM_39ec807b20,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL178304,,2,"R,S",27.0,most_potent,"R,R",43.0,1.5925925925925926,0.2021046914205992,None
+FAM_c62eb3f03e,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4779260,,2,"R,S",61.75,highest_count,"S,R",98.0,1.5870445344129556,0.20058911376079155,None
+FAM_9dd90db6e7,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL4289942,,4,"R,S",41.0,most_potent,"S,S",65.0,1.5853658536585367,0.2001294999231201,None
+FAM_3397c22010,D(3) dopamine receptor,CHEMBL234,Homo sapiens,Emax,%,CHEMBL4522558,,2,"R,S",107.65,highest_count,"S,R",68.1,1.5807635829662263,0.1988669222467209,None
+FAM_550d5488cc,Oxysterols receptor LXR-alpha,CHEMBL2808,Homo sapiens,Emax,%,CHEMBL3809850,,2,S,49.0,highest_count,R,31.0,1.5806451612903225,0.19883438619424096,None
+FAM_7534f6ade6,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL525230,,7,"R,R,R,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",63.3,most_potent,"R,R,R,R,S,S,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",100.0,1.5797788309636651,0.19859628998264492,None
+FAM_cb5ca6fb77,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL515648,,2,S,69.5,highest_count,R,109.0,1.5683453237410072,0.19544169335050976,None
+FAM_7237e866eb,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL213752,,3,"S,S,S",46.0,most_potent,"S,R,S",72.0,1.565217391304348,0.1945746647496944,None
+FAM_f51f811cd1,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL1813200,,2,S,66.0,most_potent,R,103.0,1.5606060606060606,0.19329328916330352,None
+FAM_d108b7e644,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL4786831,,2,"S,R",25.0,most_potent,"R,S",39.0,1.56,0.1931245983544616,None
+FAM_52b2b269cb,Histamine H1 receptor,CHEMBL231,Homo sapiens,Emax,%,CHEMBL1096428,,2,R,0.34,most_potent,S,0.53,1.5588235294117647,0.19279695255853393,None
+FAM_7534f6ade6,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL525230,,7,"R,R,R,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",63.3,most_potent,"R,R,S,R,S,S,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",98.6,1.5576619273301737,0.19247320492385608,None
+FAM_740d060159,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL4777303,,2,"S,R",45.0,most_potent,"R,S",70.0,1.5555555555555556,0.19188552623891317,None
+FAM_206d8ce8ba,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL492557,,2,R,47.0,most_potent,S,73.0,1.553191489361702,0.19122500218473842,None
+FAM_078c866424,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL4551941,,2,"R,R",53.0,most_potent,"S,R",82.1,1.549056603773585,0.19006728751865173,None
+FAM_3b334cbb8d,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL492047,,2,R,106.0,most_potent,S,164.0,1.5471698113207548,0.18953798278292766,None
+FAM_ff589c9ee0,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5091983,,2,"R,S,R,S,R",27.62,most_potent,"S,S,R,S,R",42.61,1.5427226647356986,0.18828785995784073,None
+FAM_283d32c891,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4072722,,2,"R,S",67.5,highest_count,"S,R",104.0,1.5407407407407407,0.18772956646775543,None
+FAM_680b438eba,Neuropeptide FF receptor 2,CHEMBL5952,Homo sapiens,Emax,%,CHEMBL4784329,,2,"S,R,S,S,R,S,S,S",37.2,most_potent,"R,R,S,S,R,S,S,S",57.3,1.540322580645161,0.1876116820854924,None
+FAM_e64f35ebf3,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL472937,,2,"S,S,R,S,R",106.7,most_potent,"R,S,R,S,R",164.3,1.5398313027179007,0.18747314401059184,None
+FAM_a2eb2d36e1,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL5278892,,2,R,8.2,most_potent,S,12.6,1.5365853658536586,0.18655669273384623,None
+FAM_b8f1bb0619,Cannabinoid receptor 1,CHEMBL3571,Rattus norvegicus,Emax,%,CHEMBL5572923,,2,R,48.7,most_potent,S,74.8,1.5359342915811087,0.186372636649827,None
+FAM_5d32f9cf2b,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5435875,,3,"S,S",28.0,most_potent,"R,R",43.0,1.5357142857142858,0.18631042423736732,None
+FAM_668186140d,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL4092600,,2,R,17.0,most_potent,S,26.0,1.5294117647058822,0.184524426592544,None
+FAM_8c68aa924c,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5569703,,2,S,71.0,most_potent,R,108.0,1.5211267605633803,0.1821654067678744,None
+FAM_1b3e408da1,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5429587,,2,"R,S,R,S,R",5.57,most_potent,"S,S,R,S,R",8.47,1.5206463195691202,0.18202821515697798,None
+FAM_28c3c1e134,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL4208184,,2,"R,S,R,R,S,S,S,S",60.0,highest_count,"R,S,R,S,S,S,S,S",91.0,1.5166666666666666,0.18089014193744996,None
+FAM_47ceacda8b,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416037,,2,"R,S",33.0,most_potent,"S,R",50.0,1.5151515151515151,0.1804560644581313,None
+FAM_d249a70621,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4859858,,3,"R,S,S",43.0,most_potent,"S,S,S",65.0,1.5116279069767442,0.17944490106326905,None
+FAM_e4ead1dacc,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL3577310,,2,"S,R",77.5,highest_count,"S,S",117.0,1.5096774193548388,0.17888415923985138,None
+FAM_812d884df8,Cannabinoid receptor 2,CHEMBL2470,Rattus norvegicus,Emax,%,CHEMBL3354958,,2,"R,S",57.0,most_potent,"S,R",86.0,1.5087719298245614,0.17862359557107632,None
+FAM_c660da664a,Muscarinic acetylcholine receptor M1,CHEMBL216,Homo sapiens,Emax,%,CHEMBL4212760,,2,S,79.0,highest_count,R,119.0,1.5063291139240507,0.17791987010208934,None
+FAM_04f3c5df41,Type-1 angiotensin II receptor,CHEMBL227,Homo sapiens,Emax,%,CHEMBL4515848,,4,"R,R,R,S,R,R,S,R,R",35.3,most_potent,"R,R,R,S,R,R,S,R,S",53.0,1.501416430594901,0.1765011642129665,None
+FAM_e244c795d9,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2385478,,4,"S,R,S",10.0,most_potent,"S,R,R",15.0,1.5,0.17609125905568124,None
+FAM_93b5cad21b,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL2371978,,2,"R,S,S,R,S,S,S",24.0,most_potent,"R,S,R,R,S,S,S",36.0,1.5,0.17609125905568124,None
+FAM_c6422d98ec,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL1214027,,2,"S,R,S,S,S,R,S,S,S",42.0,most_potent,"S,R,S,S,R,R,S,S,S",63.0,1.5,0.17609125905568124,None
+FAM_9e4fff73ee,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL4444223,,2,S,26.0,most_potent,R,39.0,1.5,0.17609125905568124,None
+FAM_70c367f127,G-protein coupled receptor family C group 6 member A,CHEMBL3347255,Mus musculus,Emax,%,CHEMBL3347673,,2,"R,S",76.0,most_potent,"S,S",114.0,1.5,0.17609125905568124,None
+FAM_8760c1bc93,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL5170301,,2,"R,R,R,R,S",50.3,most_potent,"S,R,R,R,S",75.4,1.499005964214712,0.17580336081384673,None
+FAM_2278c80a4c,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5092086,,2,"R,S,R,S,R",25.24,most_potent,"S,S,R,S,R",37.72,1.4944532488114106,0.17448233349319411,None
+FAM_248939f88f,Neuropeptide FF receptor 2,CHEMBL5952,Homo sapiens,Emax,%,CHEMBL4800237,,4,"R,R,S,S,S,S,S,S",53.3,most_potent,"R,R,S,S,R,S,S,S",79.6,1.4934333958724202,0.17418585871109676,None
+FAM_283d32c891,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4072722,,2,"R,S",63.0,most_potent,"S,R",94.0,1.492063492063492,0.17378730414611696,None
+FAM_81c6d0e343,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4241369,,2,"R,S,S,R,S,R",175.1,most_potent,"R,S,S,S,S,R",260.7,1.4888635065676756,0.17285488508488278,None
+FAM_1496dbb049,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL5290988,,2,R,62.0,most_potent,S,92.0,1.4838709677419355,0.1713961378473014,None
+FAM_c353cdef07,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5427896,,2,"R,S,R,S,R",14.38,most_potent,"S,S,R,S,R",21.33,1.4833101529902641,0.1712319694025649,None
+FAM_22bfc44bbb,Glucocorticoid receptor,CHEMBL3368,Rattus norvegicus,Emax,%,CHEMBL81591,,2,"R,S,S",34.9,highest_count,"R,S,R",23.55,1.4819532908704882,0.1708345154942649,None
+FAM_7534f6ade6,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL525230,,7,"R,R,R,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",63.3,most_potent,"R,R,R,R,S,R,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",93.2,1.472353870458136,0.1680122023366263,None
+FAM_7f687c398e,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5558365,,2,"S,S,R,S,R",12.2,most_potent,"R,S,R,S,R",17.95,1.4713114754098362,0.16770462223958976,None
+FAM_7f2bfb95d9,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416040,,2,"S,R",51.0,most_potent,"R,S",75.0,1.4705882352941178,0.16749108729376372,None
+FAM_107a16cbc1,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5573751,,2,"S,R,S,S,R",72.8,most_potent,"S,R,S,S,S",107.0,1.4697802197802199,0.16725239837217248,None
+FAM_87ba2b9272,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL1834220,,4,"R,R,S,R",130.0,most_potent,"R,R,S,S",191.0,1.4692307692307693,0.1670900149408908,None
+FAM_94c4c7eb8e,Alpha-1A adrenergic receptor,CHEMBL229,Homo sapiens,Emax,%,CHEMBL448147,,2,R,62.0,most_potent,S,91.0,1.467741935483871,0.16664970282283972,None
+FAM_b3f8b51311,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416064,,2,"S,R",62.0,most_potent,"R,S",91.0,1.467741935483871,0.16664970282283972,None
+FAM_c1c5bffc9a,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL389652,,2,"R,R,S,S,R,S,S",44.0,highest_count,"R,R,S,S,S,S,S",30.0,1.4666666666666666,0.16633142176652496,None
+FAM_30af2a2c31,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4787862,,2,"S,R",69.0,most_potent,"R,S",101.0,1.463768115942029,0.16547228304538728,None
+FAM_f555ebc95d,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4777891,,2,"S,R",65.0,most_potent,"R,S",95.0,1.4615384615384615,0.16481024864599217,None
+FAM_5d5f0f1092,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416054,,2,"S,R",59.0,most_potent,"R,S",86.0,1.4576271186440677,0.1636464396014235,None
+FAM_f7b0451824,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4864454,,2,"S,S,R,S,R",14.92,most_potent,"R,S,R,S,R",21.66,1.4517426273458445,0.16188962915265154,None
+FAM_9ce59584fe,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4746919,,4,"R,R,S,R,R,R,S,S",78.6,most_potent,"R,R,S,S,R,S,S,S",114.0,1.4503816793893132,0.16148230529706475,None
+FAM_47ffbcbbd0,Lysophosphatidic acid receptor 3,CHEMBL4424,Rattus norvegicus,Emax,%,CHEMBL425218,,4,"R,S",78.0,most_potent,"S,R",113.0,1.4487179487179487,0.16098384079293931,None
+FAM_a40fa68912,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL5567549,,2,"R,R,S,S,S",68.7,most_potent,"S,R,S,S,S",99.5,1.4483260553129549,0.16086634368617503,None
+FAM_c04aaefed9,N-formyl peptide receptor 2,CHEMBL4227,Homo sapiens,Emax,%,CHEMBL5282050,,2,R,90.0,most_potent,S,130.0,1.4444444444444444,0.15970084286751188,None
+FAM_d9de2db1c0,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4457013,,2,"S,S,R,S,R",21.14,most_potent,"R,S,R,S,R",30.49,1.4422894985808892,0.15905244139397318,None
+FAM_d2870701a3,Putative P2Y purinoceptor 10,CHEMBL3562168,Mus musculus,Emax,%,CHEMBL4754776,,4,"R,R,R",8.6,most_potent,"R,S,R",12.4,1.4418604651162792,0.1589232339186674,None
+FAM_4e4f566b35,Nuclear receptor ROR-gamma,CHEMBL1741186,Homo sapiens,Emax,%,CHEMBL4458331,,2,S,134.0,highest_count,R,93.0,1.4408602150537635,0.15862184981087252,None
+FAM_74d4f74313,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5093460,,2,R,255.3,most_potent,S,367.0,1.4375244810027419,0.15761524944783903,None
+FAM_14a65b4386,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4463978,,2,"R,S,R,S,R",16.09,most_potent,"S,S,R,S,R",23.06,1.4331883157240521,0.15630325885965066,None
+FAM_a1d3b30920,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL4568388,,2,S,75.1,most_potent,R,107.6,1.4327563249001332,0.15617233432620198,None
+FAM_7534f6ade6,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL525230,,7,"R,R,R,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",63.3,most_potent,"R,R,R,S,S,S,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",90.5,1.429699842022117,0.15524486918784824,None
+FAM_d2d2e6dd56,GDNF family receptor alpha-3,CHEMBL6066221,Homo sapiens,Emax,%,CHEMBL5597536,,2,"R,R",70.0,most_potent,"S,R",100.0,1.4285714285714286,0.1549019599857432,None
+FAM_53c868abf9,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL285479,,2,"R,S,S,S,R,S",265.5,highest_count,"S,S,S,S,R,S",186.0,1.4274193548387097,0.15455158119957157,None
+FAM_f57c71eb04,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL2089155,,2,S,68.0,most_potent,R,97.0,1.4264705882352942,0.15426282156000853,None
+FAM_49e40069fb,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5555907,,2,"S,S,R,S,R",42.81,most_potent,"R,S,R,S,R",60.95,1.4237327727166549,0.1534284821200913,None
+FAM_e270985ca4,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL379490,,4,"S,R,S,R",83.0,most_potent,"S,R,R,S",118.0,1.4216867469879517,0.15280391493005147,None
+FAM_063c6f9781,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL5277165,,2,R,13.1,most_potent,S,18.6,1.419847328244275,0.15224164856215208,None
+FAM_d6707b6a8b,Orexin/Hypocretin receptor type 1,CHEMBL5113,Homo sapiens,Emax,%,CHEMBL5393867,,2,R,71.2,most_potent,S,101.0,1.4185393258426966,0.1518413801457862,None
+FAM_acdf519645,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5093110,,2,"S,S,R,S,R",16.3,most_potent,"R,S,R,S,R",23.1,1.4171779141104295,0.15142437548818652,None
+FAM_d212a2c0a6,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL5612759,,2,R,12.0,most_potent,S,17.0,1.4166666666666667,0.15126767533064914,None
+FAM_cd9ae6ef98,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL5613042,,2,R,12.0,most_potent,S,17.0,1.4166666666666667,0.15126767533064914,None
+FAM_ce5a5ca66f,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL3085802,,2,"R,R",41.0,highest_count,"R,S",58.0,1.4146341463414633,0.15064413684320177,None
+FAM_cd04d7bff4,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4762722,,2,"S,R",70.0,most_potent,"R,S",99.0,1.4142857142857144,0.15053715458329311,None
+FAM_530666f1b3,Putative P2Y purinoceptor 10,CHEMBL3562168,Mus musculus,Emax,%,CHEMBL3814009,,2,"R,S,R",7.5,most_potent,"R,R,R",10.6,1.4133333333333333,0.1502446018730702,None
+FAM_e270985ca4,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL379490,,4,"S,R,S,R",83.0,most_potent,"S,R,R,R",117.0,1.4096385542168675,0.14910776937008774,None
+FAM_9ce59584fe,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL4746919,,4,"R,R,S,R,R,R,S,S",35.8,most_potent,"R,R,S,S,R,R,S,S",50.4,1.4078212290502794,0.14854750980165093,None
+FAM_3b21c80a7b,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5281665,,2,R,233.8,most_potent,S,328.0,1.4029084687767321,0.14702933688585773,None
+FAM_ef2d1b46bc,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL576868,,2,R,55.0,most_potent,S,77.0,1.4,0.146128035678238,None
+FAM_248939f88f,Neuropeptide FF receptor 2,CHEMBL5952,Homo sapiens,Emax,%,CHEMBL4800237,,4,"R,R,S,S,S,S,S,S",53.3,most_potent,"R,R,S,R,S,S,S,S",74.6,1.399624765478424,0.14601161844609653,None
+FAM_3971dabce1,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL1946784,,2,"S,R",46.5,most_potent,"S,S",64.9,1.3956989247311828,0.14479174391041533,None
+FAM_d2870701a3,Putative P2Y purinoceptor 10,CHEMBL3562168,Mus musculus,Emax,%,CHEMBL4754776,,4,"R,R,R",8.6,most_potent,"S,S,R",12.0,1.3953488372093024,0.14468279480405713,None
+FAM_fe83bf6851,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5076945,,2,S,253.8,most_potent,R,353.8,1.3940110323089046,0.1442662108150183,None
+FAM_9f7b94a809,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL218651,,2,"S,S,R,S,R,S,S",64.0,most_potent,"R,R,S,R,R,S,S",89.0,1.390625,0.1432100326610256,None
+FAM_52594fb1de,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL3416057,,2,"R,S",31.0,most_potent,"S,R",43.0,1.3870967741935485,0.14210676174531386,None
+FAM_a25fe0f79c,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4067525,,2,"R,S",70.0,most_potent,"S,R",97.0,1.3857142857142857,0.141673694251988,None
+FAM_d45600680a,Peroxisome proliferator-activated receptor delta,CHEMBL2458,Mus musculus,Emax,%,CHEMBL5279568,,2,S,17.9,most_potent,R,24.8,1.3854748603351956,0.14159864984632312,None
+FAM_e9bae196e9,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL2311027,,2,"S,S,R,S,R",14.22,most_potent,"R,S,R,S,R",19.7,1.3853727144866383,0.14156662976784537,None
+FAM_d212a2c0a6,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL5613234,,2,S,81.0,most_potent,R,112.0,1.382716049382716,0.14073300379153184,None
+FAM_18855d50b8,5-hydroxytryptamine receptor 6,CHEMBL3371,Homo sapiens,Emax,%,CHEMBL606816,,2,R,68.0,most_potent,S,94.0,1.3823529411764706,0.14061894089346233,None
+FAM_d3a57b6761,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5073592,,2,"R,S,R,S,R",18.14,most_potent,"S,S,R,S,R",24.99,1.3776185226019844,0.1391289734023735,None
+FAM_2853bab027,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL5613944,,2,S,61.0,most_potent,R,84.0,1.3770491803278688,0.13894945105111461,None
+FAM_a69418ee5f,Metabotropic glutamate receptor 7,CHEMBL3777,Homo sapiens,Emax,%,CHEMBL5289481,,2,S,69.0,most_potent,R,95.0,1.3768115942028984,0.13887451455159242,None
+FAM_3d94da5d2f,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5287134,,2,"R,R",173.7,most_potent,"S,S",238.5,1.3730569948186528,0.13768856492903409,None
+FAM_b746e59b42,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL4160855,,3,"R,S,R",78.0,most_potent,"S,S,R",107.0,1.3717948717948718,0.13728917499472923,None
+FAM_517918a6ab,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5085013,,4,"S,S,R,R,S,S,S,S",50.3,most_potent,"S,S,S,R,S,S,S,S",68.9,1.3697813121272369,0.1366512368516985,None
+FAM_da274fc141,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5424438,,2,"R,S,R,S,R",7.44,most_potent,"S,S,R,S,R",10.19,1.3696236559139783,0.13660124846054764,None
+FAM_47ffbcbbd0,Lysophosphatidic acid receptor 1,CHEMBL4595,Rattus norvegicus,Emax,%,CHEMBL425218,,4,"R,S",65.0,most_potent,"R,R",89.0,1.3692307692307693,0.13647665000205722,None
+FAM_d48a0c2b3d,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4743977,,2,"R,S",66.0,highest_count,"S,R",90.0,1.3636363636363635,0.13469857389745618,None
+FAM_740d060159,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4777303,,2,"S,R",66.0,most_potent,"R,S",90.0,1.3636363636363635,0.13469857389745618,None
+FAM_5433b876e7,Relaxin receptor 1,CHEMBL1293316,Homo sapiens,Emax,%,CHEMBL5557895,,3,"R,S,R,R,S,R",91.0,most_potent,"R,S,R,S,S,R",124.0,1.3626373626373627,0.13438029284114147,None
+FAM_f7f304d52b,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL378571,,3,"R,R,R,R",58.0,most_potent,"R,R,S,R",79.0,1.3620689655172413,0.13419909772750413,None
+FAM_248939f88f,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4750006,,4,"R,R,S,R,S,S,S,S",68.5,most_potent,"R,R,S,S,R,S,S,S",92.6,1.3518248175182481,0.13092041518950875,None
+FAM_79e52912f7,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL3322464,,2,"S,R",33.64,most_potent,"S,S",45.46,1.3513674197384067,0.13077344426307747,None
+FAM_39178f18e7,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL4472830,,2,"S,S",77.0,most_potent,"R,R",104.0,1.3506493506493507,0.13054261412629847,None
+FAM_434a37309d,Type-1 angiotensin II receptor,CHEMBL227,Homo sapiens,Emax,%,CHEMBL4591857,,2,"S,R,S,R,S,R,R,S",50.5,most_potent,"S,R,S,R,S,R,S,S",68.2,1.3504950495049506,0.13049299653781757,None
+FAM_7ec37966fc,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4085380,,2,"R,S",60.0,most_potent,"S,R",81.0,1.35,0.13033376849500614,None
+FAM_d4de1b3ebb,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5574781,,2,"S,S",60.0,most_potent,"R,R",81.0,1.35,0.13033376849500614,None
+FAM_9ce59584fe,Neuropeptide FF receptor 2,CHEMBL5952,Homo sapiens,Emax,%,CHEMBL4793250,,4,"R,R,S,R,R,S,S,S",46.6,most_potent,"R,R,S,R,R,R,S,S",62.9,1.3497854077253217,0.1302647287552687,None
+FAM_d6e8e220b1,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL2206305,,2,R,23.0,most_potent,S,31.0,1.3478260869565217,0.1296338578166798,None
+FAM_077f1caa27,Relaxin receptor 1,CHEMBL1293316,Homo sapiens,Emax,%,CHEMBL5567726,,2,"R,R,R,S,S,R",81.0,most_potent,"R,S,R,S,S,R",109.0,1.345679012345679,0.12894147906197387,None
+FAM_99cb69216e,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL518950,,2,S,81.0,most_potent,R,109.0,1.345679012345679,0.12894147906197387,None
+FAM_54bbd5da12,Histamine H2 receptor,CHEMBL1941,Homo sapiens,Emax,%,CHEMBL1098441,,2,S,0.65,most_potent,R,0.87,1.3384615384615384,0.1266058959757629,None
+FAM_c10082875e,Beta-2 adrenergic receptor,CHEMBL210,Homo sapiens,Emax,%,CHEMBL3797876,,2,R,93.0,highest_count,S,69.5,1.3381294964028776,0.1264981439638212,None
+FAM_e061a0286a,Peroxisome proliferator-activated receptor alpha,CHEMBL2128,Mus musculus,Emax,%,CHEMBL5288454,,2,S,12.5,most_potent,R,16.7,1.3359999999999999,0.12580645813952682,None
+FAM_3ab874513a,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4748573,,2,"S,R,R",48.7,most_potent,"R,S,S",65.0,1.3347022587268993,0.12538439542822122,None
+FAM_f7b8f0b484,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL4240426,,2,"R,S,S,R,S,R",197.9,most_potent,"R,S,S,S,S,R",264.0,1.3340070742799393,0.12515813266343476,None
+FAM_d829457a7d,Metabotropic glutamate receptor 3,CHEMBL2888,Homo sapiens,Emax,%,CHEMBL3616850,,2,"S,S,R,R,R",60.0,most_potent,"S,R,R,R,R",80.0,1.3333333333333333,0.12493873660829993,None
+FAM_b746e59b42,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL4160855,,3,"R,S,R",78.0,most_potent,"S,R,S",104.0,1.3333333333333333,0.12493873660829993,None
+FAM_f7c4b10f9c,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL375359,,2,"S,S,R,R,R,S,S",48.0,most_potent,"R,R,S,S,R,S,S",64.0,1.3333333333333333,0.12493873660829993,None
+FAM_76101f6bca,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5084538,,2,"R,S,R,S,R",50.6,most_potent,"S,S,R,S,R",67.4,1.33201581027668,0.12450937969552073,None
+FAM_66b135aa80,Free fatty acid receptor 1,CHEMBL5411,Mus musculus,Emax,%,CHEMBL4792027,,2,R,100.0,most_potent,S,133.0,1.33,0.12385164096708581,None
+FAM_7f687c398e,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5558365,,2,"S,S,R,S,R",51.44,most_potent,"R,S,R,S,R",68.31,1.3279548989113532,0.12318332541863963,None
+FAM_8a377c0c70,5-hydroxytryptamine receptor 2A,CHEMBL322,Rattus norvegicus,Emax,%,CHEMBL437314,,2,S,61.0,most_potent,R,81.0,1.3278688524590163,0.12315518386788268,None
+FAM_0d5db181ea,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5085294,,2,"S,S,R,S,R",10.7,most_potent,"R,S,R,S,R",14.2,1.3271028037383177,0.12290456669784681,None
+FAM_13202aa385,Orexin receptor type 2,CHEMBL4792,Homo sapiens,Emax,%,CHEMBL5275530,,4,"R,S,R,S,S",76.30000000000001,highest_count,"S,S,R,S,R",101.2,1.326343381389253,0.12265597454889983,None
+FAM_d2870701a3,Putative P2Y purinoceptor 10,CHEMBL3562168,Mus musculus,Emax,%,CHEMBL4754776,,4,"R,R,R",8.6,most_potent,"S,R,R",11.4,1.3255813953488373,0.12240640009290492,None
+FAM_3b4c79abb5,Metabotropic glutamate receptor 4,CHEMBL2736,Homo sapiens,Emax,%,CHEMBL4247308,,2,S,41.9,most_potent,R,55.5,1.324582338902148,0.12207896015638095,None
+FAM_a00f439daf,Stimulator of interferon genes protein,CHEMBL4523377,Homo sapiens,Emax,%,CHEMBL5175703,,2,"S,S,R,R,R,S,S,S",112.0,most_potent,"S,S,R,S,R,S,S,S",148.0,1.3214285714285714,0.12104369272477576,None
+FAM_90ca721404,Acetylcholinesterase,CHEMBL220,Homo sapiens,Emax,%,CHEMBL5088176,,2,"R,S,R,S,S",2.5,most_potent,"R,R,R,S,S",3.3,1.3199999999999998,0.12057393120584982,None
+FAM_4d9acaf721,G-protein coupled receptor 183,CHEMBL4802001,Rattus norvegicus,Emax,%,CHEMBL4757291,,2,"R,R,R,R,R,R,S,R,S",88.0,most_potent,"R,R,R,R,R,R,S,R,R",116.0,1.3181818181818181,0.11997531707674983,None
+FAM_517918a6ab,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5085013,,4,"S,S,R,R,S,S,S,S",50.3,most_potent,"R,S,R,R,S,S,S,S",66.3,1.3180914512922466,0.11994554334884576,None
+FAM_ae11f11af3,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4762960,,2,"S,R",76.0,most_potent,"R,S",100.0,1.3157894736842106,0.11918640771920867,None
+FAM_9a602528ba,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL5200910,,2,"R,S,S,S,S,R",200.6,most_potent,"R,S,S,R,S,R",263.8,1.3150548354935194,0.11894386252594717,None
+FAM_a2d69e324d,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL4799299,,2,"S,R",29.0,most_potent,"R,S",38.0,1.3103448275862069,0.11738559871785405,None
+FAM_f123fa0a7f,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL511645,,2,"R,R,R,S",13.0,most_potent,"R,R,R,R",17.0,1.3076923076923077,0.11650556907143717,None
+FAM_47ffbcbbd0,Lysophosphatidic acid receptor 3,CHEMBL4424,Rattus norvegicus,Emax,%,CHEMBL425218,,4,"R,S",78.0,most_potent,"S,S",102.0,1.3076923076923077,0.11650556907143717,None
+FAM_c9c6462bbe,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL3739932,,2,R,50.0,most_potent,S,65.3,1.306,0.11594317693905513,None
+FAM_761084f6fc,Urotensin-2 receptor,CHEMBL3764,Homo sapiens,Emax,%,CHEMBL4216988,,2,"R,S,R,S,S,S,S,S",72.0,most_potent,"R,S,R,R,S,S,S,S",94.0,1.3055555555555556,0.1157953571684302,None
+FAM_b018ea17ca,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4083787,,2,"S,R",72.0,most_potent,"R,S",94.0,1.3055555555555556,0.1157953571684302,None
+FAM_89e3bd8cc4,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4739937,,2,"S,R",66.0,most_potent,"R,S",86.0,1.303030303030303,0.11495451570169904,None
+FAM_18cdefff67,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL3577311,,2,"S,S",150.5,most_potent,"S,R",196.0,1.302325581395349,0.11471957142661392,None
+FAM_858e9c9588,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5092803,,2,S,264.0,most_potent,R,343.0,1.2992424242424243,0.11369019317293945,None
+FAM_39d29075e9,Metabotropic glutamate receptor 3,CHEMBL2888,Homo sapiens,Emax,%,CHEMBL3616852,,2,"S,S,S,S,S",67.0,most_potent,"R,S,S,S,S",87.0,1.2985074626865671,0.11344444991779208,None
+FAM_601c76cbcd,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5409840,,4,"S,S",17.0,most_potent,"R,S",22.0,1.2941176470588236,0.11197375944393233,None
+FAM_a63eb11837,Growth hormone secretagogue receptor type 1,CHEMBL4616,Homo sapiens,Emax,%,CHEMBL4641472,,3,"R,R",72.0,most_potent,"R,S",93.0,1.2916666666666667,0.11115045212266668,None
+FAM_9ce59584fe,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL4746919,,4,"R,R,S,R,R,R,S,S",35.8,most_potent,"R,R,S,R,R,S,S,S",46.1,1.287709497206704,0.10981789874577381,None
+FAM_4d6a4b69d9,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL213747,,4,"S,R,S,R",87.0,most_potent,"S,R,R,R",112.0,1.2873563218390804,0.10969877005156307,None
+FAM_4d6a4b69d9,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL377465,,4,"S,R,S,S",94.0,most_potent,"S,R,R,S",121.0,1.2872340425531914,0.10965751671675139,None
+FAM_d45600680a,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL5279568,,2,S,13.6,most_potent,R,17.5,1.286764705882353,0.10949914031607695,None
+FAM_2eaea14970,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL4786828,,2,R,70.0,most_potent,S,90.0,1.2857142857142858,0.10914446942506807,None
+FAM_87ba2b9272,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL1834220,,4,"R,R,S,R",130.0,most_potent,"R,R,R,R",167.0,1.2846153846153847,0.10877311884074654,None
+FAM_4199040cb0,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5085221,,2,"S,S,R,S,R",49.3,most_potent,"R,S,R,S,R",63.3,1.2839756592292089,0.10855679074012507,None
+FAM_5b1cea6250,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4519160,,4,"S,R,R,R",85.1,most_potent,"S,R,S,S",109.2,1.283196239717979,0.10829307828413061,None
+FAM_73efa0c0d9,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5094575,,2,"S,S,R,S,R",22.2,most_potent,"R,S,R,S,R",28.4,1.2792792792792793,0.10696536559639906,None
+FAM_87d7bb7257,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL262172,,2,"R,R,S,S,S,S",86.0,most_potent,"R,S,S,S,S,S",110.0,1.2790697674418605,0.10689423391465734,None
+FAM_a2eb2d36e1,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL5278892,,2,R,15.5,most_potent,S,19.8,1.2774193548387098,0.10633349209123968,None
+FAM_e270985ca4,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL379490,,4,"S,R,S,R",83.0,most_potent,"S,R,S,S",106.0,1.2771084337349397,0.1062277728886963,None
+FAM_e34e8d79a4,fMet-Leu-Phe receptor,CHEMBL3359,Homo sapiens,Emax,%,CHEMBL5283998,,2,S,47.0,most_potent,R,60.0,1.2765957446808511,0.10605339244792619,None
+FAM_d4de1b3ebb,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5570329,,2,"R,R",105.0,most_potent,"S,S",134.0,1.276190476190476,0.10591549929486953,None
+FAM_c1d26c599a,Probable G-protein coupled receptor 34,CHEMBL1075291,Mus musculus,Emax,%,CHEMBL4299658,,2,"S,R,S",8.7,most_potent,"S,S,S",11.1,1.2758620689655173,0.10580372616803894,None
+FAM_13202aa385,Orexin receptor type 2,CHEMBL4792,Homo sapiens,Emax,%,CHEMBL5275530,,4,"R,S,R,S,S",76.30000000000001,highest_count,"S,R,S,R,R",97.3,1.2752293577981648,0.10558830231347134,None
+FAM_4523e8b6b8,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5415740,,2,S,80.0,most_potent,R,102.0,1.275,0.10551018476997394,None
+FAM_9e406f2f65,Lysosomal acid glucosylceramidase,CHEMBL2179,Homo sapiens,Emax,%,CHEMBL4439588,,2,R,237.0,most_potent,S,302.0,1.2742616033755274,0.10525859694704676,None
+FAM_78d7423e95,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4589984,,2,"R,S,R,S,R",10.59,most_potent,"S,S,R,S,R",13.49,1.2738432483474977,0.10511598956441928,None
+FAM_a0633868b4,Gastrin/cholecystokinin type B receptor,CHEMBL298,Homo sapiens,Emax,%,CHEMBL218763,,2,"S,S,S,R,S,S",11.0,most_potent,"S,S,S,S,S,S",14.0,1.2727272727272727,0.10473535052001298,None
+FAM_668186140d,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL4092600,,2,R,11.0,most_potent,S,14.0,1.2727272727272727,0.10473535052001298,None
+FAM_e7a53afd8a,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL3354962,,2,"S,R",66.0,most_potent,"R,S",84.0,1.2727272727272727,0.10473535052001298,None
+FAM_f44e432f21,Metabotropic glutamate receptor 5,CHEMBL3227,Homo sapiens,Emax,%,CHEMBL2151639,,2,S,110.0,most_potent,R,140.0,1.2727272727272727,0.10473535052001298,None
+FAM_5fdbfa838f,Adenosine receptor A3,CHEMBL256,Homo sapiens,Emax,%,CHEMBL5178307,,2,"R,S,S",136.0,most_potent,"S,S,S",173.0,1.2720588235294117,0.10450719475857788,None
+FAM_8aedfd2d70,Neuropeptide S receptor,CHEMBL5497,Mus musculus,Emax,%,CHEMBL389319,,2,"R,S,R,S,R,R,R,S,S,S,S,R,S,S,S,S,S,S,S,S",129.0,most_potent,"R,S,S,S,R,R,R,S,S,S,S,R,S,S,S,S,S,S,S,S",164.0,1.2713178294573644,0.10425413774844894,None
+FAM_b808e67808,Cannabinoid receptor 2,CHEMBL2470,Rattus norvegicus,Emax,%,CHEMBL3354953,,2,"R,S",59.0,most_potent,"S,R",75.0,1.271186440677966,0.10420925174955584,None
+FAM_cd9ae6ef98,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL5613042,,2,R,15.0,most_potent,S,19.0,1.2666666666666666,0.1026623418971477,None
+FAM_e0d1e7d419,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL481512,,2,S,79.0,most_potent,R,100.0,1.2658227848101267,0.1023729087095586,None
+FAM_b018ea17ca,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4104218,,2,"R,S",64.0,most_potent,"S,R",81.0,1.265625,0.10230504489476258,None
+FAM_52594fb1de,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416056,,2,"S,R",64.0,most_potent,"R,S",81.0,1.265625,0.10230504489476258,None
+FAM_43852c7c87,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416032,,2,"S,R",72.0,most_potent,"R,S",91.0,1.2638888888888888,0.10170889588982512,None
+FAM_dc14f7149d,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL371063,,2,"S,S",76.0,most_potent,"S,R",96.0,1.263157894736842,0.10145764075877704,None
+FAM_cd0bc42bf6,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL1946788,,2,"R,S",37.3,most_potent,"R,R",47.1,1.2627345844504023,0.10131207532020862,None
+FAM_72b7d2469d,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4205200,,2,S,47.25,most_potent,R,59.5,1.2592592592592593,0.10011515288326783,None
+FAM_49226e0fdf,Cannabinoid receptor 2,CHEMBL2470,Rattus norvegicus,Emax,%,CHEMBL4169194,,2,"R,S,R",85.0,most_potent,"S,S,R",107.0,1.2588235294117647,0.0999648519709169,None
+FAM_795a0b75f4,Estrogen receptor,CHEMBL206,Homo sapiens,Emax,%,CHEMBL1836908,,2,S,85.0,most_potent,R,107.0,1.2588235294117647,0.0999648519709169,None
+FAM_517918a6ab,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5085013,,4,"S,S,R,R,S,S,S,S",50.3,most_potent,"R,S,S,R,S,S,S,S",63.3,1.2584493041749503,0.09983572496142769,None
+FAM_9f71114fa0,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL5268646,,2,R,15.5,most_potent,S,19.5,1.2580645161290323,0.09970291319222653,None
+FAM_74dcd07488,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL3262090,,2,"R,S,S,R,R,S,R",90.0,most_potent,"R,S,S,S,R,S,R",113.0,1.2555555555555555,0.09883593404409484,None
+FAM_59990968f2,Histamine H2 receptor,CHEMBL2882,Cavia porcellus,Emax,%,CHEMBL1096430,,2,R,41.45,most_potent,S,51.965,1.2536791314837152,0.09818639673598616,None
+FAM_06e9bc8264,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4754352,,3,"R,S,S",78.975,highest_count,"S,S,S",63.0,1.2535714285714286,0.09814908512360486,None
+FAM_59e2afadbe,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2381300,,2,"R,R",71.0,most_potent,"S,R",89.0,1.2535211267605635,0.09813165792583753,None
+FAM_042c5866dc,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL231638,2-EPI-2-THIOSALVINORIN B,2,"S,S,R,S,R,R,R",71.0,most_potent,"S,R,R,S,R,R,R",89.0,1.2535211267605635,0.09813165792583753,None
+FAM_9ce59584fe,Neuropeptide FF receptor 2,CHEMBL5952,Homo sapiens,Emax,%,CHEMBL4793250,,4,"R,R,S,R,R,S,S,S",46.6,most_potent,"R,R,S,S,R,S,S,S",58.4,1.2532188841201717,0.09802693042239932,None
+FAM_7e63d3cbfa,Neuronal acetylcholine receptor subunit alpha-7,CHEMBL4980,Rattus norvegicus,Emax,%,CHEMBL194082,,4,"S,S",20.0,most_potent,"R,S",25.0,1.25,0.09691001300805642,None
+FAM_3f5a696cb3,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL208479,,2,"R,R,S,S,S,S",88.0,most_potent,"R,S,S,S,S,S",110.0,1.25,0.09691001300805642,None
+FAM_3755783ce1,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4752976,,2,"R,S",63.25,highest_count,"S,R",79.0,1.2490118577075098,0.09656656144258587,None
+FAM_5de891409d,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5568081,,2,"S,S,R,S,R",12.81,most_potent,"R,S,R,S,R",15.98,1.2474629195940672,0.0960276452332863,None
+FAM_d57c89cb25,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL2028019,CARIPRAZINE,2,"R,R",53.0,highest_count,"R,S",42.5,1.2470588235294118,0.09588693955047752,None
+FAM_81c6d0e343,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL4241369,,2,"R,S,S,R,S,R",215.6,most_potent,"R,S,S,S,S,R",268.8,1.246753246753247,0.09578050786708661,None
+FAM_c6f342ee76,Beta-2 adrenergic receptor,CHEMBL210,Homo sapiens,Emax,%,CHEMBL3800400,,2,R,38.5,most_potent,S,48.0,1.2467532467532467,0.09578050786708653,None
+FAM_59990968f2,Histamine H1 receptor,CHEMBL231,Homo sapiens,Emax,%,CHEMBL1096430,,2,R,0.41,most_potent,S,0.51,1.2439024390243902,0.09478631937820087,None
+FAM_e78406370a,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL3354956,,2,"R,R,S",70.0,most_potent,"S,R,S",87.0,1.2428571428571429,0.0944212126043617,None
+FAM_9796b77081,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL1813205,,2,S,70.0,most_potent,R,87.0,1.2428571428571429,0.0944212126043617,None
+FAM_063c6f9781,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL5290260,,2,S,2.9,most_potent,R,3.6,1.2413793103448276,0.09390450286833119,None
+FAM_969da0e9fe,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4875882,,2,"R,S,R,S,R",18.03,most_potent,"S,S,R,S,R",22.38,1.2412645590682194,0.0938643554699292,None
+FAM_110039fb9e,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4879114,,2,"R,S,R,S,R",21.08,most_potent,"S,S,R,S,R",26.16,1.2409867172675524,0.09376713311172073,None
+FAM_908ba02881,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5568261,,2,"S,S,R,S,R",82.09,most_potent,"R,S,R,S,R",101.7,1.2388841515409916,0.09303069725679555,None
+FAM_66b135aa80,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL4792027,,2,R,100.5,most_potent,S,124.5,1.2388059701492538,0.09300328967524747,None
+FAM_faac79badd,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4101789,,2,"R,S",63.0,most_potent,"S,R",78.0,1.2380952380952381,0.09275405323689871,None
+FAM_ed40c7b33a,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5565741,,2,R,94.0,most_potent,S,116.0,1.2340425531914894,0.09133013562721982,None
+FAM_ee21902e16,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5178128,,2,S,268.2,most_potent,R,330.9,1.2337807606263982,0.09123799364427292,None
+FAM_dc571d3401,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5560202,,2,"R,S,R,S,R",66.06,most_potent,"S,S,R,S,R",81.39,1.232061762034514,0.09063247912586311,None
+FAM_e061a0286a,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL5285352,,2,R,13.0,most_potent,S,16.0,1.2307692307692308,0.09017663034908803,None
+FAM_87d7bb7257,Gastrin/cholecystokinin type B receptor,CHEMBL298,Homo sapiens,Emax,%,CHEMBL262172,,2,"R,R,S,S,S,S",13.0,most_potent,"R,S,S,S,S,S",16.0,1.2307692307692308,0.09017663034908803,None
+FAM_87d7bb7257,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL262172,,2,"R,R,S,S,S,S",74.0,most_potent,"R,S,S,S,S,S",91.0,1.2297297297297298,0.08980967259011745,None
+FAM_66b135aa80,Free fatty acid receptor 1,CHEMBL1795180,Rattus norvegicus,Emax,%,CHEMBL4792027,,2,R,101.0,most_potent,S,124.0,1.2277227722772277,0.08910031137959248,None
+FAM_79ea0321ff,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5566297,,2,"S,R,S,R,R,R",93.7,most_potent,"R,R,S,R,R,R",115.0,1.2273212379935965,0.08895824946583339,None
+FAM_99cb69216e,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL518950,,2,S,53.0,most_potent,R,65.0,1.2264150943396226,0.0886374870420665,None
+FAM_051a20d337,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5085703,,2,"S,S,R,S,R",17.7,most_potent,"R,S,R,S,R",21.7,1.2259887005649717,0.08848646748672286,None
+FAM_02aa02bda1,Probable G-protein coupled receptor 142,CHEMBL2069161,Homo sapiens,Emax,%,CHEMBL2069482,,2,S,114.0,highest_count,R,93.0,1.2258064516129032,0.08842190278253749,None
+FAM_c69eb71b30,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL512886,,2,R,62.0,most_potent,S,76.0,1.2258064516129032,0.08842190278253749,None
+FAM_1d5a45ebc0,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL1242912,,2,"R,S",49.0,most_potent,"S,S",60.0,1.2244897959183674,0.08795517035512998,None
+FAM_e7a53afd8a,Cannabinoid receptor 2,CHEMBL2470,Rattus norvegicus,Emax,%,CHEMBL3354962,,2,"S,R",58.0,most_potent,"R,S",71.0,1.2241379310344827,0.08783035515613796,None
+FAM_3a3ef7aa74,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5092377,,2,"R,S,R,S,R",19.2,most_potent,"S,S,R,S,R",23.5,1.2239583333333335,0.08776663356818672,None
+FAM_35eaa25484,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5088056,,2,"S,S,R,S,R",47.8,most_potent,"R,S,R,S,R",58.5,1.2238493723849373,0.08772796947006159,None
+FAM_60dc926b86,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5560739,,2,"S,R,S,S,S",79.5,highest_count,"R,R,R,S,S",65.0,1.2230769230769232,0.08745377201361475,None
+FAM_0b02283578,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL1765157,,2,"R,R,S",81.0,most_potent,"R,R,R",99.0,1.2222222222222223,0.0871501757189002,None
+FAM_232c9a4e97,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416051,,2,"R,S",27.0,most_potent,"S,R",33.0,1.2222222222222223,0.0871501757189002,None
+FAM_bcae074f4c,Transient receptor potential cation channel subfamily V member 1,CHEMBL4794,Homo sapiens,Emax,%,CHEMBL485368,,4,"R,R",65.8,most_potent,"S,R",80.3,1.2203647416413375,0.08648965166472548,None
+FAM_4d9acaf721,G-protein coupled receptor 183,CHEMBL3259470,Homo sapiens,Emax,%,CHEMBL4757291,,2,"R,R,R,R,R,R,S,R,S",100.0,most_potent,"R,R,R,R,R,R,S,R,R",122.0,1.22,0.08635983067474821,None
+FAM_a2eb2d36e1,Peroxisome proliferator-activated receptor delta,CHEMBL2458,Mus musculus,Emax,%,CHEMBL5278892,,2,R,23.2,most_potent,S,28.3,1.2198275862068966,0.08629845063339057,None
+FAM_bb3266114b,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416053,,2,"R,S",32.0,most_potent,"S,R",39.0,1.21875,0.08591462870659324,None
+FAM_0b02283578,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL1765247,,2,"R,R,R",46.0,most_potent,"R,R,S",56.0,1.2173913043478262,0.08543019532462637,None
+FAM_64788952e4,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5575663,,2,S,107.0,most_potent,R,130.0,1.2149532710280373,0.0845595746216271,None
+FAM_49226e0fdf,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL4169194,,2,"R,S,R",98.0,most_potent,"S,S,R",119.0,1.2142857142857142,0.08432088570003587,None
+FAM_fcacfe0032,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL477119,,2,S,75.0,most_potent,R,91.0,1.2133333333333334,0.08398012892939356,None
+FAM_1c6f2d6e47,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL200129,,2,"S,S,S,S,S,R",47.0,most_potent,"S,R,R,S,S,R",57.0,1.2127659574468086,0.08377699773677397,None
+FAM_3ac1f3d3c3,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL218600,,2,"S,S,S,S,R,S,S",99.0,most_potent,"R,R,R,R,R,S,S",120.0,1.2121212121212122,0.08354605145007492,None
+FAM_cd04d7bff4,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL4762722,,2,"S,R",33.0,most_potent,"R,S",40.0,1.2121212121212122,0.08354605145007492,None
+FAM_e270985ca4,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL379490,,4,"S,R,S,R",38.0,most_potent,"S,R,R,R",46.0,1.2105263157894737,0.08297423506476391,None
+FAM_ad897e4018,Neurotensin receptor type 1,CHEMBL4123,Homo sapiens,Emax,%,CHEMBL462830,,2,S,81.0,highest_count,R,98.0,1.2098765432098766,0.08274105681384512,None
+FAM_2db717faf7,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5173246,,2,R,403.3,most_potent,S,487.9,1.2097694024299528,0.08270259610464759,None
+FAM_d45600680a,Peroxisome proliferator-activated receptor gamma,CHEMBL2459,Mus musculus,Emax,%,CHEMBL5289740,,2,R,4.3,most_potent,S,5.2,1.2093023255813955,0.08253488805521268,None
+FAM_7d2823db2a,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2381286,,2,"S,R",72.0,most_potent,"S,S",87.0,1.2083333333333333,0.08218675618735004,None
+FAM_47ffbcbbd0,Lysophosphatidic acid receptor 2,CHEMBL3724,Homo sapiens,Emax,%,CHEMBL200003,,4,"S,S",72.0,most_potent,"R,S",87.0,1.2083333333333333,0.08218675618735004,None
+FAM_5319d2ac27,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL4062443,,2,"R,S,R,S,S,S,S,S",89.0,most_potent,"R,S,R,S,S,R,S,S",107.5,1.2078651685393258,0.08201845760671134,None
+FAM_b24c843b34,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL489559,,2,R,217.0,most_potent,S,262.0,1.207373271889401,0.08184155747121598,None
+FAM_4d6a4b69d9,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL213747,,4,"S,R,S,R",87.0,most_potent,"S,R,R,S",105.0,1.206896551724138,0.08167004645131953,None
+FAM_11905865ba,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5559645,,2,"S,S,R,S,R",70.98,most_potent,"R,S,R,S,R",85.65,1.2066779374471683,0.08159137228995533,None
+FAM_9e59f94c5d,Cannabinoid receptor 2,CHEMBL2470,Rattus norvegicus,Emax,%,CHEMBL3354952,,2,"R,S",63.0,highest_count,"S,R",76.0,1.2063492063492063,0.08147304282720962,None
+FAM_7534f6ade6,Pituitary adenylate cyclase-activating polypeptide type I receptor,CHEMBL5399,Homo sapiens,Emax,%,CHEMBL525230,,7,"R,R,R,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",63.3,most_potent,"R,S,R,R,S,S,R,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,S,S",76.2,1.2037914691943128,0.0805512613222454,None
+FAM_941f336ef3,Neuropeptide FF receptor 2,CHEMBL5952,Homo sapiens,Emax,%,CHEMBL4777803,,2,"R,R,S,S,R,S,S,S",58.4,most_potent,"S,R,S,S,R,S,S,S",70.18,1.2017123287671234,0.07980051676698792,None
+FAM_a8e67a0be0,Stimulator of interferon genes protein,CHEMBL4523377,Homo sapiens,Emax,%,CHEMBL5183186,,2,"S,S,R,S,R,S,S,S",125.0,most_potent,"S,S,R,R,R,S,S,S",150.0,1.2,0.07918124604762482,None
+FAM_d5d93acbb1,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL1093306,,4,"S,R,S",15.0,most_potent,"S,S,R",18.0,1.2,0.07918124604762482,None
+FAM_f4a6f5ee9e,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL1801713,,2,S,20.0,most_potent,R,24.0,1.2,0.07918124604762482,None
+FAM_5b1cea6250,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4519160,,4,"S,R,R,R",85.1,most_potent,"R,S,S,S",102.1,1.199764982373678,0.07909618200232237,None
+FAM_fac06809e1,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5565386,,2,"S,S",121.0,most_potent,"R,R",145.0,1.1983471074380165,0.07858263191852481,None
+FAM_bb2222eb91,Adenosine receptor A2a,CHEMBL251,Homo sapiens,Emax,%,CHEMBL1950654,,2,"R,S,R,R,S",92.6,most_potent,"R,S,S,R,S",110.9,1.197624190064795,0.07832055946722581,None
+FAM_4ca80f4cd5,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2381307,,2,"S,R",76.0,most_potent,"R,R",91.0,1.1973684210526316,0.07822780004030228,None
+FAM_bf76470185,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5517731,,2,"R,S,R,S,R",91.38,most_potent,"S,S,R,S,R",109.3,1.1961041803458088,0.0777690082300166,None
+FAM_764c743315,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4544700,,2,"S,S",92.0,most_potent,"R,R",110.0,1.1956521739130435,0.07760485781266976,None
+FAM_8c68aa924c,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5569703,,2,S,72.0,most_potent,R,86.0,1.1944444444444444,0.07716595481229925,None
+FAM_90d5cee7c1,B-cell lymphoma 6 protein,CHEMBL4105786,Homo sapiens,Emax,%,CHEMBL5172688,,2,"S,R",72.0,most_potent,"R,R",86.0,1.1944444444444444,0.07716595481229925,None
+FAM_552b0547ea,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5562257,,2,"R,S,R,S,R",11.53,most_potent,"S,S,R,S,R",13.77,1.194275802254987,0.0771046329622247,None
+FAM_7ce3d66fda,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL3622712,,2,"S,S,R,S,R,R,R",103.0,most_potent,"S,S,R,R,R,R,R",123.0,1.1941747572815533,0.0770678867342257,None
+FAM_ff589c9ee0,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5091983,,2,"R,S,R,S,R",80.32,most_potent,"S,S,R,S,R",95.91,1.1940986055776892,0.07704019119040627,None
+FAM_f57032af6f,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL2206303,,2,S,78.0,most_potent,R,93.0,1.1923076923076923,0.0763883458634547,None
+FAM_3a6d56e372,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL523382,,2,"R,S,R,S,R",164.3,most_potent,"S,S,R,S,R",195.8,1.191722458916616,0.07617512403205731,None
+FAM_4d6a4b69d9,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL377465,,4,"S,R,S,S",94.0,most_potent,"S,R,S,R",112.0,1.1914893617021276,0.07609016907048294,None
+FAM_54bbd5da12,Histamine H2 receptor,CHEMBL2882,Cavia porcellus,Emax,%,CHEMBL1098441,,2,S,36.93,most_potent,R,43.995,1.1913078797725425,0.07602401438525458,None
+FAM_cbe5a106c8,Growth hormone secretagogue receptor type 1,CHEMBL4616,Homo sapiens,Emax,%,CHEMBL4642860,,2,"R,R",68.0,most_potent,"R,S",81.0,1.1911764705882353,0.07597610617241343,None
+FAM_fcd4ff90fc,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416034,,2,"S,R",21.0,most_potent,"R,S",25.0,1.1904761904761905,0.07572071393811834,None
+FAM_c5f634ae62,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5092409,,2,R,324.9,most_potent,S,385.8,1.187442289935365,0.07461251196288299,None
+FAM_2af7b94cf0,Melatonin receptor type 1A,CHEMBL1945,Homo sapiens,Emax,%,CHEMBL4074895,,2,R,59.0,most_potent,S,70.0,1.1864406779661016,0.07424602837211262,None
+FAM_60a2b3bd09,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL2022189,,2,"R,S",60.5,highest_count,"S,R",51.0,1.1862745098039216,0.07418519855453252,None
+FAM_2106092ed9,Muscarinic acetylcholine receptor M1,CHEMBL216,Homo sapiens,Emax,%,CHEMBL4216528,,2,R,86.0,most_potent,S,102.0,1.186046511627907,0.07410172051834987,None
+FAM_552b0547ea,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5562257,,2,"R,S,R,S,R",56.44,most_potent,"S,S,R,S,R",66.86,1.1846208362863218,0.0735793671742395,None
+FAM_ed40c7b33a,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5592806,,2,S,76.0,most_potent,R,90.0,1.1842105263157894,0.07342891715853349,None
+FAM_7ad065c76f,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5178511,,2,"S,R,R,R,S",85.3,most_potent,"R,R,R,R,S",101.0,1.1840562719812426,0.07337234261511953,None
+FAM_a754c02b99,Adenosine receptor A2a,CHEMBL251,Homo sapiens,Emax,%,CHEMBL1950663,,2,"R,S,S,R,S",95.8,most_potent,"R,S,R,R,S",113.3,1.1826722338204594,0.07286440078485286,None
+FAM_9ce59584fe,Neuropeptide FF receptor 2,CHEMBL5952,Homo sapiens,Emax,%,CHEMBL4793250,,4,"R,R,S,R,R,S,S,S",46.6,most_potent,"R,R,S,S,R,R,S,S",55.1,1.1824034334763949,0.07276568216178489,None
+FAM_9f71114fa0,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL5268646,,2,R,6.6,most_potent,S,7.8,1.1818181818181819,0.07255066714861175,None
+FAM_e0d1e7d419,Nociceptin receptor,CHEMBL2014,Homo sapiens,Emax,%,CHEMBL481366,,2,R,118.5,highest_count,S,140.0,1.1814345991561181,0.07240968533211536,None
+FAM_e91e0c66c4,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2381306,,2,"R,R",72.0,most_potent,"S,R",85.0,1.1805555555555556,0.07208642928302428,None
+FAM_47ffbcbbd0,Lysophosphatidic acid receptor 2,CHEMBL3724,Homo sapiens,Emax,%,CHEMBL200003,,4,"S,S",72.0,most_potent,"S,R",85.0,1.1805555555555556,0.07208642928302428,None
+FAM_74dcd07488,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL3262090,,2,"R,S,S,R,R,S,R",67.0,most_potent,"R,S,S,S,R,S,R",79.0,1.1791044776119404,0.07155228858961502,None
+FAM_d7293a62ba,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL4213538,,2,"R,S,R,R,S,S,S,S",95.0,highest_count,"R,S,R,S,S,S,S,S",112.0,1.1789473684210525,0.0714944173813338,None
+FAM_2881718ebb,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL3622715,,2,"R,S,R,S,R,R,R",84.0,most_potent,"R,S,R,R,R,R,R",99.0,1.1785714285714286,0.07135590853566827,None
+FAM_5d32f9cf2b,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5435875,,3,"S,S",28.0,most_potent,"S,R",33.0,1.1785714285714286,0.07135590853566827,None
+FAM_a5e2e499ca,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL445332,SALVINORIN A,3,"S,R,R,S,R,R,R",107.0,highest_count,"S,R,R,S,R,S,R",91.0,1.1758241758241759,0.07034238536411605,None
+FAM_5433b876e7,Relaxin receptor 1,CHEMBL1293316,Homo sapiens,Emax,%,CHEMBL5557895,,3,"R,S,R,R,S,R",91.0,most_potent,"R,S,S,R,R,S",107.0,1.1758241758241759,0.07034238536411605,None
+FAM_ec785a5f2b,Metabotropic glutamate receptor 3,CHEMBL2888,Homo sapiens,Emax,%,CHEMBL3616848,,2,"S,S,S,S,S",63.0,highest_count,"R,S,S,S,S",74.0,1.1746031746031746,0.0698911702773945,None
+FAM_9ce59584fe,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4746919,,4,"R,R,S,R,R,R,S,S",78.6,most_potent,"R,R,S,S,R,R,S,S",92.3,1.1743002544529262,0.06977915498650415,None
+FAM_134ff20942,Metabotropic glutamate receptor 3,CHEMBL2888,Homo sapiens,Emax,%,CHEMBL3616853,,2,"S,S,R,R,R",69.0,most_potent,"S,R,R,R,R",81.0,1.173913043478261,0.06963592814139448,None
+FAM_9295babfd6,Free fatty acid receptor 2,CHEMBL3309047,Mus musculus,Emax,%,CHEMBL4170872,,2,R,69.0,most_potent,S,81.0,1.173913043478261,0.06963592814139448,None
+FAM_1c587f237f,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5575138,,2,S,110.0,most_potent,R,129.0,1.1727272727272726,0.06919702514102388,None
+FAM_f57032af6f,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL2206303,,2,S,35.0,most_potent,R,41.0,1.1714285714285715,0.06871581236945988,None
+FAM_517918a6ab,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5085455,,4,"R,S,S,R,S,S,S,S",56.1,most_potent,"S,S,S,R,S,S,S,S",65.7,1.1711229946524064,0.06860250830361937,None
+FAM_0f1eceb0ee,Cannabinoid receptor 2,CHEMBL5373,Mus musculus,Emax,%,CHEMBL5562759,,2,S,42.8,most_potent,R,50.1,1.1705607476635516,0.06839395685407375,None
+FAM_7d4163fe94,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL210008,,3,"S,R,S",88.0,most_potent,"R,R,S",103.0,1.1704545454545454,0.06835455255500357,None
+FAM_9ce59584fe,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4793250,,4,"R,R,S,R,R,S,S,S",75.2,most_potent,"R,R,S,S,R,R,S,S",88.0,1.1702127659574468,0.06826483155852639,None
+FAM_ec7d2ca358,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL593662,UROTENSIN-II,2,"R,S,R,R,S,S,S,S,S,S,S,S",100.0,most_potent,"R,S,S,R,R,S,S,S,R,S,R,S",117.0,1.17,0.06818586174616162,None
+FAM_5de891409d,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5542349,,2,"R,S,R,S,R",85.2,most_potent,"S,S,R,S,R",99.67,1.1698356807511736,0.0681248634942415,None
+FAM_6b9fff6204,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL1765155,,2,"R,R,S",84.0,most_potent,"R,R,R",98.0,1.1666666666666667,0.06694678963061322,None
+FAM_59990968f2,Histamine H2 receptor,CHEMBL1941,Homo sapiens,Emax,%,CHEMBL1096430,,2,R,0.85,most_potent,S,0.99,1.1647058823529413,0.06621626888325721,None
+FAM_89e3bd8cc4,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL4739937,,2,"S,R",55.0,most_potent,"R,S",64.0,1.1636363636363636,0.0658172844896433,None
+FAM_ac66aa7b83,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL1214025,,2,"R,S,R,R,S,S,S",49.0,most_potent,"R,S,S,R,S,S,S",57.0,1.163265306122449,0.06567877564397773,None
+FAM_2281e668fc,D(3) dopamine receptor,CHEMBL234,Homo sapiens,Emax,%,CHEMBL4454380,,2,"S,R",71.7,most_potent,"R,S",83.4,1.1631799163179917,0.0656468949699386,None
+FAM_bcae074f4c,Transient receptor potential cation channel subfamily V member 1,CHEMBL4794,Homo sapiens,Emax,%,CHEMBL485368,,4,"R,R",65.8,most_potent,"S,S",76.5,1.162613981762918,0.06543554153966213,None
+FAM_30238efb5d,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5188276,,2,S,311.8,most_potent,R,362.4,1.1622835150737651,0.06531207815195256,None
+FAM_9a602528ba,Delta-type opioid receptor,CHEMBL269,Rattus norvegicus,Emax,%,CHEMBL5200910,,2,"R,S,S,S,S,R",186.4,most_potent,"R,S,S,R,S,R",216.5,1.161480686695279,0.06501199267142167,None
+FAM_4d6a4b69d9,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL213747,,4,"S,R,S,R",87.0,most_potent,"S,R,S,S",101.0,1.160919540229885,0.06480212116402406,None
+FAM_d4eb2cda0c,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5094496,,2,"R,S,R,S,R",80.75,most_potent,"S,S,R,S,R",93.71,1.1604953560371516,0.06464340687597388,None
+FAM_bce13e7111,Transient receptor potential cation channel subfamily V member 1,CHEMBL4794,Homo sapiens,Emax,%,CHEMBL472661,,2,"S,S",62.5,most_potent,"S,R",72.5,1.16,0.06445798922691845,None
+FAM_fac06809e1,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5565386,,2,"S,S",107.0,most_potent,"R,R",124.0,1.158878504672897,0.0640379074770254,None
+FAM_35eaa25484,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5088056,,2,"S,S,R,S,R",26.49,most_potent,"R,S,R,S,R",30.66,1.157417893544734,0.06349019222112535,None
+FAM_901e043501,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5076910,,2,"S,S,R,S,R",37.79,most_potent,"R,S,R,S,R",43.73,1.157184440328129,0.06340258542784247,None
+FAM_247d7f79ed,Trace amine-associated receptor 1,CHEMBL5857,Homo sapiens,Emax,%,CHEMBL19393,LEVAMFETAMINE,2,S,64.0,most_potent,R,74.0,1.15625,0.06305174574708902,None
+FAM_74dcd07488,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL3262090,,2,"R,S,S,R,R,S,R",32.0,most_potent,"R,S,S,S,R,S,R",37.0,1.15625,0.06305174574708902,None
+FAM_fef0d4328b,Toll-like receptor 7,CHEMBL6085,Mus musculus,Emax,%,CHEMBL4641619,,3,"R,S,R,R",102.5,most_potent,"R,S,R,S",118.5,1.1560975609756097,0.06299448495434953,None
+FAM_efa30859ad,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416066,,2,"S,R",77.0,most_potent,"R,S",89.0,1.155844155844156,0.06289928147243093,None
+FAM_248939f88f,Neuropeptide FF receptor 2,CHEMBL5952,Homo sapiens,Emax,%,CHEMBL4800237,,4,"R,R,S,S,S,S,S,S",53.3,most_potent,"R,R,S,R,R,S,S,S",61.6,1.155722326454034,0.06285350313785326,None
+FAM_e9bae196e9,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5560353,,2,"R,S,R,S,R",83.25,most_potent,"S,S,R,S,R",96.13,1.1547147147147148,0.06247470013371776,None
+FAM_517918a6ab,Neuropeptide FF receptor 2,CHEMBL5952,Homo sapiens,Emax,%,CHEMBL5086463,,4,"R,S,R,R,S,S,S,S",59.0,most_potent,"S,S,S,R,S,S,S,S",68.1,1.1542372881355931,0.06229510027064093,None
+FAM_faac79badd,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4101789,,2,"R,S",78.0,most_potent,"S,R",90.0,1.1538461538461537,0.062147906748844434,None
+FAM_1c014a0566,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL2312226,,2,R,103.6,most_potent,S,119.5,1.1534749034749034,0.06200814987494226,None
+FAM_f7b8f0b484,Delta-type opioid receptor,CHEMBL269,Rattus norvegicus,Emax,%,CHEMBL5180450,,2,"R,S,S,S,S,R",158.1,most_potent,"R,S,S,R,S,R",182.3,1.153067678684377,0.06185479872276726,None
+FAM_942e59ca0d,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL3622718,,2,"S,S,R,S,R,R,R",85.0,most_potent,"S,S,R,R,R,R,R",98.0,1.1529411764705881,0.06180714997820209,None
+FAM_bcae074f4c,Transient receptor potential cation channel subfamily V member 1,CHEMBL4794,Homo sapiens,Emax,%,CHEMBL485368,,4,"R,R",65.8,most_potent,"R,S",75.7,1.1504559270516719,0.06086998588611732,None
+FAM_f5410a64c0,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL4296732,,2,"R,R,S,R",96.06,most_potent,"S,R,S,R",110.5,1.1503227149698105,0.060819695718186136,None
+FAM_57d6db01db,Urotensin-2 receptor,CHEMBL3764,Homo sapiens,Emax,%,CHEMBL406590,,3,"R,R,R,R,R,S,R,R,R,S,S,S",87.0,most_potent,"R,R,R,R,R,R,R,R,R,S,S,S",100.0,1.1494252873563218,0.06048074738138145,None
+FAM_39c567b9a3,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4637225,,2,"R,R,S,R",102.9,most_potent,"R,R,R,S",118.2,1.1486880466472302,0.060202101782803594,None
+FAM_8fe8fe7326,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL3329946,,2,R,209.0,most_potent,S,240.0,1.1483253588516746,0.06006495560055202,None
+FAM_b407d7ca78,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4789175,,2,"S,R",88.0,most_potent,"R,S",101.0,1.1477272727272727,0.05983870163247394,None
+FAM_479008b2cd,Growth hormone secretagogue receptor type 1,CHEMBL4616,Homo sapiens,Emax,%,CHEMBL2170781,,2,"R,R,S,R,S,S",66.5,highest_count,"R,R,S,S,S,S",58.0,1.146551724137931,0.05939365174016732,None
+FAM_9dd90db6e7,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL4289942,,4,"R,S",41.0,most_potent,"R,R",47.0,1.146341463414634,0.05931400121598193,None
+FAM_87ba2b9272,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL1834220,,4,"R,R,S,R",130.0,most_potent,"R,R,R,S",149.0,1.146153846153846,0.05924291610543724,None
+FAM_680b438eba,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4784329,,2,"S,R,S,S,R,S,S,S",86.3,most_potent,"R,R,S,S,R,S,S,S",98.9,1.1460023174971032,0.059185495881969856,None
+FAM_37d9fa6283,"Neurolysin, mitochondrial",CHEMBL5465352,Homo sapiens,Emax,%,CHEMBL5410608,,2,S,237.1,most_potent,R,271.7,1.145929987347111,0.05915808443970262,None
+FAM_3755783ce1,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL4757142,,2,"S,R",55.0,most_potent,"R,S",63.0,1.1454545454545455,0.05897785995933788,None
+FAM_2ff7bb8256,Histamine H2 receptor,CHEMBL1941,Homo sapiens,Emax,%,CHEMBL1094452,,2,S,0.62,most_potent,R,0.71,1.1451612903225805,0.05886665922082136,None
+FAM_aa4d069f5a,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4203746,,2,R,10.35,most_potent,S,11.85,1.144927536231884,0.058778000553186105,None
+FAM_941f336ef3,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4749564,,2,"S,R,S,S,R,S,S,S",60.8,most_potent,"R,R,S,S,R,S,S,S",69.6,1.144736842105263,0.058705660337827134,None
+FAM_003de55e70,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5089346,,2,R,294.6,most_potent,S,337.2,1.1446028513238289,0.0586548234460926,None
+FAM_fcbe12ccfb,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4467749,,2,S,83.0,most_potent,R,95.0,1.144578313253012,0.05864551291277387,None
+FAM_d5d93acbb1,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL1093305,,4,"R,S,R",97.0,most_potent,"R,R,S",111.0,1.1443298969072164,0.058551244520412556,None
+FAM_a59584d402,Trace amine-associated receptor 1,CHEMBL3833,Rattus norvegicus,Emax,%,CHEMBL1927030,LEVMETAMFETAMINE,2,R,82.48,most_potent,S,94.33,1.1436711930164887,0.0583011821632619,None
+FAM_5a7d309c65,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5283057,,2,R,251.5,most_potent,S,287.5,1.143141153081511,0.05809985963370311,None
+FAM_bb084d917d,Probable G-protein coupled receptor 34,CHEMBL1075291,Mus musculus,Emax,%,CHEMBL4764512,,2,"R,R",11.2,most_potent,"S,R",12.8,1.142857142857143,0.057991946977686816,None
+FAM_d45600680a,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL5279568,,2,S,1.4,most_potent,R,1.6,1.142857142857143,0.057991946977686816,None
+FAM_14e4f40e56,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL1641948,,2,S,42.0,most_potent,R,48.0,1.1428571428571428,0.05799194697768673,None
+FAM_ceade7886c,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416046,,2,"S,R",28.0,most_potent,"R,S",32.0,1.1428571428571428,0.05799194697768673,None
+FAM_6661d0936d,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL2316296,,2,"R,R",14.0,most_potent,"R,S",16.0,1.1428571428571428,0.05799194697768673,None
+FAM_3485f2bee0,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2381283,,2,"S,R",105.0,most_potent,"S,S",120.0,1.1428571428571428,0.05799194697768673,None
+FAM_bf76470185,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5562365,,2,"S,S,R,S,R",61.71,most_potent,"R,S,R,S,R",70.51,1.142602495543672,0.057895168262656005,None
+FAM_839f00848c,Cannabinoid receptor 2,CHEMBL2470,Rattus norvegicus,Emax,%,CHEMBL3354959,,2,"R,S",57.0,most_potent,"S,R",65.0,1.1403508771929824,0.05703850097036417,None
+FAM_db543dd82e,Adenosine receptor A2a,CHEMBL251,Homo sapiens,Emax,%,CHEMBL2096798,,2,"R,S,R,R,S",90.0,highest_count,"R,S,S,R,S",79.0,1.139240506329114,0.056615418148883476,None
+FAM_60002aace6,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL4582487,,2,R,79.0,most_potent,S,90.0,1.139240506329114,0.056615418148883476,None
+FAM_81c6d0e343,Delta-type opioid receptor,CHEMBL269,Rattus norvegicus,Emax,%,CHEMBL5202222,,2,"R,S,S,S,S,R",209.8,most_potent,"R,S,S,R,S,R",238.9,1.138703527168732,0.05641066589233879,None
+FAM_908ba02881,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5568261,,2,"S,S,R,S,R",96.87,most_potent,"R,S,R,S,R",110.3,1.1386394136471558,0.05638621270336646,None
+FAM_64788952e4,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5575663,,2,S,94.0,most_potent,R,107.0,1.1382978723404256,0.05625592408551099,None
+FAM_2dd86ee982,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4752604,,2,"S,R",87.0,most_potent,"R,S",99.0,1.1379310344827587,0.05611594197893141,None
+FAM_dd9850d25e,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL3104462,,2,"R,S,R,R,S,S,S,S",102.0,most_potent,"R,S,R,R,S,R,S,S",116.0,1.1372549019607843,0.0558578174650009,None
+FAM_fef0d4328b,Toll-like receptor 7,CHEMBL6085,Mus musculus,Emax,%,CHEMBL4641619,,3,"R,S,R,R",102.5,most_potent,"R,R,R,R",116.5,1.1365853658536584,0.055602059970264635,None
+FAM_dfcb8ac9d3,Nicotinamide phosphoribosyltransferase,CHEMBL1744525,Homo sapiens,Emax,%,CHEMBL5433160,,2,S,220.0,most_potent,R,250.0,1.1363636363636365,0.05551732784983141,None
+FAM_d212a2c0a6,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL5612759,,2,R,22.0,most_potent,S,25.0,1.1363636363636365,0.05551732784983141,None
+FAM_550d5488cc,Oxysterols receptor LXR-beta,CHEMBL4093,Homo sapiens,Emax,%,CHEMBL3809850,,2,S,103.0,most_potent,R,117.0,1.1359223300970873,0.05534863704098941,None
+FAM_c63a41a15a,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL490665,NALFURAFINE HYDROCHLORIDE,2,"S,S,R,S,R",30.24,most_potent,"R,S,R,S,R",34.34,1.1355820105820107,0.055218503995728814,None
+FAM_9ca9221f3a,Adenosine receptor A2a,CHEMBL251,Homo sapiens,Emax,%,CHEMBL1950655,,2,"R,S,S,R,S",104.5,most_potent,"R,S,R,R,S",118.6,1.1349282296650718,0.054968398581171,None
+FAM_eb5271c850,Neurotensin receptor type 1,CHEMBL4123,Homo sapiens,Emax,%,CHEMBL4452254,,2,R,82.0,most_potent,S,93.0,1.1341463414634145,0.05466909617021839,None
+FAM_0dd223a12e,Metabotropic glutamate receptor 3,CHEMBL2888,Homo sapiens,Emax,%,CHEMBL3616858,,2,"R,S,S,S,S",68.0,most_potent,"S,S,S,S,S",77.0,1.1323529411764706,0.05398181246624554,None
+FAM_e6507554c8,Delta-type opioid receptor,CHEMBL269,Rattus norvegicus,Emax,%,CHEMBL4245818,,2,"R,S,S,R,S,R",232.0,most_potent,"R,S,S,S,S,R",262.5,1.1314655172413792,0.05364132285107598,None
+FAM_afa6634ba6,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5567621,,2,R,99.0,most_potent,S,112.0,1.1313131313131313,0.05358282807263168,None
+FAM_9e59f94c5d,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL3354952,,2,"R,S",88.5,highest_count,"S,R",100.0,1.1299435028248588,0.053056729302174574,None
+FAM_552b0547ea,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5555784,,2,"S,S,R,S,R",86.42,most_potent,"R,S,R,S,R",97.51,1.1283267762092108,0.052434894463008995,None
+FAM_668186140d,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL4092600,,2,R,39.0,most_potent,S,44.0,1.1282051282051282,0.05238806945968822,None
+FAM_22969d7136,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL514781,,2,"R,S,R,S,R",133.5,most_potent,"S,S,R,S,R",150.6,1.1280898876404495,0.05234370616408776,None
+FAM_8cc74971eb,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5427274,,2,"S,S,R,S,R",8.84,most_potent,"R,S,R,S,R",9.97,1.1278280542986425,0.05224289329858263,None
+FAM_3d6086851b,D(1A) dopamine receptor,CHEMBL2056,Homo sapiens,Emax,%,CHEMBL4442011,,2,R,12.122,highest_count,S,13.67,1.1277016993895397,0.052194234893830994,None
+FAM_3ac1f3d3c3,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL217957,,2,"R,R,R,R,R,S,S",63.0,most_potent,"S,S,S,S,R,S,S",71.0,1.126984126984127,0.05191779926549358,None
+FAM_7867549f53,Growth hormone secretagogue receptor type 1,CHEMBL4616,Homo sapiens,Emax,%,CHEMBL4635542,,2,"R,S,S",87.0,most_potent,"R,S,R",98.0,1.1264367816091954,0.051706823073876314,None
+FAM_57d6db01db,Urotensin-2 receptor,CHEMBL3764,Homo sapiens,Emax,%,CHEMBL406590,,3,"R,R,R,R,R,S,R,R,R,S,S,S",87.0,most_potent,"R,R,R,R,S,R,R,R,R,S,S,S",98.0,1.1264367816091954,0.051706823073876314,None
+FAM_39178f18e7,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4472830,,2,"S,S",87.0,most_potent,"R,R",98.0,1.1264367816091954,0.051706823073876314,None
+FAM_d34b5df084,"Neurolysin, mitochondrial",CHEMBL5465352,Homo sapiens,Emax,%,CHEMBL5426568,,2,R,282.0,most_potent,S,317.6,1.1262411347517731,0.051631385435697584,None
+FAM_60b11e193c,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL379405,,2,"R,S,S,S,S,S",160.0,most_potent,"R,R,S,S,S,S",180.0,1.125,0.05115252244738129,None
+FAM_7fc7def793,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4761064,,2,"R,S",74.75,highest_count,"S,R",84.0,1.1237458193979932,0.05066808906541437,None
+FAM_7237e866eb,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL213752,,3,"S,S,S",90.0,most_potent,"R,R,S",101.0,1.1222222222222222,0.0500788643433177,None
+FAM_cc0750dc35,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5569323,,2,R,41.0,most_potent,S,46.0,1.1219512195121952,0.04997397496183862,None
+FAM_a8ea89ad8c,Glucagon-like peptide 1 receptor,CHEMBL1784,Homo sapiens,Emax,%,CHEMBL2371792,,2,"R,R,R,R,R,R,R,R,R,R,R,R,R,S,R,R,S,R,S,R,R,S,S,S,S,S,S,R,S,S,S",84.0,most_potent,"R,R,R,R,R,R,R,R,R,R,R,R,R,S,R,R,S,R,S,R,S,S,S,S,S,S,S,R,S,S,S",94.0,1.119047619047619,0.04884856753781701,None
+FAM_7afe9cce82,Androgen receptor,CHEMBL1871,Homo sapiens,Emax,%,CHEMBL3326458,,2,"S,S,S",86.7,most_potent,"S,R,S",97.0,1.118800461361015,0.04875263679003455,None
+FAM_8760c1bc93,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5200218,,2,"S,R,R,R,S",10.2,most_potent,"R,R,R,R,S",11.4,1.1176470588235294,0.048304679574555046,None
+FAM_7d4163fe94,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL213751,,3,"S,S,S",85.0,most_potent,"S,R,S",95.0,1.1176470588235294,0.048304679574555046,None
+FAM_a2eb2d36e1,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL5278892,,2,R,3.4,most_potent,S,3.8,1.1176470588235294,0.048304679574555046,None
+FAM_5e273bbf07,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2381294,,2,"R,R",111.0,most_potent,"S,R",124.0,1.117117117117117,0.0480987063755776,None
+FAM_9ce59584fe,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4793250,,4,"R,R,S,R,R,S,S,S",75.2,most_potent,"R,R,S,S,R,S,S,S",83.9,1.1156914893617023,0.047544120237058084,None
+FAM_247d7f79ed,Trace amine-associated receptor 1,CHEMBL3833,Rattus norvegicus,Emax,%,CHEMBL19393,LEVAMFETAMINE,2,S,91.61,most_potent,R,102.2,1.1155987337626898,0.047508012657306725,None
+FAM_cdb2b0e47f,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL3104465,,2,"R,S,R,R,S,S,S,S",113.0,most_potent,"R,S,R,R,S,R,S,S",126.0,1.1150442477876106,0.04729210163414316,None
+FAM_a6707bf975,Urotensin-2 receptor,CHEMBL3764,Homo sapiens,Emax,%,CHEMBL4204786,,2,"R,S,R,S,S,S,S,S",87.0,most_potent,"R,S,R,R,S,S,S,S",97.0,1.1149425287356323,0.04725248164762636,None
+FAM_76101f6bca,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5075108,,2,"S,S,R,S,R",43.6,most_potent,"R,S,R,S,R",48.6,1.114678899082569,0.04714977999370739,None
+FAM_1d982a63a3,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5088863,,2,S,339.4,most_potent,R,378.3,1.1146140247495582,0.04712450331108712,None
+FAM_bbd3218a99,Trace amine-associated receptor 1,CHEMBL5857,Homo sapiens,Emax,%,CHEMBL3684870,,2,"R,R",88.0,most_potent,"S,R",98.0,1.1136363636363635,0.046743403542326194,None
+FAM_e3967d9a55,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4764271,,2,"S,R",88.0,most_potent,"R,S",98.0,1.1136363636363635,0.046743403542326194,None
+FAM_6e04172467,Cannabinoid receptor 1,CHEMBL3571,Rattus norvegicus,Emax,%,CHEMBL5183405,,2,"S,S,R",97.0,most_potent,"S,R,R",108.0,1.1134020618556701,0.046652021220704866,None
+FAM_30408f773a,D(3) dopamine receptor,CHEMBL234,Homo sapiens,Emax,%,CHEMBL4586582,,2,"R,S",45.25,highest_count,"S,R",40.7,1.1117936117936118,0.04602417431600209,None
+FAM_39d29075e9,Metabotropic glutamate receptor 2,CHEMBL5137,Homo sapiens,Emax,%,CHEMBL3616859,,2,"R,S,S,S,S",85.0,most_potent,"S,S,S,S,S",94.5,1.111764705882353,0.046012882794970233,None
+FAM_92be25d150,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5569763,,2,R,81.0,most_potent,S,90.0,1.1111111111111112,0.04575749056067514,None
+FAM_52594fb1de,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416057,,2,"R,S",27.0,most_potent,"S,R",30.0,1.1111111111111112,0.04575749056067514,None
+FAM_2eaea14970,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL4791449,,2,S,90.0,most_potent,R,100.0,1.1111111111111112,0.04575749056067514,None
+FAM_248939f88f,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4744365,,4,"R,R,S,S,R,S,S,S",73.8,most_potent,"R,R,S,R,S,S,S,S",82.0,1.1111111111111112,0.04575749056067514,None
+FAM_35601d9191,Cystic fibrosis transmembrane conductance regulator,CHEMBL4051,Homo sapiens,Emax,%,CHEMBL4752731,,2,S,0.9,most_potent,R,1.0,1.1111111111111112,0.04575749056067514,None
+FAM_f5525cc284,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5086412,,2,"R,S,R,S,R",21.8,most_potent,"S,S,R,S,R",24.2,1.110091743119266,0.04535887237582645,None
+FAM_b48a841676,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5279680,,2,S,287.7,most_potent,R,319.1,1.1091414668057005,0.044986942303184424,None
+FAM_7d0cd89ec8,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5432205,,2,"R,S,R,S,R",9.81,most_potent,"S,S,R,S,R",10.88,1.109072375127421,0.04495988798221257,None
+FAM_517918a6ab,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5085455,,4,"R,S,S,R,S,S,S,S",56.1,most_potent,"S,S,R,R,S,S,S,S",62.2,1.1087344028520498,0.04482752343465726,None
+FAM_a2d69e324d,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4799299,,2,"S,R",93.0,most_potent,"R,S",103.0,1.10752688172043,0.04435427615123705,None
+FAM_950a3cebf7,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL1834247,,2,"R,R,R",161.0,most_potent,"R,R,S",178.2,1.1068322981366459,0.04408182366900623,None
+FAM_682eb53ed2,Metabotropic glutamate receptor 3,CHEMBL2888,Homo sapiens,Emax,%,CHEMBL3616847,,2,"S,S,R,R,R",47.0,highest_count,"S,R,R,R,R",52.0,1.1063829787234043,0.04390548569908171,None
+FAM_e81c7f0047,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4745522,,2,"S,R",94.0,most_potent,"R,S",104.0,1.1063829787234043,0.04390548569908171,None
+FAM_59aab097fd,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL3577308,,2,"S,R",174.5,most_potent,"S,S",193.0,1.1060171919770774,0.043761877712575066,None
+FAM_a739eb717f,Adenosine receptor A2a,CHEMBL251,Homo sapiens,Emax,%,CHEMBL1950662,,2,"R,S,R,R,S",93.4,most_potent,"R,S,S,R,S",103.3,1.1059957173447537,0.04375344528952719,None
+FAM_2ed7c5622b,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL272939,SALVINORIN B ETHOXYMETHYL ETHER,2,"R,S,R,R,R,R,R",104.0,most_potent,"R,S,R,R,S,R,R",115.0,1.1057692307692308,0.043664501054831356,None
+FAM_248939f88f,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4744365,,4,"R,R,S,S,R,S,S,S",73.8,most_potent,"R,R,S,S,S,S,S,S",81.5,1.1043360433604337,0.04310124691693507,None
+FAM_5b1cea6250,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4519160,,4,"S,R,R,R",85.1,most_potent,"R,S,R,R",93.9,1.1034077555816688,0.04273603218152312,None
+FAM_d5d93acbb1,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL1093305,,4,"R,S,R",97.0,most_potent,"S,R,S",107.0,1.1030927835051547,0.042612043418964816,None
+FAM_afa6634ba6,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5567621,,2,R,136.0,most_potent,S,150.0,1.1029411764705883,0.04255235068546376,None
+FAM_6832ce70b9,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5083819,,2,S,299.4,most_potent,R,330.1,1.1025384101536408,0.042393728323278076,None
+FAM_47ac2b2c57,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL2312538,,2,R,66.0,most_potent,S,72.7,1.1015151515151516,0.04199047531716918,None
+FAM_49e40069fb,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5558029,,2,"R,S,R,S,R",89.56,most_potent,"S,S,R,S,R",98.53,1.1001563197856186,0.041454397882734806,None
+FAM_6965a0c9cb,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416060,,2,"S,R",80.0,most_potent,"R,S",88.0,1.1,0.04139268515822508,None
+FAM_7237e866eb,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL213752,,3,"S,S,S",90.0,most_potent,"S,R,S",99.0,1.1,0.04139268515822508,None
+FAM_78863fd75e,Metabotropic glutamate receptor 2,CHEMBL5137,Homo sapiens,Emax,%,CHEMBL3616849,,2,"S,S,R,R,R",90.5,most_potent,"S,R,R,R,R",99.5,1.0994475138121547,0.04117450154052213,None
+FAM_d7293a62ba,Urotensin-2 receptor,CHEMBL3764,Homo sapiens,Emax,%,CHEMBL4213538,,2,"R,S,R,R,S,S,S,S",91.0,most_potent,"R,S,R,S,S,S,S,S",100.0,1.098901098901099,0.04095860767890644,None
+FAM_f3ea5270a1,Glucocorticoid receptor,CHEMBL2034,Homo sapiens,Emax,%,CHEMBL3666807,VELSECORAT,6,"R,R,S",91.0,most_potent,"R,S,S",100.0,1.098901098901099,0.04095860767890644,None
+FAM_2b04c66c36,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL3329481,,2,S,152.0,most_potent,R,167.0,1.0986842105263157,0.0408728832028107,None
+FAM_7991c33878,Mas-related G-protein coupled receptor member X2,CHEMBL5849,Homo sapiens,Emax,%,CHEMBL70,MORPHINE,2,"R,R,S,R,R",70.82,most_potent,"S,S,R,S,S",77.795,1.0984891273651511,0.04079576271425612,None
+FAM_e061a0286a,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL5288454,,2,S,5.1,most_potent,R,5.6,1.0980392156862746,0.040617850908264086,None
+FAM_8fe8fe7326,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL3329946,,2,R,133.0,most_potent,S,146.0,1.0977443609022557,0.040501214817351326,None
+FAM_52b2b269cb,Histamine H2 receptor,CHEMBL2882,Cavia porcellus,Emax,%,CHEMBL1096428,,2,R,47.005,most_potent,S,51.595,1.0976491862567812,0.04046355977055933,None
+FAM_bb084d917d,Putative P2Y purinoceptor 10,CHEMBL3562168,Mus musculus,Emax,%,CHEMBL4764512,,2,"R,R",11.3,most_potent,"S,R",12.4,1.0973451327433628,0.04034324167881532,None
+FAM_a63eb11837,Growth hormone secretagogue receptor type 1,CHEMBL4616,Homo sapiens,Emax,%,CHEMBL4641472,,3,"R,R",72.0,most_potent,"S,R",79.0,1.0972222222222223,0.04029459485917301,None
+FAM_c41e9bffec,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL1765154,,2,"R,R,S",72.0,most_potent,"R,R,R",79.0,1.0972222222222223,0.04029459485917301,None
+FAM_e061a0286a,Peroxisome proliferator-activated receptor gamma,CHEMBL2459,Mus musculus,Emax,%,CHEMBL5285352,,2,R,5.2,most_potent,S,5.7,1.0961538461538463,0.03987151203769228,None
+FAM_248939f88f,Neuropeptide FF receptor 1,CHEMBL5951,Homo sapiens,Emax,%,CHEMBL4750006,,4,"R,R,S,R,S,S,S,S",75.6,most_potent,"R,R,S,R,R,S,S,S",82.8,1.0952380952380953,0.039508541283673655,None
+FAM_1990f75427,Type-1 angiotensin II receptor A,CHEMBL329,Rattus norvegicus,Emax,%,CHEMBL4516768,,2,"R,R,R,S,S,S,R",45.518499999999996,most_potent,"R,R,S,S,S,S,R",49.81999999999999,1.0945000384459065,0.03921578115917639,None
+FAM_0943851ebb,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5083856,,2,S,293.0,most_potent,R,320.5,1.0938566552901023,0.03896041350072675,None
+FAM_3d7504cddd,Sphingosine 1-phosphate receptor 1,CHEMBL4333,Homo sapiens,Emax,%,CHEMBL228049,,2,R,0.64,most_potent,S,0.7,1.09375,0.03891806603036966,None
+FAM_aaa9091568,Neuropeptide Y receptor type 4,CHEMBL4877,Homo sapiens,Emax,%,CHEMBL5396128,,2,"R,S,S,S,S,R,R",64.0,most_potent,"S,S,S,S,S,R,R",70.0,1.09375,0.03891806603036966,None
+FAM_f123fa0a7f,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL511645,,2,"R,R,R,S",32.0,most_potent,"R,R,R,R",35.0,1.09375,0.03891806603036966,None
+FAM_517918a6ab,Neuropeptide FF receptor 1,CHEMBL5951,Homo sapiens,Emax,%,CHEMBL5085455,,4,"R,S,S,R,S,S,S,S",73.7,most_potent,"S,S,S,R,S,S,S,S",80.6,1.0936227951153323,0.038867553946039135,None
+FAM_aa3f1670a1,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL2397477,,2,R,85.75,most_potent,S,93.75,1.0932944606413995,0.038737147684948375,None
+FAM_839f00848c,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL3354959,,2,"R,S",86.0,most_potent,"S,R",94.0,1.0930232558139534,0.03862940235613092,None
+FAM_18f0d74fbb,Neuromedin-U receptor 2,CHEMBL1075144,Homo sapiens,Emax,%,CHEMBL3315335,,2,"R,S,S,R,S,S",91.9,most_potent,"R,S,S,S,S,S",100.4,1.0924918389553864,0.0384182014228893,None
+FAM_209d1eb626,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416049,,2,"R,S",65.0,most_potent,"S,R",71.0,1.0923076923076922,0.03834499207621967,None
+FAM_47ffbcbbd0,Lysophosphatidic acid receptor 1,CHEMBL4595,Rattus norvegicus,Emax,%,CHEMBL425218,,4,"R,S",65.0,most_potent,"S,R",71.0,1.0923076923076922,0.03834499207621967,None
+FAM_680b438eba,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL4788431,,2,"R,R,S,S,R,S,S,S",79.1,most_potent,"S,R,S,S,R,S,S,S",86.4,1.0922882427307208,0.0383372589812168,None
+FAM_9ce59584fe,Neuropeptide FF receptor 1,CHEMBL5951,Homo sapiens,Emax,%,CHEMBL4793250,,4,"R,R,S,R,R,S,S,S",78.5,most_potent,"R,R,S,S,R,S,S,S",85.7,1.09171974522293,0.03811116517794561,None
+FAM_e061a0286a,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL5288454,,2,S,21.9,most_potent,R,23.9,1.091324200913242,0.03795378610801935,None
+FAM_60efe7506d,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL4097330,,2,R,96.0,highest_count,S,88.0,1.0909090909090908,0.037788560889399754,None
+FAM_682eb53ed2,Metabotropic glutamate receptor 2,CHEMBL5137,Homo sapiens,Emax,%,CHEMBL3616847,,2,"S,S,R,R,R",102.5,highest_count,"S,R,R,R,R",94.0,1.0904255319148937,0.03759601179207446,None
+FAM_0903b81274,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL4078348,,2,R,99.75,highest_count,S,91.5,1.0901639344262295,0.03749181029233756,None
+FAM_3ce0e745d4,Toll-like receptor 7,CHEMBL6085,Mus musculus,Emax,%,CHEMBL4632609,,2,"R,R,R,S",111.0,most_potent,"R,R,S,S",121.0,1.09009009009009,0.03746239152979264,None
+FAM_8a377c0c70,5-hydroxytryptamine receptor 2C,CHEMBL324,Rattus norvegicus,Emax,%,CHEMBL371300,,2,R,89.0,most_potent,S,97.0,1.0898876404494382,0.037381727621332066,None
+FAM_faa163bc1a,Melatonin receptor type 1A,CHEMBL1945,Homo sapiens,Emax,%,CHEMBL4083618,,2,"S,S",56.0,most_potent,"S,R",61.0,1.0892857142857142,0.03714180800456658,None
+FAM_a557d1e20b,Beta-2 adrenergic receptor,CHEMBL210,Homo sapiens,Emax,%,CHEMBL3798748,,2,R,56.0,most_potent,S,61.0,1.0892857142857142,0.03714180800456658,None
+FAM_c83da81d13,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5208385,,2,"R,R,R,R,S",97.4,most_potent,"S,R,R,R,S",106.0,1.0882956878850103,0.03674690838615473,None
+FAM_4fe3ae9ed8,Growth hormone secretagogue receptor type 1,CHEMBL4616,Homo sapiens,Emax,%,CHEMBL4640507,,2,"R,S,S",91.0,most_potent,"R,S,R",99.0,1.0879120879120878,0.036593802276456276,None
+FAM_f3ea5270a1,Glucocorticoid receptor,CHEMBL2034,Homo sapiens,Emax,%,CHEMBL3666807,VELSECORAT,6,"R,R,S",91.0,most_potent,"R,S,R",99.0,1.0879120879120878,0.036593802276456276,None
+FAM_ec785a5f2b,Metabotropic glutamate receptor 2,CHEMBL5137,Homo sapiens,Emax,%,CHEMBL3616855,,2,"R,S,S,S,S",91.5,most_potent,"S,S,S,S,S",99.5,1.0874316939890711,0.036401986679277215,None
+FAM_cb9f014b4f,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5273761,,2,S,310.0,most_potent,R,337.1,1.0874193548387097,0.036397058686699235,None
+FAM_d787e107d5,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL3219936,,2,"S,R,R,R,S,R,R,R",103.0,most_potent,"S,R,S,R,S,R,R,R",112.0,1.087378640776699,0.03638079796500939,None
+FAM_3c680c2202,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4534991,,2,"S,R,S,S",106.9,most_potent,"R,S,S,S",116.2,1.086997193638915,0.03622842284553392,None
+FAM_92be25d150,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5567258,,2,S,139.0,most_potent,R,151.0,1.0863309352517985,0.03596214703907432,None
+FAM_4d6a4b69d9,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL377465,,4,"S,R,S,S",94.0,most_potent,"S,R,R,R",102.0,1.0851063829787233,0.03547231816221886,None
+FAM_04f3c5df41,Type-1 angiotensin II receptor,CHEMBL227,Homo sapiens,Emax,%,CHEMBL4515848,,4,"R,R,R,S,R,R,S,R,R",35.3,most_potent,"R,R,R,S,R,S,S,R,R",38.3,1.084985835694051,0.035424068580800154,None
+FAM_0769910b49,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL2397392,,2,R,62.5,most_potent,S,67.75,1.084,0.03502928220236815,None
+FAM_d829457a7d,Metabotropic glutamate receptor 2,CHEMBL5137,Homo sapiens,Emax,%,CHEMBL3616850,,2,"S,S,R,R,R",90.0,most_potent,"S,R,R,R,R",97.5,1.0833333333333333,0.03476210625921191,None
+FAM_d5d93acbb1,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL1093305,,4,"R,S,R",97.0,most_potent,"S,S,R",105.0,1.0824742268041236,0.03441756480369319,None
+FAM_247d7f79ed,Trace amine-associated receptor 1,CHEMBL4908,Mus musculus,Emax,%,CHEMBL19393,LEVAMFETAMINE,2,S,90.55,most_potent,R,98.0,1.0822749861954721,0.03433762104241765,None
+FAM_c3812143a4,Neuropeptide Y receptor type 4,CHEMBL4877,Homo sapiens,Emax,%,CHEMBL5437695,,2,"S,S,S,R,S,S,S",74.0,most_potent,"R,S,S,R,S,S,S",80.0,1.0810810810810811,0.03385826726096742,None
+FAM_28c3c1e134,Urotensin-2 receptor,CHEMBL3764,Homo sapiens,Emax,%,CHEMBL4209654,,2,"R,S,R,S,S,S,S,S",74.0,most_potent,"R,S,R,R,S,S,S,S",80.0,1.0810810810810811,0.03385826726096742,None
+FAM_29410c4863,Trace amine-associated receptor 1,CHEMBL5857,Homo sapiens,Emax,%,CHEMBL3779993,,2,R,87.0,most_potent,S,94.0,1.0804597701149425,0.03360860098108014,None
+FAM_5de891409d,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5542349,,2,"R,S,R,S,R",75.0,most_potent,"S,S,R,S,R",81.03,1.0804,0.0335845755154133,None
+FAM_3f5a696cb3,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL205306,,2,"R,S,S,S,S,S",75.0,most_potent,"R,R,S,S,S,S",81.0,1.08,0.03342375548694973,None
+FAM_248939f88f,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL4788060,,4,"R,R,S,R,R,S,S,S",60.3,most_potent,"R,R,S,S,S,S,S,S",65.1,1.079601990049751,0.03326367642804058,None
+FAM_46146c93c9,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5085590,,2,"S,S,R,S,R",26.49,most_potent,"R,S,R,S,R",28.59,1.0792751981879956,0.03313219706075786,None
+FAM_a42b3477f0,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2381298,,2,"R,R",77.0,most_potent,"S,R",83.0,1.077922077922078,0.032587367203592045,None
+FAM_ffab79f954,Growth hormone secretagogue receptor type 1,CHEMBL4616,Homo sapiens,Emax,%,CHEMBL4648799,,2,"R,S,S",91.0,most_potent,"R,S,R",98.0,1.0769230769230769,0.032184683371401235,None
+FAM_f3997285e8,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5198439,,2,R,540.2,most_potent,S,581.6,1.076638282117734,0.03206981799954928,None
+FAM_93d6f51513,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL2334776,,2,"S,R,S,S",72.1,most_potent,"S,R,R,S",77.6,1.0762829403606102,0.03192645653875939,None
+FAM_6c286b455c,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL1209795,,2,"S,S,R",92.0,most_potent,"R,S,R",99.0,1.076086956521739,0.0318473672519946,None
+FAM_c549c02b53,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL2312536,,2,R,61.9,most_potent,S,66.6,1.0759289176090467,0.031783580150183045,None
+FAM_e55ccb426d,Glucocorticoid receptor,CHEMBL2034,Homo sapiens,Emax,%,CHEMBL4096557,,2,"R,R,S",92.5,highest_count,"R,R,R",86.0,1.0755813953488371,0.03164328149546485,None
+FAM_d159294893,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL2397390,,2,R,59.75,most_potent,S,64.25,1.0753138075313808,0.03153522238315689,None
+FAM_951588f735,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL386186,,2,"S,R,R,R,R,S,S",93.0,most_potent,"R,S,S,S,R,S,S",100.0,1.075268817204301,0.031517051446064856,None
+FAM_a22736dbfc,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL424698,SALVINORIN B,2,"S,R,R,S,R,R,R",107.5,highest_count,"S,R,R,S,R,S,R",100.0,1.075,0.03140846425162412,None
+FAM_277a46a56e,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4641249,,2,"R,S,R,R",106.7,most_potent,"S,R,R,R",114.7,1.0749765698219307,0.0313989984767978,None
+FAM_517918a6ab,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5085455,,4,"R,S,S,R,S,S,S,S",56.1,most_potent,"R,S,R,R,S,S,S,S",60.3,1.0748663101604277,0.031354450883989846,None
+FAM_2af7b94cf0,Melatonin receptor type 1B,CHEMBL1946,Homo sapiens,Emax,%,CHEMBL4074895,,2,R,107.0,most_potent,S,115.0,1.074766355140187,0.031314062668402046,None
+FAM_461f0c7fcc,Peroxisome proliferator-activated receptor delta,CHEMBL2458,Mus musculus,Emax,%,CHEMBL5268424,,2,R,30.8,most_potent,S,33.1,1.0746753246753247,0.031277277275274476,None
+FAM_cf3758d54c,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4459640,,2,"S,R,S",105.8,most_potent,"S,R,R",113.7,1.0746691871455578,0.03127479698856789,None
+FAM_a40fa68912,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5567549,,2,"R,R,S,S,S",99.6,most_potent,"S,R,S,S,S",107.0,1.0742971887550201,0.031124439261510924,None
+FAM_7b0f037737,Pyruvate kinase PKM,CHEMBL1075189,Homo sapiens,Emax,%,CHEMBL1939106,,2,R,108.0,most_potent,S,116.0,1.0740740740740742,0.03103423373996882,None
+FAM_545ca6a57d,Trace amine-associated receptor 1,CHEMBL5857,Homo sapiens,Emax,%,CHEMBL1235033,,2,S,108.0,most_potent,R,116.0,1.0740740740740742,0.03103423373996882,None
+FAM_28ed28df34,Trace amine-associated receptor 1,CHEMBL5857,Homo sapiens,Emax,%,CHEMBL508991,,2,S,97.0,most_potent,R,104.0,1.0721649484536082,0.03026160503253549,None
+FAM_164b253818,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL3265143,,2,"S,S",98.0,most_potent,"S,R",105.0,1.0714285714285714,0.029963223377443202,None
+FAM_324ea6712f,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4462324,,2,"R,R,R,S",89.6,most_potent,"R,R,S,R",96.0,1.0714285714285714,0.029963223377443202,None
+FAM_332d3e292e,N-formyl peptide receptor 2,CHEMBL4227,Homo sapiens,Emax,%,CHEMBL5274109,,2,R,70.0,most_potent,S,75.0,1.0714285714285714,0.029963223377443202,None
+FAM_43bf838b8e,Metabotropic glutamate receptor 5,CHEMBL3227,Homo sapiens,Emax,%,CHEMBL3978950,,2,"R,R,R,S",114.0,most_potent,"R,S,R,S",122.0,1.0701754385964912,0.029454979338275632,None
+FAM_03a0f52abb,Glucose-dependent insulinotropic receptor,CHEMBL5262,Rattus norvegicus,Emax,%,CHEMBL3598096,,2,"R,R,R",115.0,most_potent,"S,R,R",123.0,1.0695652173913044,0.029207271085786267,None
+FAM_47ffbcbbd0,Lysophosphatidic acid receptor 2,CHEMBL3724,Homo sapiens,Emax,%,CHEMBL200003,,4,"S,S",72.0,most_potent,"R,R",77.0,1.0694444444444444,0.0291582287412134,None
+FAM_6f3364c818,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL487456,,2,R,72.0,most_potent,S,77.0,1.0694444444444444,0.0291582287412134,None
+FAM_9ce59584fe,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4746919,,4,"R,R,S,R,R,R,S,S",78.6,most_potent,"R,R,S,R,R,S,S,S",84.0,1.0687022900763359,0.028856740022473768,None
+FAM_3c2251ee3a,Mas-related G-protein coupled receptor member X2,CHEMBL5849,Homo sapiens,Emax,%,CHEMBL5665410,,2,"S,R,S,R,R",73.75,most_potent,"R,S,R,S,S",78.805,1.0685423728813561,0.028791748721595133,None
+FAM_847e3ae1df,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL485406,,2,R,88.0,most_potent,S,94.0,1.0681818181818181,0.02864518144953001,None
+FAM_7d4163fe94,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL210008,,3,"S,R,S",88.0,most_potent,"S,S,S",94.0,1.0681818181818181,0.02864518144953001,None
+FAM_2bf518913d,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5280409,,2,R,197.5,most_potent,S,210.9,1.0678481012658227,0.02850947977700734,None
+FAM_8760c1bc93,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5200218,,2,"S,R,R,R,S",104.0,most_potent,"R,R,R,R,S",111.0,1.0673076923076923,0.028289639487877074,None
+FAM_b391401909,Neuropeptide Y receptor type 4,CHEMBL4877,Homo sapiens,Emax,%,CHEMBL5435492,,2,"R,S,R,S,S,S,S",67.5,most_potent,"R,S,S,S,S,S,S",72.0,1.0666666666666667,0.028028723600243534,None
+FAM_a2eb2d36e1,Peroxisome proliferator-activated receptor gamma,CHEMBL2459,Mus musculus,Emax,%,CHEMBL5278892,,2,R,6.0,most_potent,S,6.4,1.0666666666666667,0.028028723600243534,None
+FAM_248939f88f,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4750006,,4,"R,R,S,R,S,S,S,S",68.5,most_potent,"R,R,S,S,S,S,S,S",73.0,1.0656934306569343,0.02763228862803034,None
+FAM_248939f88f,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4744365,,4,"R,R,S,S,R,S,S,S",73.8,most_potent,"R,R,S,R,R,S,S,S",78.6,1.065040650406504,0.02736618421636629,None
+FAM_8b20b39832,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL1939644,,2,R,93.0,most_potent,S,99.0,1.064516129032258,0.027152246043614776,None
+FAM_7c344cad98,Melatonin receptor type 1B,CHEMBL1946,Homo sapiens,Emax,%,CHEMBL4066279,,2,R,93.0,most_potent,S,99.0,1.064516129032258,0.027152246043614776,None
+FAM_2853bab027,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL5613944,,2,S,31.0,most_potent,R,33.0,1.064516129032258,0.027152246043614776,None
+FAM_9ceadec30b,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL1765156,,2,"R,R,S",94.0,most_potent,"R,R,R",100.0,1.0638297872340425,0.026872146400301333,None
+FAM_4eecdbeb28,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL4786299,,2,R,106.25,most_potent,S,113.0,1.0635294117647058,0.026749504761070554,None
+FAM_15ac61c85f,Trace amine-associated receptor 1,CHEMBL5857,Homo sapiens,Emax,%,CHEMBL3680148,,2,"S,R",79.0,most_potent,"R,R",84.0,1.0632911392405062,0.026652194771440187,None
+FAM_8db0925055,Prostaglandin E2 receptor EP2 subtype,CHEMBL1881,Homo sapiens,Emax,%,CHEMBL3793892,,2,"S,R,R,R,R",55.5,most_potent,"S,R,R,R,S",59.0,1.063063063063063,0.02655902851946796,None
+FAM_c5a18d20b6,"Neurolysin, mitochondrial",CHEMBL5465352,Homo sapiens,Emax,%,CHEMBL5415307,,2,R,324.2,most_potent,S,344.6,1.0629241209130167,0.02650226259951356,None
+FAM_956b257ded,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL509418,,2,"S,R",96.0,most_potent,"R,S",102.0,1.0625,0.02632893872234915,None
+FAM_4eecdbeb28,Free fatty acid receptor 1,CHEMBL5411,Mus musculus,Emax,%,CHEMBL4786299,,2,R,113.0,most_potent,S,120.0,1.0619469026548674,0.026102802564205146,None
+FAM_aa6586b1e4,G protein-coupled receptor 88,CHEMBL3399910,Homo sapiens,Emax,%,CHEMBL4783876,,2,"R,R,S",97.0,most_potent,"S,R,S",103.0,1.0618556701030928,0.026065490438927353,None
+FAM_11905865ba,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5565491,,2,"R,S,R,S,R",10.21,most_potent,"S,S,R,S,R",10.84,1.0617042115572968,0.026003540115457874,None
+FAM_f7b8f0b484,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4240426,,2,"R,S,S,R,S,R",212.7,most_potent,"R,S,S,S,S,R",225.8,1.061589092618712,0.025956447686220126,None
+FAM_248939f88f,Neuropeptide FF receptor 1,CHEMBL5951,Homo sapiens,Emax,%,CHEMBL4750006,,4,"R,R,S,R,S,S,S,S",75.6,most_potent,"R,R,S,S,R,S,S,S",80.2,1.060846560846561,0.025652572782957,None
+FAM_f7f304d52b,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL377210,,3,"R,R,S,R",99.0,most_potent,"R,R,S,S",105.0,1.0606060606060606,0.025554104472388137,None
+FAM_b707e3f604,Probable G-protein coupled receptor 34,CHEMBL1075291,Mus musculus,Emax,%,CHEMBL3814147,,2,"S,R,S",11.7,most_potent,"S,S,S",12.4,1.0598290598290598,0.02523582341607343,None
+FAM_2a86f21a88,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5179858,,2,R,440.3,highest_count,S,466.6,1.0597320009084714,0.025196048998208032,None
+FAM_5a3666f0f4,G protein-coupled receptor 88,CHEMBL3399910,Homo sapiens,Emax,%,CHEMBL4751633,,2,"R,R,S",101.0,most_potent,"S,R,S",107.0,1.0594059405940595,0.025062403902567087,None
+FAM_52b2b269cb,Histamine H2 receptor,CHEMBL1941,Homo sapiens,Emax,%,CHEMBL1096428,,2,R,1.01,most_potent,S,1.07,1.0594059405940595,0.025062403902567087,None
+FAM_d894dcba9d,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL449134,,3,"S,R",102.0,most_potent,"R,S",108.0,1.0588235294117647,0.024823583725032145,None
+FAM_7d4163fe94,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL213751,,3,"S,S,S",85.0,most_potent,"R,R,S",90.0,1.0588235294117647,0.024823583725032145,None
+FAM_a40fa68912,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL5567549,,2,"R,R,S,S,S",95.4,most_potent,"S,R,S,S,S",101.0,1.0587002096436058,0.024772999078547422,None
+FAM_517918a6ab,Neuropeptide FF receptor 2,CHEMBL5952,Homo sapiens,Emax,%,CHEMBL5086463,,4,"R,S,R,R,S,S,S,S",59.0,most_potent,"S,S,R,R,S,S,S,S",62.4,1.0576271186440678,0.02433257804027979,None
+FAM_e5330e9e32,Metabotropic glutamate receptor 2,CHEMBL5137,Homo sapiens,Emax,%,CHEMBL3940264,,2,"R,R",264.0,most_potent,"R,S",279.0,1.0568181818181819,0.024000276403766514,None
+FAM_a0d875bec2,Glucose-dependent insulinotropic receptor,CHEMBL5652,Homo sapiens,Emax,%,CHEMBL3598099,,2,"S,R,R",106.0,most_potent,"R,R,R",112.0,1.0566037735849056,0.023912157405411364,None
+FAM_900e03f38f,Norepinephrine transporter,CHEMBL304,Rattus norvegicus,Emax,%,CHEMBL3330646,,2,S,71.0,most_potent,R,75.0,1.056338028169014,0.02380291467262473,None
+FAM_8a7ad63fd4,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5279374,,2,R,267.5,most_potent,S,282.4,1.0557009345794393,0.0235409060225189,None
+FAM_7402b2a57f,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4549736,,2,S,18.0,most_potent,R,19.0,1.0555555555555556,0.0234810958495229,None
+FAM_5a05151523,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL4248276,,2,S,54.0,most_potent,R,57.0,1.0555555555555556,0.0234810958495229,None
+FAM_248939f88f,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL4788060,,4,"R,R,S,R,R,S,S,S",60.3,most_potent,"R,R,S,R,S,S,S,S",63.6,1.054726368159204,0.0231398035082626,None
+FAM_248939f88f,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL4788060,,4,"R,R,S,R,R,S,S,S",60.3,most_potent,"R,R,S,S,R,S,S,S",63.6,1.054726368159204,0.0231398035082626,None
+FAM_7ddcb16df9,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5081372,,2,"S,S,R,S,R",20.4,most_potent,"R,S,R,S,R",21.5,1.053921568627451,0.02280829248970659,None
+FAM_e1a6e8d511,Growth hormone secretagogue receptor type 1,CHEMBL4616,Homo sapiens,Emax,%,CHEMBL4645072,,2,"S,S",93.0,most_potent,"R,S",98.0,1.053763440860215,0.02274312713855972,None
+FAM_fe1aee1043,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5189262,,2,S,453.5,most_potent,R,477.6,1.0531422271223816,0.02248702672519866,None
+FAM_78f3612f68,CAI-1 autoinducer sensor kinase/phosphatase CqsS,CHEMBL1921662,Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961),Emax,%,CHEMBL1922851,,2,R,95.0,most_potent,S,100.0,1.0526315789473684,0.022276394711152208,None
+FAM_10467274de,Orexin receptor type 2,CHEMBL4792,Homo sapiens,Emax,%,CHEMBL5593628,,2,"S,R",77.0,most_potent,"S,S",81.0,1.051948051948052,0.021994293706167886,None
+FAM_f2e99f67bb,Stimulator of interferon genes protein,CHEMBL4523311,Mus musculus,Emax,%,CHEMBL5191779,,2,"S,S,R,S,R,S,S",368.0,most_potent,"S,S,R,R,R,S,S",387.0,1.0516304347826086,0.02186314634539372,None
+FAM_9c1d92b184,Trace amine-associated receptor 1,CHEMBL5857,Homo sapiens,Emax,%,CHEMBL4650337,ULOTARONT,2,S,102.75,highest_count,R,108.0,1.051094890510949,0.021641924938842906,None
+FAM_4d6a4b69d9,Melanocortin receptor 3,CHEMBL4644,Homo sapiens,Emax,%,CHEMBL211419,,4,"S,R,R,R",60.0,most_potent,"S,R,S,R",63.0,1.05,0.021189299069938092,None
+FAM_f880297ed5,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5094081,,2,S,323.7,most_potent,R,339.8,1.0497374111831943,0.021080675130453686,None
+FAM_92463b3590,Orexin receptor type 2,CHEMBL4792,Homo sapiens,Emax,%,CHEMBL5192814,,2,R,101.0,most_potent,S,106.0,1.0495049504950495,0.020984491482127686,None
+FAM_5a5cdb5577,Probable G-protein coupled receptor 174,CHEMBL3813587,Mus musculus,Emax,%,CHEMBL5198736,,2,"S,S",28.5,most_potent,"S,R",29.9,1.0491228070175438,0.020826328315919417,None
+FAM_f142ca9b51,Neuropeptide S receptor,CHEMBL5497,Mus musculus,Emax,%,CHEMBL438866,,2,"R,R,S,S,R,R,R,S,S,S,S,R,S,S,S,S,S,S,S,S",164.0,most_potent,"R,S,S,S,R,R,R,S,S,S,S,R,S,S,S,S,S,S,S,S",172.0,1.048780487804878,0.02068459885985105,None
+FAM_fd93ff3524,Delta-type opioid receptor,CHEMBL3222,Mus musculus,Emax,%,CHEMBL3331511,,2,"R,S,S,R,R,S",142.6,most_potent,"S,S,S,R,S,S",149.5,1.0483870967741935,0.02052166714460168,None
+FAM_89a986760a,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2381296,,2,"R,R",83.0,most_potent,"S,R",87.0,1.0481927710843373,0.020441160242544592,None
+FAM_6ffca9c2f9,Androgen receptor,CHEMBL1871,Homo sapiens,Emax,%,CHEMBL3326460,,2,"S,R,S",93.5,most_potent,"S,S,S",98.0,1.0481283422459893,0.02041446481997707,None
+FAM_107a16cbc1,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5573751,,2,"S,R,S,S,R",104.0,most_potent,"S,R,S,S,S",109.0,1.0480769230769231,0.020393158641843302,None
+FAM_cfd8851b81,Neuropeptide Y receptor type 4,CHEMBL4877,Homo sapiens,Emax,%,CHEMBL5429140,,2,"R,S,R,S,S,S,S",62.5,most_potent,"R,S,S,S,S,S,S",65.5,1.048,0.020361282647707864,None
+FAM_de68a69277,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5281630,,2,R,345.8,most_potent,S,362.2,1.0474262579525737,0.020123457040135833,None
+FAM_0cb63f0748,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL3577342,,2,S,90.5,most_potent,R,94.75,1.0469613259668509,0.019930639434906656,None
+FAM_0f27cf5853,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5073556,,2,"S,S,R,S,R",7.5,most_potent,"R,S,R,S,R",7.85,1.0466666666666666,0.01980839335355248,None
+FAM_e0d1e7d419,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL481512,,2,S,43.0,most_potent,R,45.0,1.0465116279069768,0.019744058195757187,None
+FAM_d249a70621,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL4859858,,3,"R,S,S",43.0,most_potent,"S,R,S",45.0,1.0465116279069768,0.019744058195757187,None
+FAM_59a5a025e2,Glucose-dependent insulinotropic receptor,CHEMBL5652,Homo sapiens,Emax,%,CHEMBL4276952,,2,R,173.0,most_potent,S,181.0,1.046242774566474,0.019632471740389085,None
+FAM_47ffbcbbd0,Lysophosphatidic acid receptor 1,CHEMBL4595,Rattus norvegicus,Emax,%,CHEMBL425218,,4,"R,S",65.0,most_potent,"S,S",68.0,1.0461538461538462,0.01959555606338077,None
+FAM_9ce59584fe,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4793250,,4,"R,R,S,R,R,S,S,S",75.2,most_potent,"R,R,S,R,R,R,S,S",78.6,1.0452127659574466,0.019204705447765567,None
+FAM_acf7b00be6,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL2029726,,2,R,111.0,most_potent,S,116.0,1.045045045045045,0.019135010440261037,None
+FAM_e45bf578cd,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5279862,,2,S,258.2,most_potent,R,269.7,1.044539116963594,0.018924708522489665,None
+FAM_e4729f20ca,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL521796,,2,R,135.0,most_potent,S,141.0,1.0444444444444445,0.018885344160373813,None
+FAM_b24c843b34,Peroxisome proliferator-activated receptor gamma,CHEMBL235,Homo sapiens,Emax,%,CHEMBL484263,,2,S,114.0,most_potent,R,119.0,1.043859649122807,0.01864211005605813,None
+FAM_db577c6d5f,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5286023,,2,S,270.2,most_potent,R,282.0,1.0436713545521836,0.018563763633349335,None
+FAM_f7207f67d4,Metabotropic glutamate receptor 2,CHEMBL5137,Homo sapiens,Emax,%,CHEMBL3885379,,2,"R,S",92.0,highest_count,"S,R",96.0,1.0434782608695652,0.018483405694013133,None
+FAM_1881a29097,Glucose-dependent insulinotropic receptor,CHEMBL5652,Homo sapiens,Emax,%,CHEMBL3598081,,2,"R,R",115.0,most_potent,"R,S",120.0,1.0434782608695652,0.018483405694013133,None
+FAM_73f8b6c54d,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5542949,,2,"R,R,S,S,S,S",93.0,most_potent,"R,R,S,R,S,S",97.0,1.043010752688172,0.01828878571230972,None
+FAM_34efcf235b,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5088630,,2,"R,S,R,S,R",16.65,most_potent,"S,S,R,S,R",17.36,1.0426426426426427,0.018135482998134455,None
+FAM_9ce59584fe,Neuropeptide FF receptor 1,CHEMBL5951,Homo sapiens,Emax,%,CHEMBL4793250,,4,"R,R,S,R,R,S,S,S",78.5,most_potent,"R,R,S,S,R,R,S,S",81.8,1.0420382165605095,0.017883646926070453,None
+FAM_a0d875bec2,Glucose-dependent insulinotropic receptor,CHEMBL5262,Rattus norvegicus,Emax,%,CHEMBL3598099,,2,"S,R,R",120.0,most_potent,"R,R,R",125.0,1.0416666666666667,0.017728766960431616,None
+FAM_1c30718bb8,Melanocortin receptor 4,CHEMBL259,Homo sapiens,Emax,%,CHEMBL1209787,,2,"S,R,S",122.0,most_potent,"S,R,R",127.0,1.040983606557377,0.01744389028120861,None
+FAM_7f687c398e,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5558365,,2,"S,S,R,S,R",101.8,most_potent,"R,S,R,S,R",105.9,1.0402750491159136,0.017148182106745086,None
+FAM_faa163bc1a,Melatonin receptor type 1B,CHEMBL1946,Homo sapiens,Emax,%,CHEMBL4083618,,2,"S,S",75.0,most_potent,"S,R",78.0,1.04,0.01703333929878037,None
+FAM_af91745900,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL390935,,2,"S,R,R,S,R,R,R",104.0,highest_count,"S,R,R,S,R,S,R",100.0,1.04,0.01703333929878037,None
+FAM_9f71114fa0,Peroxisome proliferator-activated receptor gamma,CHEMBL2459,Mus musculus,Emax,%,CHEMBL5279586,,2,S,7.5,most_potent,R,7.8,1.04,0.01703333929878037,None
+FAM_b844da7613,Neuronal acetylcholine receptor subunit alpha-7,CHEMBL4980,Rattus norvegicus,Emax,%,CHEMBL4456125,,2,"S,S",1570.0,most_potent,"R,R",1630.0,1.0382165605095541,0.01628795199472407,None
+FAM_0597a821f9,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5189177,,2,S,382.1,most_potent,R,396.5,1.0376864695105992,0.01606615396521371,None
+FAM_6b4c7411b2,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL5289017,,2,R,13.5,most_potent,S,14.0,1.037037037037037,0.015794267183231885,None
+FAM_c63a41a15a,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5559772,,2,"R,S,R,S,R",92.54,most_potent,"S,S,R,S,R",95.95,1.0368489301923491,0.01571548390761203,None
+FAM_52b2b269cb,Histamine H4 receptor,CHEMBL3759,Homo sapiens,Emax,%,CHEMBL1096429,,2,S,0.82,most_potent,R,0.85,1.0365853658536586,0.015605073330576057,None
+FAM_9f7b94a809,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL218651,,2,"S,S,R,S,R,S,S",82.0,most_potent,"R,R,S,R,R,S,S",85.0,1.0365853658536586,0.015605073330576057,None
+FAM_b808e67808,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL3354964,,2,"S,R",84.0,most_potent,"R,S",87.0,1.0357142857142858,0.015239966556736905,None
+FAM_941f336ef3,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL4749564,,2,"S,R,S,S,R,S,S,S",78.4,most_potent,"R,R,S,S,R,S,S,S",81.2,1.0357142857142856,0.015239966556736814,None
+FAM_59990968f2,Histamine H4 receptor,CHEMBL3759,Homo sapiens,Emax,%,CHEMBL1096430,,2,R,0.57,most_potent,S,0.59,1.0350877192982457,0.014977155969652838,None
+FAM_bc6b7edb62,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL1257609,,2,"S,R,R,S,R,R,R",87.0,most_potent,"S,S,R,S,R,R,R",90.0,1.0344827586206897,0.014723256820706378,None
+FAM_99cb69216e,Nociceptin receptor,CHEMBL2014,Homo sapiens,Emax,%,CHEMBL501331,,2,R,145.0,most_potent,S,150.0,1.0344827586206897,0.014723256820706378,None
+FAM_209d1eb626,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416049,,2,"R,S",29.0,most_potent,"S,R",30.0,1.0344827586206897,0.014723256820706378,None
+FAM_517918a6ab,Neuropeptide FF receptor 1,CHEMBL5951,Homo sapiens,Emax,%,CHEMBL5085455,,4,"R,S,S,R,S,S,S,S",73.7,most_potent,"S,S,R,R,S,S,S,S",76.2,1.033921302578019,0.014487483480549004,None
+FAM_03687f4d12,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL1834246,,2,"R,R,R",154.0,most_potent,"R,R,S",159.0,1.0324675324675325,0.013876403483988444,None
+FAM_89e3bd8cc4,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4751981,,2,"R,S",93.0,most_potent,"S,R",96.0,1.032258064516129,0.013788284485633285,None
+FAM_0a4bd4f39e,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL513390,ZILPATEROL HYDROCHLORIDE,2,"S,R",93.0,most_potent,"R,S",96.0,1.032258064516129,0.013788284485633285,None
+FAM_e3cbe87e3f,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5195334,,2,R,324.8,most_potent,S,335.2,1.0320197044334976,0.013687989389101204,None
+FAM_461f0c7fcc,Peroxisome proliferator-activated receptor gamma,CHEMBL2459,Mus musculus,Emax,%,CHEMBL5268424,,2,R,6.6,most_potent,S,6.8,1.0303030303030303,0.012964977164367635,None
+FAM_f7f304d52b,Melanocyte-stimulating hormone receptor,CHEMBL3795,Homo sapiens,Emax,%,CHEMBL377210,,3,"R,R,S,R",99.0,most_potent,"R,R,R,R",102.0,1.0303030303030303,0.012964977164367635,None
+FAM_7e70386f53,Metabotropic glutamate receptor 7,CHEMBL3777,Homo sapiens,Emax,%,CHEMBL5285249,,2,"R,S,R",100.0,most_potent,"R,R,S",103.0,1.03,0.012837224705172217,None
+FAM_dd988cecc5,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2385460,,2,"R,R,S",101.0,most_potent,"R,R,R",104.0,1.0297029702970297,0.012711965516137791,None
+FAM_fb4293e0bf,Sphingosine 1-phosphate receptor 1,CHEMBL4333,Homo sapiens,Emax,%,CHEMBL3358920,ETRASIMOD,2,R,106.0,highest_count,S,103.0,1.029126213592233,0.01246864055959803,None
+FAM_a5e2e499ca,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL445332,SALVINORIN A,3,"S,R,R,S,R,R,R",107.0,highest_count,"S,S,R,S,R,R,R",104.0,1.0288461538461537,0.012350438386429243,None
+FAM_03a0f52abb,Glucose-dependent insulinotropic receptor,CHEMBL5652,Homo sapiens,Emax,%,CHEMBL3598097,,2,"S,R,R",105.0,most_potent,"R,R,R",108.0,1.0285714285714285,0.012234456417011586,None
+FAM_a557d1e20b,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL3798748,,2,R,88.5,most_potent,S,91.0,1.0282485875706215,0.012098121623268199,None
+FAM_6d105bbc3a,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5079884,,2,S,319.0,most_potent,R,328.0,1.0282131661442007,0.012083160654497967,None
+FAM_461f0c7fcc,Peroxisome proliferator-activated receptor delta,CHEMBL3979,Homo sapiens,Emax,%,CHEMBL5268424,,2,R,25.0,most_potent,S,25.7,1.028,0.011993114659256938,None
+FAM_a59584d402,Trace amine-associated receptor 1,CHEMBL4908,Mus musculus,Emax,%,CHEMBL1927030,LEVMETAMFETAMINE,2,R,91.55,most_potent,S,94.04,1.027198252321136,0.011654271815186499,None
+FAM_4eecdbeb28,Free fatty acid receptor 1,CHEMBL1795180,Rattus norvegicus,Emax,%,CHEMBL4786299,,2,R,112.0,most_potent,S,115.0,1.0267857142857142,0.011479817683430031,None
+FAM_956b257ded,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL509418,,2,"S,R",113.0,most_potent,"R,S",116.0,1.0265486725663717,0.011379545743498773,None
+FAM_6761fe8b67,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5077166,,2,"R,S,R,S,R",12.11,most_potent,"S,S,R,S,R",12.43,1.0264244426094138,0.011326985498592552,None
+FAM_517918a6ab,Neuropeptide FF receptor 1,CHEMBL5951,Homo sapiens,Emax,%,CHEMBL5085455,,4,"R,S,S,R,S,S,S,S",73.7,most_potent,"R,S,R,R,S,S,S,S",75.6,1.0257801899592944,0.011054307642155056,None
+FAM_366e58e533,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5284556,,2,S,281.2,most_potent,R,288.3,1.02524893314367,0.010829326040421475,None
+FAM_31c0059e5c,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5270191,,2,R,281.1,most_potent,S,288.1,1.0249021700462468,0.010682412672972241,None
+FAM_ec18a80073,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL3622710,,2,"R,S,R,S,R,R,R",81.0,most_potent,"R,S,R,R,R,R,R",83.0,1.0246913580246915,0.0105930734974242,None
+FAM_a25fe0f79c,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4067525,,2,"R,S",83.0,most_potent,"S,R",85.0,1.0240963855421688,0.010340833338218862,None
+FAM_2ff7bb8256,Histamine H2 receptor,CHEMBL2882,Cavia porcellus,Emax,%,CHEMBL1094144,,2,R,39.45,most_potent,S,40.4,1.024081115335868,0.010334357565165769,None
+FAM_ed428968fb,Glucocorticoid receptor,CHEMBL2034,Homo sapiens,Emax,%,CHEMBL3666804,,2,"R,R,R",84.0,most_potent,"R,R,S",86.0,1.0238095238095237,0.010219165181686028,None
+FAM_812d884df8,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL3354965,,2,"S,R",88.0,most_potent,"R,S",90.0,1.0227272727272727,0.00975983728915624,None
+FAM_84a164f70f,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4636014,,2,"S,S",89.0,most_potent,"S,R",91.0,1.0224719101123596,0.009651385676180839,None
+FAM_354e2e4f8d,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL2334775,,2,"S,R,R,S",72.2,most_potent,"S,R,S,S",73.8,1.0221606648199446,0.00951916425340245,None
+FAM_ccda8971f1,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL327227,,2,S,12.0,most_potent,R,12.26,1.0216666666666667,0.00930922413477143,None
+FAM_1c587f237f,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL5575138,,2,S,94.0,most_potent,R,96.0,1.0212765957446808,0.009143379439869719,None
+FAM_f2e99f67bb,Stimulator of interferon genes protein,CHEMBL4523377,Homo sapiens,Emax,%,CHEMBL5191779,,2,"S,S,R,S,R,S,S",142.0,most_potent,"S,S,R,R,R,S,S",145.0,1.0211267605633803,0.009079657851918398,None
+FAM_1f643153db,Estrogen receptor,CHEMBL206,Homo sapiens,Emax,%,CHEMBL5404810,,2,"S,S,R",96.0,most_potent,"S,S,S",98.0,1.0208333333333333,0.008954842652926412,None
+FAM_cb5ca6fb77,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL515648,,2,S,24.5,highest_count,R,24.0,1.0208333333333333,0.008954842652926412,None
+FAM_c3609bb111,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL2381310,,2,"S,R",97.0,most_potent,"S,S",99.0,1.0206185567010309,0.008863460331305032,None
+FAM_d108b7e644,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4786831,,2,"S,R",97.0,most_potent,"R,S",99.0,1.0206185567010309,0.008863460331305032,None
+FAM_1b93f21bd3,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL2397480,,2,S,48.75,most_potent,R,49.75,1.0205128205128204,0.008818465047188608,None
+FAM_10edb5cda0,Cannabinoid receptor 1,CHEMBL3571,Rattus norvegicus,Emax,%,CHEMBL4211106,,2,"S,R",98.0,most_potent,"R,R",100.0,1.0204081632653061,0.008773924307505152,None
+FAM_6b4c7411b2,Peroxisome proliferator-activated receptor delta,CHEMBL2458,Mus musculus,Emax,%,CHEMBL5273427,,2,S,20.4,most_potent,R,20.8,1.019607843137255,0.008433167536862858,None
+FAM_d894dcba9d,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL449134,,3,"S,R",102.0,most_potent,"R,R",104.0,1.0196078431372548,0.008433167536862764,None
+FAM_ccdb2be26e,Beta-2 adrenergic receptor,CHEMBL5414,Cavia porcellus,Emax,%,CHEMBL1951067,,2,R,103.0,most_potent,S,105.0,1.0194174757281553,0.008352074364765864,None
+FAM_530666f1b3,Probable G-protein coupled receptor 34,CHEMBL1075291,Mus musculus,Emax,%,CHEMBL3814763,,2,"R,R,R",5.2,most_potent,"R,S,R",5.3,1.0192307692307692,0.008272525965989857,None
+FAM_a6707bf975,Urotensin-2 receptor,CHEMBL4921,Rattus norvegicus,Emax,%,CHEMBL4204786,,2,"R,S,R,S,S,S,S,S",52.0,highest_count,"R,S,R,R,S,S,S,S",53.0,1.0192307692307692,0.008272525965989857,None
+FAM_93d6f51513,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL2334774,,2,"S,R,R,S",97.1,most_potent,"S,R,S,S",98.9,1.0185375901132854,0.007977061689174586,None
+FAM_fd93ff3524,Kappa-type opioid receptor,CHEMBL3614,Rattus norvegicus,Emax,%,CHEMBL3331511,,2,"R,S,S,R,R,S",124.5,most_potent,"S,S,S,R,S,S",126.8,1.0184738955823294,0.00794990211395876,None
+FAM_e49e4b8edb,Putative P2Y purinoceptor 10,CHEMBL3562168,Mus musculus,Emax,%,CHEMBL4800263,,2,"R,R",11.4,most_potent,"S,R",11.6,1.0175438596491226,0.007553137890445812,None
+FAM_76101f6bca,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5084538,,2,"R,S,R,S,R",24.0,most_potent,"S,S,R,S,R",24.42,1.0175,0.007534417897257678,None
+FAM_7e930c5548,Cannabinoid receptor 1,CHEMBL3571,Rattus norvegicus,Emax,%,CHEMBL320549,,2,S,273.5,most_potent,R,278.0,1.016453382084095,0.0070874652486267046,None
+FAM_9ce59584fe,Neuropeptide FF receptor 1,CHEMBL5951,Homo sapiens,Emax,%,CHEMBL4793250,,4,"R,R,S,R,R,S,S,S",78.5,most_potent,"R,R,S,R,R,R,S,S",79.7,1.0152866242038217,0.006588664650859805,None
+FAM_5626b6d916,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL2312703,,2,R,145.0,most_potent,S,147.0,1.013793103448276,0.005949332513201218,None
+FAM_7cd2f68e40,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL2334769,,2,"S,R,R,S",94.9,most_potent,"S,R,S,S",96.2,1.0136986301369864,0.005908859610520315,None
+FAM_b2856b8ab7,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL2334768,,2,"S,R,R,S",95.5,most_potent,"S,R,S,S",96.8,1.013612565445026,0.005871985724647288,None
+FAM_f33d0051b3,Neurotensin receptor type 1,CHEMBL4123,Homo sapiens,Emax,%,CHEMBL4570744,,2,R,78.0,most_potent,S,79.0,1.0128205128205128,0.0055324885999610066,None
+FAM_46f38d1a35,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4790994,,3,"R,R,R,S,S",85.0,highest_count,"R,R,R,S,R",84.0,1.0119047619047619,0.005139639652411057,None
+FAM_4e9b998aca,Probable G-protein coupled receptor 174,CHEMBL3813587,Mus musculus,Emax,%,CHEMBL5206394,,2,"S,S",70.9,most_potent,"S,R",71.7,1.0112834978843441,0.004872920484733572,None
+FAM_e061a0286a,Peroxisome proliferator-activated receptor delta,CHEMBL2458,Mus musculus,Emax,%,CHEMBL5288454,,2,S,27.6,most_potent,R,27.9,1.0108695652173911,0.004695121208379773,None
+FAM_81718d5190,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4570151,,2,"S,S",96.0,most_potent,"R,R",97.0,1.0104166666666667,0.004500501226676471,None
+FAM_c7bb78bf8d,Estrogen receptor,CHEMBL206,Homo sapiens,Emax,%,CHEMBL5408358,,2,"S,S,R",96.0,most_potent,"S,S,S",97.0,1.0104166666666667,0.004500501226676471,None
+FAM_f8816bb830,Estrogen receptor,CHEMBL206,Homo sapiens,Emax,%,CHEMBL5426983,,2,"S,S,S",96.0,most_potent,"S,S,R",97.0,1.0104166666666667,0.004500501226676471,None
+FAM_dec7111b16,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4647542,,2,"R,R,R,S",108.7,most_potent,"R,R,S,R",109.8,1.0101195952161912,0.004372796027778503,None
+FAM_119c23e332,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL1765153,,2,"R,R,S",99.0,most_potent,"R,R,R",100.0,1.0101010101010102,0.0043648054024501125,None
+FAM_740d060159,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4761526,,2,"R,S",101.0,most_potent,"S,R",102.0,1.00990099009901,0.004278797979274991,None
+FAM_342ad20f57,Relaxin receptor 1,CHEMBL1293316,Homo sapiens,Emax,%,CHEMBL5558462,,2,"R,S,S,R,R,S",104.0,most_potent,"R,S,S,S,S,S",105.0,1.0096153846153846,0.0041559597711577035,None
+FAM_b410fa1ecd,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4789310,,2,"S,R",105.0,most_potent,"R,S",106.0,1.0095238095238095,0.004116566194832153,None
+FAM_1d25850088,Toll-like receptor 7,CHEMBL6085,Mus musculus,Emax,%,CHEMBL4645661,,2,"R,S,R,R,S,R,R,R,R",158.0,most_potent,"R,S,S,R,R,R,R,R,R",159.5,1.009493670886076,0.004103600438777331,None
+FAM_eb1aacb002,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4756903,,2,"R,S",106.0,most_potent,"S,R",107.0,1.009433962264151,0.004077912420439447,None
+FAM_e13675991f,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL5594163,,2,S,107.0,most_potent,R,108.0,1.0093457943925233,0.004039977801740014,None
+FAM_2f310a68d7,Free fatty acid receptor 1,CHEMBL4422,Homo sapiens,Emax,%,CHEMBL4794409,,2,S,108.0,most_potent,R,109.0,1.0092592592592593,0.004002742453673951,None
+FAM_354e2e4f8d,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL2334775,,2,"S,R,R,S",98.6,most_potent,"S,R,S,S",99.5,1.0091277890466532,0.003946165804514282,None
+FAM_517918a6ab,Neuropeptide FF receptor 2,CHEMBL5952,Homo sapiens,Emax,%,CHEMBL5086463,,4,"R,S,R,R,S,S,S,S",59.0,most_potent,"R,S,S,R,S,S,S,S",59.5,1.0084745762711864,0.003664954086405364,None
+FAM_1881a29097,Glucose-dependent insulinotropic receptor,CHEMBL5262,Rattus norvegicus,Emax,%,CHEMBL3598081,,2,"R,R",120.0,most_potent,"R,S",121.0,1.0083333333333333,0.003604124268825241,None
+FAM_0f1eceb0ee,Cannabinoid receptor 1,CHEMBL3571,Rattus norvegicus,Emax,%,CHEMBL5574568,,2,R,51.2,most_potent,S,51.6,1.0078125,0.003379740651380597,None
+FAM_82e52dd75e,Cystic fibrosis transmembrane conductance regulator,CHEMBL4051,Homo sapiens,Emax,%,CHEMBL4741301,,2,R,1.3,most_potent,S,1.31,1.0076923076923077,0.0033279433489274797,None
+FAM_975865010f,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4517585,,2,"R,R,R,S",104.1,most_potent,"R,R,S,R",104.9,1.0076849183477428,0.003324758683021794,None
+FAM_11c5827a28,Adenosine receptor A2a,CHEMBL251,Homo sapiens,Emax,%,CHEMBL1950665,,2,"R,S,S,R,S",105.2,most_potent,"R,S,R,R,S",105.9,1.0066539923954372,0.002880220289764708,None
+FAM_d308824bad,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL2397389,,2,R,76.75,most_potent,S,77.25,1.006514657980456,0.0028201039476481587,None
+FAM_ea92fe378b,Beta-2 adrenergic receptor,CHEMBL210,Homo sapiens,Emax,%,CHEMBL3800303,,2,R,79.0,highest_count,S,78.5,1.0063694267515924,0.002757434545188886,None
+FAM_84c4e0430f,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL334533,DEXANABINOL,2,"R,R",200.0,most_potent,"S,S",201.2,1.006,0.0025979807199085947,None
+FAM_46f38d1a35,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4790994,,3,"R,R,R,S,S",85.0,highest_count,"R,R,R,R,S",85.5,1.0058823529411764,0.0025471890138798986,None
+FAM_941f336ef3,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL4777803,,2,"R,R,S,S,R,S,S,S",89.2,most_potent,"S,R,S,S,R,S,S,S",89.7,1.0056053811659194,0.0024275886679690525,None
+FAM_3d94da5d2f,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL5287134,,2,"R,R",215.3,most_potent,"S,S",216.5,1.0055736182071529,0.0024138708658970748,None
+FAM_f3ea5270a1,Glucocorticoid receptor,CHEMBL2034,Homo sapiens,Emax,%,CHEMBL3666807,VELSECORAT,6,"R,R,S",91.0,most_potent,"R,R,R",91.5,1.0054945054945055,0.0023797017453546674,None
+FAM_432b5a6202,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4542949,,2,"S,R,R,S",111.1,most_potent,"S,R,S,R",111.7,1.0054005400540056,0.0023391141747415227,None
+FAM_54954ac2fc,Adenosine receptor A2a,CHEMBL251,Homo sapiens,Emax,%,CHEMBL1950658,,2,"R,S,R,R,S",94.3,most_potent,"R,S,S,R,S",94.8,1.005302226935313,0.0022966446007379134,None
+FAM_134ff20942,Metabotropic glutamate receptor 2,CHEMBL5137,Homo sapiens,Emax,%,CHEMBL3616853,,2,"S,S,R,R,R",95.5,most_potent,"S,R,R,R,R",96.0,1.0052356020942408,0.0022678614558220493,None
+FAM_88a16a2413,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL258098,SALVINORIN B METHOXYMETHYL ETHER,2,"R,S,R,R,R,R,R",99.5,highest_count,"R,S,R,R,S,R,R",100.0,1.0050251256281406,0.0021769192542745066,None
+FAM_0dd223a12e,Metabotropic glutamate receptor 2,CHEMBL5137,Homo sapiens,Emax,%,CHEMBL3616858,,2,"R,S,S,S,S",99.5,most_potent,"S,S,S,S,S",100.0,1.0050251256281406,0.0021769192542745066,None
+FAM_784048d80e,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5081230,,2,"S,S,R,S,R",20.9,most_potent,"R,S,R,S,R",21.0,1.0047846889952154,0.0020730086228653243,None
+FAM_fbdd7d40fe,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL4635984,,2,"R,S,R,R",98.9,most_potent,"S,R,R,R",99.3,1.0040444893832152,0.001752956898201707,None
+FAM_3f7b5b503a,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL4871491,,2,"S,R,S",100.1,most_potent,"S,S,R",100.5,1.003996003996004,0.0017319842771890731,None
+FAM_248939f88f,Neuropeptide FF receptor 1,CHEMBL5951,Homo sapiens,Emax,%,CHEMBL4750006,,4,"R,R,S,R,S,S,S,S",75.6,most_potent,"R,R,S,S,S,S,S,S",75.9,1.0039682539682542,0.001719980394273914,None
+FAM_11905865ba,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5565491,,2,"R,S,R,S,R",86.49,most_potent,"S,S,R,S,R",86.83,1.0039310902994567,0.0017039039148090032,None
+FAM_6f0d5745f3,"Neurolysin, mitochondrial",CHEMBL5169134,Rattus norvegicus,Emax,%,CHEMBL5174943,,2,S,426.0,most_potent,R,427.6,1.003755868544601,0.0016280974340215511,None
+FAM_e9bae196e9,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL2311027,,2,"S,S,R,S,R",106.5,most_potent,"R,S,R,S,R",106.9,1.003755868544601,0.0016280974340215511,None
+FAM_e6507554c8,Mu-type opioid receptor,CHEMBL270,Rattus norvegicus,Emax,%,CHEMBL4245818,,2,"R,S,S,R,S,R",217.6,most_potent,"R,S,S,S,S,R",218.3,1.003216911764706,0.0013948446829969712,None
+FAM_434a37309d,Type-1 angiotensin II receptor A,CHEMBL329,Rattus norvegicus,Emax,%,CHEMBL4546799,,2,"S,R,S,R,S,R,S,S",80.4,most_potent,"S,R,S,R,S,R,R,S",80.6,1.0024875621890545,0.001078993056639305,None
+FAM_7165aa1f3d,Adenosine receptor A2a,CHEMBL251,Homo sapiens,Emax,%,CHEMBL1950659,,2,"R,S,S,R,S",94.5,most_potent,"R,S,R,R,S",94.7,1.0021164021164022,0.0009181704940105002,None
+FAM_248939f88f,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4750006,,4,"R,R,S,R,S,S,S,S",68.5,most_potent,"R,R,S,R,R,S,S,S",68.6,1.0014598540145985,0.0006335442143260843,None
+FAM_9a602528ba,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL4248801,,2,"R,S,S,R,S,R",150.05,highest_count,"R,S,S,S,S,R",150.2,1.0009996667777405,0.00043393290727806696,None
+FAM_e9673a3d78,Kappa-type opioid receptor,CHEMBL4329,Mus musculus,Emax,%,CHEMBL5523574,,2,"R,S,R,S,R",100.6,most_potent,"S,S,R,S,R",100.7,1.0009940357852884,0.0004314898337094926,None
+FAM_583fc9407c,Cannabinoid receptor 1,CHEMBL218,Homo sapiens,Emax,%,CHEMBL2029728,,2,R,106.0,alphabetical,S,106.0,1.0,0.0,None
+FAM_5bdc12699d,CAI-1 autoinducer sensor kinase/phosphatase CqsS,CHEMBL1921662,Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961),Emax,%,CHEMBL1922852,,2,S,100.0,highest_count,R,100.0,1.0,0.0,None
+FAM_49da275e4c,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL3359809,,2,"S,R,R,S,R,R,R",100.0,alphabetical,"S,R,R,S,R,S,R",100.0,1.0,0.0,None
+FAM_5459cbdf98,Muscarinic acetylcholine receptor M4,CHEMBL1821,Homo sapiens,Emax,%,CHEMBL5428504,,2,R,60.0,alphabetical,S,60.0,1.0,0.0,None
+FAM_5d5f0f1092,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416055,,2,"R,S",31.0,alphabetical,"S,R",31.0,1.0,0.0,None
+FAM_4c9d3a9e07,Probable G-protein coupled receptor 139,CHEMBL3632455,Homo sapiens,Emax,%,CHEMBL4750143,,2,R,50.0,alphabetical,S,50.0,1.0,0.0,None
+FAM_b9d4380f2a,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL242756,,2,"S,S,R",80.0,highest_count,"R,S,R",80.0,1.0,0.0,None
+FAM_2dd86ee982,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL4757214,,2,"R,S",27.0,alphabetical,"S,R",27.0,1.0,0.0,None
+FAM_c41e9bffec,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL1765160,,2,"R,R,R",90.0,alphabetical,"R,R,S",90.0,1.0,0.0,None
+FAM_9f71114fa0,Peroxisome proliferator-activated receptor delta,CHEMBL2458,Mus musculus,Emax,%,CHEMBL5268646,,2,R,22.1,alphabetical,S,22.1,1.0,0.0,None
+FAM_b127b0ddd3,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL511142,BUPRENORPHINE,2,"S,S,S,R,R,S,R",32.0,highest_count,"S,S,S,S,R,S,R",32.0,1.0,0.0,None
+FAM_24609157ea,5-hydroxytryptamine receptor 2B,CHEMBL1833,Homo sapiens,Emax,%,CHEMBL3416059,,2,"R,S",22.0,alphabetical,"S,R",22.0,1.0,0.0,None
+FAM_0d4b302e4f,Estrogen receptor,CHEMBL206,Homo sapiens,Emax,%,CHEMBL4847664,,2,"S,S,R",92.0,alphabetical,"S,S,S",92.0,1.0,0.0,None
+FAM_60839494a8,D(3) dopamine receptor,CHEMBL234,Homo sapiens,Emax,%,CHEMBL2206265,,2,"R,R",74.0,alphabetical,"R,S",74.0,1.0,0.0,None
+FAM_60b11e193c,Delta-type opioid receptor,CHEMBL236,Homo sapiens,Emax,%,CHEMBL382051,,2,"R,R,S,S,S,S",170.0,alphabetical,"R,S,S,S,S,S",170.0,1.0,0.0,None
+FAM_60839494a8,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL2206265,,2,"R,R",97.0,alphabetical,"R,S",97.0,1.0,0.0,None
+FAM_e9673a3d78,Mu-type opioid receptor,CHEMBL2858,Mus musculus,Emax,%,CHEMBL5523574,,2,"R,S,R,S,R",15.26,alphabetical,"S,S,R,S,R",15.26,1.0,0.0,None
+FAM_628cb9b275,D(3) dopamine receptor,CHEMBL234,Homo sapiens,Emax,%,CHEMBL2206264,,2,"R,R",92.0,alphabetical,"R,S",92.0,1.0,0.0,None
+FAM_628cb9b275,D(2) dopamine receptor,CHEMBL217,Homo sapiens,Emax,%,CHEMBL2206264,,2,"R,R",100.0,alphabetical,"R,S",100.0,1.0,0.0,None
+FAM_15ae8141fc,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL4576159,,2,R,10.0,alphabetical,S,10.0,1.0,0.0,None
+FAM_cb27793fec,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL5410817,,2,"R,R",68.0,alphabetical,"S,R",68.0,1.0,0.0,None
+FAM_3c4d83f923,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL3416063,,2,"R,S",56.0,alphabetical,"S,R",56.0,1.0,0.0,None
+FAM_3c4d83f923,5-hydroxytryptamine receptor 2C,CHEMBL225,Homo sapiens,Emax,%,CHEMBL3416063,,2,"R,S",87.0,alphabetical,"S,R",87.0,1.0,0.0,None
+FAM_6b4c7411b2,Peroxisome proliferator-activated receptor alpha,CHEMBL239,Homo sapiens,Emax,%,CHEMBL5289017,,2,R,6.3,alphabetical,S,6.3,1.0,0.0,None
+FAM_6b9fff6204,Cannabinoid receptor 2,CHEMBL253,Homo sapiens,Emax,%,CHEMBL1765161,,2,"R,R,R",98.0,alphabetical,"R,R,S",98.0,1.0,0.0,None
+FAM_6bba26aaf4,G-protein coupled bile acid receptor 1,CHEMBL5409,Homo sapiens,Emax,%,CHEMBL4873170,,2,"R,S,R,R,R,S,S,S,S,R,S",99.0,alphabetical,"S,S,R,R,R,S,S,S,S,R,S",99.0,1.0,0.0,None
+FAM_095ed57092,Sphingosine 1-phosphate receptor 1,CHEMBL4333,Homo sapiens,Emax,%,CHEMBL389033,,2,R,0.0,alphabetical,S,0.0,,,Undetermined
+FAM_1d3e9ca21e,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL520265,,2,"R,R",29.0,most_potent,"R,S",0.0,,,Undetermined
+FAM_273c8d0eee,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL195425,,2,S,59.5,most_potent,R,0.0,,,Undetermined
+FAM_2a38998cc4,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL518946,,2,"R,R",11.0,most_potent,"R,S",0.0,,,Undetermined
+FAM_32779c483a,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL520753,,2,"R,R",3.0,most_potent,"R,S",0.0,,,Undetermined
+FAM_383306eff0,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL494483,,2,"R,R",11.0,most_potent,"R,S",0.0,,,Undetermined
+FAM_49e2f1c442,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL519616,,2,"R,R",0.0,alphabetical,"R,S",0.0,,,Undetermined
+FAM_544688d681,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL365350,,2,S,55.0,most_potent,R,0.0,,,Undetermined
+FAM_60a2b3bd09,5-hydroxytryptamine receptor 2A,CHEMBL224,Homo sapiens,Emax,%,CHEMBL2022189,,2,"R,S",0.5,highest_count,"S,R",0.0,,,Undetermined
+FAM_65419f9067,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL192092,,2,S,58.0,most_potent,R,0.0,,,Undetermined
+FAM_6a035eeb67,Kappa-type opioid receptor,CHEMBL237,Homo sapiens,Emax,%,CHEMBL363324,HERKINORIN,2,"S,R,R,S,R,R,R",140.0,highest_count,"S,S,R,S,R,R,R",0.0,,,Undetermined
+FAM_6a035eeb67,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL363324,HERKINORIN,2,"S,R,R,S,R,R,R",115.0,highest_count,"S,S,R,S,R,R,R",0.0,,,Undetermined
+FAM_779f2563e0,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL208774,,2,R,0.0,alphabetical,S,0.0,,,Undetermined
+FAM_7e63d3cbfa,Neuronal acetylcholine receptor subunit alpha-7,CHEMBL4980,Rattus norvegicus,Emax,%,CHEMBL194082,,4,"S,S",20.0,most_potent,"R,R",0.0,,,Undetermined
+FAM_90906c061b,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL481337,,2,"R,R",0.0,alphabetical,"R,S",0.0,,,Undetermined
+FAM_9833d1e6fc,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL210978,,2,R,69.0,most_potent,S,0.0,,,Undetermined
+FAM_a5e2e499ca,Mu-type opioid receptor,CHEMBL233,Homo sapiens,Emax,%,CHEMBL445332,SALVINORIN A,2,"S,R,R,S,R,R,R",37.5,highest_count,"S,S,R,S,R,R,R",0.0,,,Undetermined
+FAM_aad239e2f3,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL211215,,2,S,91.0,most_potent,R,0.0,,,Undetermined
+FAM_ae3bda54d1,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL361526,,2,"R,R",57.0,most_potent,"R,S",0.0,,,Undetermined
+FAM_d2d2e6dd56,GDNF family receptor alpha-1,CHEMBL3833481,Homo sapiens,Emax,%,CHEMBL5598471,,2,"S,R",97.0,most_potent,"R,R",0.0,,,Undetermined
+FAM_d2d2e6dd56,GDNF family receptor alpha-2,CHEMBL6066244,Homo sapiens,Emax,%,CHEMBL5597536,,2,"R,R",46.0,most_potent,"S,R",0.0,,,Undetermined
+FAM_d2d2e6dd56,Proto-oncogene tyrosine-protein kinase receptor Ret,CHEMBL2041,Homo sapiens,Emax,%,CHEMBL5597536,,2,"R,R",65.0,most_potent,"S,R",0.0,,,Undetermined
+FAM_f3863d799e,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL481109,,2,"R,R",0.0,alphabetical,"R,S",0.0,,,Undetermined
+FAM_f702a8e5b1,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL481754,,2,"R,S",23.0,most_potent,"R,R",0.0,,,Undetermined
+FAM_f7ecb8491d,5-hydroxytryptamine receptor 1A,CHEMBL214,Homo sapiens,Emax,%,CHEMBL192020,,2,S,50.5,most_potent,R,0.0,,,Undetermined

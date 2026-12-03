@@ -73,7 +73,7 @@ app = modal.App("cs279-boltz-mechanistic")
     max_containers=1,
     volumes={"/data": volume},
 )
-def predict_run(case: dict, subdir: str = "") -> dict:
+def predict_run(case: dict, subdir: str = "", mirror_probe: bool = False) -> dict:
     """One manifest row: predict, capture the affinity head, verify, report.
 
     `subdir` namespaces this run's directory on the volume. It is a separate
@@ -87,7 +87,7 @@ def predict_run(case: dict, subdir: str = "") -> dict:
     import time
 
     from stereobench.boltz_io import parse_affinity
-    from stereobench.capture import verify_run
+    from stereobench.capture import summarize_mirror_probe, verify_run
     from stereobench.runner_io import run_root
 
     name = case["run_name"]
@@ -97,6 +97,11 @@ def predict_run(case: dict, subdir: str = "") -> dict:
         saved = json.loads(report_path.read_text())
         # A reused run must be the same run. Seeds and YAML both matter.
         if saved.get("case") == case:
+            if mirror_probe and "mirror_probe" not in saved:
+                raise ValueError(
+                    f"{name} already exists without mirror_probe data; pass --subdir "
+                    f"(e.g. --subdir mirror_probe) so it gets its own tree under {root.parent}"
+                )
             return saved
         raise ValueError(
             f"{name} already exists with a different case. Two manifests built "
@@ -113,6 +118,10 @@ def predict_run(case: dict, subdir: str = "") -> dict:
     cmd = [
         sys.executable, "-u", "-m", "stereobench.run_boltz",
         "--capture-dir", str(root / "capture"),
+    ]
+    if mirror_probe:
+        cmd.append("--mirror-probe")
+    cmd += [
         "predict", str(inp),
         "--out_dir", str(root),
         "--cache", CACHE,
@@ -163,6 +172,8 @@ def predict_run(case: dict, subdir: str = "") -> dict:
             affinity_pred_value=affinity.pred_value,
             elapsed_seconds=time.monotonic() - started,
         )
+        if mirror_probe:
+            report["mirror_probe"] = summarize_mirror_probe(root / "capture", name)
         report_path.write_text(json.dumps(report, indent=2) + "\n")
         return report
     finally:
@@ -178,6 +189,7 @@ def main(
     limit: int = 0,
     allow_msa_server: bool = False,
     subdir: str = "",
+    mirror_probe: bool = False,
 ):
     import csv
 
@@ -276,7 +288,7 @@ def main(
 
     if subdir:
         print(f"runs land under /data/runs/{subdir}/")
-    calls = [predict_run.spawn(case, subdir) for case in cases]
+    calls = [predict_run.spawn(case, subdir, mirror_probe) for case in cases]
     destination = Path(out)
     destination.parent.mkdir(parents=True, exist_ok=True)
 
@@ -290,6 +302,8 @@ def main(
         "stereo_initial",
         "elapsed_seconds",
     ]
+    if mirror_probe:
+        fields += ["delta_pic50_mirrored", "delta_pic50_far"]
     with destination.open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=fields)
         writer.writeheader()
@@ -297,20 +311,30 @@ def main(
             report = call.get()
             # Checkpoint 3 is the affinity stage: what the head was handed.
             checkpoint3 = report["affinity"]
-            writer.writerow(
-                {
-                    "run_name": case["run_name"],
-                    "pred_pic50": report["pic50"],
-                    "realized_stereo": checkpoint3["status"],
-                    "realized_smiles": checkpoint3["realized_smiles"],
-                    "stereo_parsed_input": report["parsed_input"]["status"],
-                    "stereo_reference_conformer": report["reference_conformer"]["status"],
-                    "stereo_initial": report["initial"]["status"],
-                    "elapsed_seconds": report.get("elapsed_seconds"),
-                }
-            )
+            out_row = {
+                "run_name": case["run_name"],
+                "pred_pic50": report["pic50"],
+                "realized_stereo": checkpoint3["status"],
+                "realized_smiles": checkpoint3["realized_smiles"],
+                "stereo_parsed_input": report["parsed_input"]["status"],
+                "stereo_reference_conformer": report["reference_conformer"]["status"],
+                "stereo_initial": report["initial"]["status"],
+                "elapsed_seconds": report.get("elapsed_seconds"),
+            }
+            if mirror_probe:
+                probe = report["mirror_probe"]
+                out_row["delta_pic50_mirrored"] = probe["delta_pic50_mirrored"]
+                out_row["delta_pic50_far"] = probe["delta_pic50_far"]
+            writer.writerow(out_row)
             fh.flush()
-            print(case["run_name"], checkpoint3["status"], report["pic50"])
+            if mirror_probe:
+                print(
+                    case["run_name"], checkpoint3["status"], report["pic50"],
+                    f"d_mir={out_row['delta_pic50_mirrored']:+.3f}",
+                    f"d_far={out_row['delta_pic50_far']:+.3f}",
+                )
+            else:
+                print(case["run_name"], checkpoint3["status"], report["pic50"])
 
     print(f"\nwrote {destination}")
     print(

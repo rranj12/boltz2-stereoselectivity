@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-26",
+  "verified_cases": 36,
+  "verified_affinity_captures": 72,
+  "local_rdkit_version": "2026.09.2",
+  "boltz_commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+  "remote_versions": {
+    "boltz": "2.2.1",
+    "numpy": "1.26.4",
+    "rdkit": "2024.9.6",
+    "torch": "2.5.1"
+  },
+  "checkpoint_sha256": {
+    "boltz2_aff.ckpt": "dcc5cd3722b1c9eaa34267e4ae32f55cbbf1963f4c19319381ccfa30fdd2ca9e",
+    "boltz2_conf.ckpt": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1"
+  },
+  "gpu_counts": {
+    "NVIDIA A100-SXM4-40GB": 35,
+    "NVIDIA A100 80GB PCIe": 1
+  },
+  "hardware_by_case": {
+    "pair0_distomer_seed11_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair0_distomer_seed11_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair0_distomer_seed29_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair0_distomer_seed29_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair0_distomer_seed47_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair0_distomer_seed47_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair0_eutomer_seed11_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair0_eutomer_seed11_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair0_eutomer_seed29_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair0_eutomer_seed29_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair0_eutomer_seed47_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair0_eutomer_seed47_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_distomer_seed11_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_distomer_seed11_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_distomer_seed29_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_distomer_seed29_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_distomer_seed47_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_distomer_seed47_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_eutomer_seed11_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_eutomer_seed11_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_eutomer_seed29_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_eutomer_seed29_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_eutomer_seed47_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair1_eutomer_seed47_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair2_distomer_seed11_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair2_distomer_seed11_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair2_distomer_seed29_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair2_distomer_seed29_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair2_distomer_seed47_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair2_distomer_seed47_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair2_eutomer_seed11_pot0": [
+      "NVIDIA A100 80GB PCIe"
+    ],
+    "pair2_eutomer_seed11_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair2_eutomer_seed29_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair2_eutomer_seed29_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair2_eutomer_seed47_pot0": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "pair2_eutomer_seed47_pot1": [
+      "NVIDIA A100-SXM4-40GB"
+    ]
+  },
+  "modal_apps": [
+    {
+      "id": "ap-nKwU85LRmi2gq4qK9swiVh",
+      "outcome": "First inference saved; aromatic export failure subsequently fixed and verification resumed."
+    },
+    {
+      "id": "ap-n6wMXBzKlt0CXSBRu8P2Nj",
+      "outcome": "Client disconnect after 24 cases."
+    },
+    {
+      "id": "ap-DxXhrPSjCJtXjz1BvxnQR5",
+      "outcome": "Stopped after one additional case; 25 saved."
+    },
+    {
+      "id": "ap-m6AC3tFtUbD1MS7SjJSMy4",
+      "outcome": "Durable queued batch completed all 36 cases; stopped with zero tasks."
+    }
+  ]
+}

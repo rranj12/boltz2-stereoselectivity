@@ -1,0 +1,2 @@
+run_name,pred_pic50,realized_stereo,realized_smiles,stereo_parsed_input,stereo_reference_conformer,stereo_initial,elapsed_seconds,delta_pic50_mirrored,delta_pic50_far
+CHEMBL4225519__CHEMBL4229268__CHEMBL4223__a_native__r0,5.972267389297485,correct,COc1cc(C(=O)N2CC[C@H](NC(=O)c3ccccc3OC(F)(F)F)c3c2cnn3C(C)C)cnc1OC,correct,correct,correct,132.312068403,-0.02166112135158062,0.04888015707860291

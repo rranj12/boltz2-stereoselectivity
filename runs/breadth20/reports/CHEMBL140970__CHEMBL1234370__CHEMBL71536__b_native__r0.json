@@ -1,0 +1,66 @@
+{
+  "parsed_input": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "COc1ccc(S(=O)(=O)N2CCCSC(C)(C)[C@H]2C(=O)NO)cc1"
+  },
+  "reference_conformer": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "COc1ccc(S(=O)(=O)N2CCCSC(C)(C)[C@H]2C(=O)NO)cc1"
+  },
+  "affinity": {
+    "status": "flipped",
+    "n_centres": 1,
+    "n_inverted": 1,
+    "n_changed_bonds": 0,
+    "realized_smiles": "COc1ccc(S(=O)(=O)N2CCCSC(C)(C)[C@@H]2C(=O)NO)cc1"
+  },
+  "initial": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "COc1ccc(S(=O)(=O)N2CCCSC(C)(C)[C@H]2C(=O)NO)cc1"
+  },
+  "affinity_ensemble_coordinate_match": true,
+  "boltz_commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+  "affinity_capture": "CHEMBL140970__CHEMBL1234370__CHEMBL71536__b_native__r0_affinity_call_0.npz",
+  "case": {
+    "run_name": "CHEMBL140970__CHEMBL1234370__CHEMBL71536__b_native__r0",
+    "boltz_seed": 1000,
+    "smiles": "COc1ccc(S(=O)(=O)N2CCCSC(C)(C)[C@H]2C(=O)NO)cc1",
+    "ligand_code": "",
+    "use_msa_server": false,
+    "yaml": "version: 1\nsequences:\n  - protein:\n      id: A\n      sequence: MHSFPPLLLLLFWGVVSHSFPATLETQEQDVDLVQKYLEKYYNLKNDGRQVEKRRNSGPVVEKLKQMQEFFGLKVTGKPDAETLKVMKQPRCGVPDVAQFVLTEGNPRWEQTHLTYRIENYTPDLPRADVDHAIEKAFQLWSNVTPLTFTKVSEGQADIMISFVRGDHRDNSPFDGPGGNLAHAFQPGPGIGGDAHFDEDERWTNNFREYNLHRVAAHELGHSLGLSHSTDIGALMYPSYTFSGDVQLAQDDIDGIQAIYGRSQNPVQPIGPQTPKACDSKLTFDAITTIRGEVMFFKDRFYMRTNPFYPEVELNFISVFWPQLPNGLEAAYEFADRDEVRFFKGNKYWAVQGQNVLHGYPKDIYSSFGFPRTVKHIDAALSEENTGKTYFFVANKYWRYDEYKRSMDPGYPKMIAHDFPGIGHKVDAVFMKDGFFYFFHGTRQYKFDPKTKRILTLQKANSWFNCRKN\n      msa: /data/msa/CHEMBL332.csv\n  - ligand:\n      id: B\n      smiles: 'COc1ccc(S(=O)(=O)N2CCCSC(C)(C)[C@H]2C(=O)NO)cc1'\nproperties:\n  - affinity:\n      binder: B\n"
+  },
+  "pic50": 6.806035041809082,
+  "affinity_pred_value": -0.806035041809082,
+  "elapsed_seconds": 108.87304722399995,
+  "mirror_probe": {
+    "delta_pic50_mirrored": -0.012477716929845215,
+    "delta_pic50_far": -0.08923202975196273,
+    "calls": [
+      {
+        "call": 0,
+        "pred_orig": -1.055371642112732,
+        "pred_mirrored": -1.0313551425933838,
+        "pred_far": -1.0013065338134766,
+        "delta_pic50_mirrored": -0.02486330640217066,
+        "delta_pic50_far": -0.055971410497519976
+      },
+      {
+        "call": 1,
+        "pred_orig": -0.5566984415054321,
+        "pred_mirrored": -0.5566094517707825,
+        "pred_far": -0.43837770819664,
+        "delta_pic50_mirrored": -9.212745751976968e-05,
+        "delta_pic50_far": -0.12249264900640548
+      }
+    ]
+  }
+}

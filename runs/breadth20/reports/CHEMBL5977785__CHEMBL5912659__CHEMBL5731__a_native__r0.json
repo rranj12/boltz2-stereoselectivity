@@ -1,0 +1,66 @@
+{
+  "parsed_input": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C=CC(=O)N1CCN(c2onc(-c3c(Cl)cccc3Cl)c2C(=O)n2ccc3c(/C=C/C(=O)O)cccc32)[C@@H](C)C1"
+  },
+  "reference_conformer": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C=CC(=O)N1CCN(c2onc(-c3c(Cl)cccc3Cl)c2C(=O)n2ccc3c(/C=C/C(=O)O)cccc32)[C@@H](C)C1"
+  },
+  "affinity": {
+    "status": "flipped",
+    "n_centres": 1,
+    "n_inverted": 1,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C=CC(=O)N1CCN(c2onc(-c3c(Cl)cccc3Cl)c2C(=O)n2ccc3c(/C=C/C(=O)O)cccc32)[C@H](C)C1"
+  },
+  "initial": {
+    "status": "flipped",
+    "n_centres": 1,
+    "n_inverted": 1,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C=CC(=O)N1CCN(c2onc(-c3c(Cl)cccc3Cl)c2C(=O)n2ccc3c(/C=C/C(=O)O)cccc32)[C@H](C)C1"
+  },
+  "affinity_ensemble_coordinate_match": true,
+  "boltz_commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+  "affinity_capture": "CHEMBL5977785__CHEMBL5912659__CHEMBL5731__a_native__r0_affinity_call_0.npz",
+  "case": {
+    "run_name": "CHEMBL5977785__CHEMBL5912659__CHEMBL5731__a_native__r0",
+    "boltz_seed": 1000,
+    "smiles": "C=CC(=O)N1CCN(c2onc(-c3c(Cl)cccc3Cl)c2C(=O)n2ccc3c(/C=C/C(=O)O)cccc32)[C@@H](C)C1",
+    "ligand_code": "",
+    "use_msa_server": false,
+    "yaml": "version: 1\nsequences:\n  - protein:\n      id: A\n      sequence: MSKKISGGSVVEMQGDEMTRIIWELIKEKLIFPYVELDLHSYDLGIENRDATNDQVTKDAAEAIKKHNVGVKCATITPDEKRVEEFKLKQMWKSPNGTIRNILGGTVFREAIICKNIPRLVSGWVKPIIIGRHAYGDQYRATDFVVPGPGKVEITYTPSDGTQKVTYLVHNFEEGGGVAMGMYNQDKSIEDFAHSSFQMALSKGWPLYLSTKNTILKKYDGRFKDIFQEIYDKQYKSQFEAQKIWYEHRLIDDMVAQAMKSEGGFIWACKNYDGDVQSDSVAQGYGSLGMMTSVLVCPDGKTVEAEAAHGTVTRHYRMYQKGQETSTNPIASIFAWTRGLAHRAKLDNNKELAFFANALEEVSIETIEAGFMTKDLAACIKGLPNVQRSDYLNTFEFMDKLGENLKIKLAQAKL\n      msa: /data/msa/CHEMBL2007625.csv\n  - ligand:\n      id: B\n      smiles: 'C=CC(=O)N1CCN(c2onc(-c3c(Cl)cccc3Cl)c2C(=O)n2ccc3c(/C=C/C(=O)O)cccc32)[C@@H](C)C1'\nproperties:\n  - affinity:\n      binder: B\n"
+  },
+  "pic50": 6.890863239765167,
+  "affinity_pred_value": -0.8908632397651672,
+  "elapsed_seconds": 104.37480337,
+  "mirror_probe": {
+    "delta_pic50_mirrored": 0.033034635475941904,
+    "delta_pic50_far": 0.008847552633781133,
+    "calls": [
+      {
+        "call": 0,
+        "pred_orig": -0.18539857864379883,
+        "pred_mirrored": -0.2527041435241699,
+        "pred_far": -0.2507232129573822,
+        "delta_pic50_mirrored": 0.06967871736860276,
+        "delta_pic50_far": 0.06762794041820705
+      },
+      {
+        "call": 1,
+        "pred_orig": -1.5963279008865356,
+        "pred_mirrored": -1.592841386795044,
+        "pred_far": -1.548095703125,
+        "delta_pic50_mirrored": -0.00360944641671896,
+        "delta_pic50_far": -0.04993283515064478
+      }
+    ]
+  }
+}

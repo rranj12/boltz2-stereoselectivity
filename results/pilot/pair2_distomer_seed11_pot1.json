@@ -1,0 +1,87 @@
+{
+  "parsed_input": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "CO[C@H]1CCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1"
+  },
+  "reference_conformer": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "CO[C@H]1CCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1"
+  },
+  "affinity": {
+    "status": "flipped",
+    "n_centres": 1,
+    "n_inverted": 1,
+    "n_changed_bonds": 0,
+    "realized_smiles": "CO[C@@H]1CCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1"
+  },
+  "initial": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "CO[C@H]1CCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1"
+  },
+  "affinity_ensemble_coordinate_match": true,
+  "boltz_commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+  "affinity_capture": "pair2_distomer_seed11_pot1_affinity_call_0.npz",
+  "case": {
+    "name": "pair2_distomer_seed11_pot1",
+    "pair_id": "FAM_0fc59e0d5e:CHEMBL4688201",
+    "member": "distomer",
+    "seed": 11,
+    "steering": true,
+    "smiles": "CO[C@H]1CCN(c2nc(NCC(=O)O)c(C(=O)Nc3ccc4ccccc4c3)s2)C1",
+    "experimental_pact": 4.54,
+    "sequence": "MADEEKLPPGWEKRMSRSSGRVYYFNHITNASQWERPSGNSSSGGKNGQGEPARVRCSHLLVKHSQSRRPSSWRQEKITRTKEEALELINGYIQKIKSGEEDFESLASQFSDCSSAKARGDLGAFSRGQMQKPFEDASFALRTGEMSGPVFTDSGIHIILRTE",
+    "msa_mode": "single_sequence"
+  },
+  "pic50": 5.114109039306641,
+  "affinity_pred_value": 0.8858909606933594,
+  "elapsed_seconds": 109.21759240899999,
+  "command": [
+    "/usr/local/bin/python",
+    "-u",
+    "-m",
+    "stereobench.run_boltz",
+    "--capture-dir",
+    "/data/runs/pair2_distomer_seed11_pot1/capture",
+    "predict",
+    "/data/runs/pair2_distomer_seed11_pot1/pair2_distomer_seed11_pot1.yaml",
+    "--out_dir",
+    "/data/runs/pair2_distomer_seed11_pot1",
+    "--cache",
+    "/data/weights",
+    "--seed",
+    "11",
+    "--diffusion_samples",
+    "1",
+    "--diffusion_samples_affinity",
+    "3",
+    "--max_parallel_samples",
+    "1",
+    "--num_workers",
+    "0",
+    "--preprocessing-threads",
+    "1",
+    "--no_kernels",
+    "--override",
+    "--use_potentials"
+  ],
+  "reused_inference": false,
+  "versions": {
+    "boltz": "2.2.1",
+    "torch": "2.5.1",
+    "rdkit": "2024.9.6",
+    "numpy": "1.26.4"
+  },
+  "checkpoint_sha256": {
+    "boltz2_aff.ckpt": "dcc5cd3722b1c9eaa34267e4ae32f55cbbf1963f4c19319381ccfa30fdd2ca9e",
+    "boltz2_conf.ckpt": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1"
+  }
+}

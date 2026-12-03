@@ -1,0 +1,122 @@
+{
+  "geometry": [
+    {
+      "id": "a_r0_cp2",
+      "requested": "S",
+      "realized": "S",
+      "verdict": "correct",
+      "centre_atom": "C48",
+      "signed_triple_product_A3": -2.531065214818626,
+      "protein_atoms": 3694,
+      "closest_protein_contact_A": 2.311028125224213,
+      "overlaps_gt_0_4_A": 3,
+      "overlaps_gt_0_8_A": 1,
+      "contacts_lt_2_A": 0,
+      "max_bond_deviation_A": 0.049254858498050336,
+      "max_angle_deviation_deg": 10.413924238380346,
+      "bonds_gt_0_15_A": 0,
+      "angles_gt_20_deg": 0
+    },
+    {
+      "id": "a_r0_cp3",
+      "requested": "S",
+      "realized": "R",
+      "verdict": "flipped",
+      "centre_atom": "C48",
+      "signed_triple_product_A3": 2.597881656259439,
+      "protein_atoms": 1616,
+      "closest_protein_contact_A": 2.7420774180905116,
+      "overlaps_gt_0_4_A": 0,
+      "overlaps_gt_0_8_A": 0,
+      "contacts_lt_2_A": 0,
+      "max_bond_deviation_A": 0.0822372756853671,
+      "max_angle_deviation_deg": 10.910611963514796,
+      "bonds_gt_0_15_A": 0,
+      "angles_gt_20_deg": 0
+    },
+    {
+      "id": "b_r0_cp2",
+      "requested": "R",
+      "realized": "S",
+      "verdict": "flipped",
+      "centre_atom": "C48",
+      "signed_triple_product_A3": -2.529760132758234,
+      "protein_atoms": 3694,
+      "closest_protein_contact_A": 2.3119744392541794,
+      "overlaps_gt_0_4_A": 3,
+      "overlaps_gt_0_8_A": 1,
+      "contacts_lt_2_A": 0,
+      "max_bond_deviation_A": 0.046456135372234586,
+      "max_angle_deviation_deg": 10.621395732375433,
+      "bonds_gt_0_15_A": 0,
+      "angles_gt_20_deg": 0
+    },
+    {
+      "id": "b_r0_cp3",
+      "requested": "R",
+      "realized": "R",
+      "verdict": "correct",
+      "centre_atom": "C48",
+      "signed_triple_product_A3": 2.6219534557067856,
+      "protein_atoms": 1616,
+      "closest_protein_contact_A": 2.752192675184503,
+      "overlaps_gt_0_4_A": 0,
+      "overlaps_gt_0_8_A": 0,
+      "contacts_lt_2_A": 0,
+      "max_bond_deviation_A": 0.08560335638292749,
+      "max_angle_deviation_deg": 10.959502376340623,
+      "bonds_gt_0_15_A": 0,
+      "angles_gt_20_deg": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "mobile": "b_r0_cp2",
+      "target": "a_r0_cp2",
+      "same_stereoisomer": true,
+      "ligand_fit_rmsd_A": 0.008295961190642959,
+      "common_CA_rmsd_A": 0.012276608362971812,
+      "common_CA_n": 461,
+      "common_ligand_rmsd_A": 0.013441034670009561,
+      "pocket_CA_rmsd_A": 0.003075973421264502,
+      "pocket_CA_n": 42,
+      "pocket_ligand_rmsd_A": 0.014087263409970702
+    },
+    {
+      "mobile": "b_r0_cp3",
+      "target": "a_r0_cp3",
+      "same_stereoisomer": true,
+      "ligand_fit_rmsd_A": 0.006339290682579078,
+      "common_CA_rmsd_A": 0.007958466618283085,
+      "common_CA_n": 200,
+      "common_ligand_rmsd_A": 0.009539921434985877,
+      "pocket_CA_rmsd_A": 0.003485514828259827,
+      "pocket_CA_n": 34,
+      "pocket_ligand_rmsd_A": 0.01009205163746124
+    },
+    {
+      "mobile": "a_r0_cp3",
+      "target": "a_r0_cp2",
+      "same_stereoisomer": false,
+      "ligand_fit_rmsd_A": 2.2040758683628994,
+      "common_CA_rmsd_A": 1.3068875594089637,
+      "common_CA_n": 200,
+      "common_ligand_rmsd_A": 9.257568148275368,
+      "pocket_CA_rmsd_A": 0.2814788277184554,
+      "pocket_CA_n": 42,
+      "pocket_ligand_rmsd_A": 9.269305763452685
+    },
+    {
+      "mobile": "b_r0_cp3",
+      "target": "b_r0_cp2",
+      "same_stereoisomer": false,
+      "ligand_fit_rmsd_A": 2.2018837638323263,
+      "common_CA_rmsd_A": 1.3062221261714444,
+      "common_CA_n": 200,
+      "common_ligand_rmsd_A": 9.257203939728491,
+      "pocket_CA_rmsd_A": 0.28173487811481224,
+      "pocket_CA_n": 42,
+      "pocket_ligand_rmsd_A": 9.268918544409752
+    }
+  ]
+}

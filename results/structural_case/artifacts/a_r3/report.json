@@ -1,0 +1,44 @@
+{
+  "parsed_input": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C[C@@H](C(=O)Nc1ccc(-c2ccsc2)cc1)n1cnc2c1c(=O)n(C)c(=O)n2C"
+  },
+  "reference_conformer": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C[C@@H](C(=O)Nc1ccc(-c2ccsc2)cc1)n1cnc2c1c(=O)n(C)c(=O)n2C"
+  },
+  "affinity": {
+    "status": "flipped",
+    "n_centres": 1,
+    "n_inverted": 1,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C[C@H](C(=O)Nc1ccc(-c2ccsc2)cc1)n1cnc2c1c(=O)n(C)c(=O)n2C"
+  },
+  "initial": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "C[C@@H](C(=O)Nc1ccc(-c2ccsc2)cc1)n1cnc2c1c(=O)n(C)c(=O)n2C"
+  },
+  "affinity_ensemble_coordinate_match": true,
+  "boltz_commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+  "affinity_capture": "CHEMBL3633801__CHEMBL3633803__CHEMBL3635__a_native__r3_affinity_call_0.npz",
+  "case": {
+    "run_name": "CHEMBL3633801__CHEMBL3633803__CHEMBL3635__a_native__r3",
+    "boltz_seed": 1003,
+    "smiles": "C[C@@H](C(=O)Nc1ccc(-c2ccsc2)cc1)n1cnc2c1c(=O)n(C)c(=O)n2C",
+    "ligand_code": "",
+    "use_msa_server": false,
+    "yaml": "version: 1\nsequences:\n  - protein:\n      id: A\n      sequence: MATFSRQEFFQQLLQGCLLPTAQQGLDQIWLLLAICLACRLLWRLGLPSYLKHASTVAGGFFSLYHFFQLHMVWVVLLSLLCYLVLFLCRHSSHRGVFLSVTILIYLLMGEMHMVDTVTWHKMRGAQMIVAMKAVSLGFDLDRGEVGTVPSPVEFMGYLYFVGTIVFGPWISFHSYLQAVQGRPLSCRWLQKVARSLALALLCLVLSTCVGPYLFPYFIPLNGDRLLRNKKRKARGTMVRWLRAYESAVSFHFSNYFVGFLSEATATLAGAGFTEEKDHLEWDLTVSKPLNVELPRSMVEVVTSWNLPMSYWLNNYVFKNALRLGTFSAVLVTYAASALLHGFSFHLAAVLLSLAFITYVEHVLRKRLARILSACVLSKRCPPDCSHQHRLGLGVRALNLLFGALAIFHLAYLGSLFDVDVDDTTEEQGYGMAYTVHKWSELSWASHWVTFGCWIFYRLIG\n      msa: /data/msa/CHEMBL1255163.csv\n  - ligand:\n      id: B\n      smiles: 'C[C@@H](C(=O)Nc1ccc(-c2ccsc2)cc1)n1cnc2c1c(=O)n(C)c(=O)n2C'\nproperties:\n  - affinity:\n      binder: B\n"
+  },
+  "pic50": 6.9763723611831665,
+  "affinity_pred_value": -0.9763723611831665,
+  "elapsed_seconds": 108.94580227100005
+}

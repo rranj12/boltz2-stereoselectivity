@@ -1,0 +1,66 @@
+{
+  "parsed_input": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "CNc1nc(Nc2ccc(-n3cnc(C)n3)c(OC)c2)nc2c1CC[C@H]2c1ccc(F)cc1"
+  },
+  "reference_conformer": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "CNc1nc(Nc2ccc(-n3cnc(C)n3)c(OC)c2)nc2c1CC[C@H]2c1ccc(F)cc1"
+  },
+  "affinity": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "CNc1nc(Nc2ccc(-n3cnc(C)n3)c(OC)c2)nc2c1CC[C@H]2c1ccc(F)cc1"
+  },
+  "initial": {
+    "status": "correct",
+    "n_centres": 1,
+    "n_inverted": 0,
+    "n_changed_bonds": 0,
+    "realized_smiles": "CNc1nc(Nc2ccc(-n3cnc(C)n3)c(OC)c2)nc2c1CC[C@H]2c1ccc(F)cc1"
+  },
+  "affinity_ensemble_coordinate_match": true,
+  "boltz_commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+  "affinity_capture": "CHEMBL4793756__CHEMBL4209316__CHEMBL4701__b_native__r1_affinity_call_0.npz",
+  "case": {
+    "run_name": "CHEMBL4793756__CHEMBL4209316__CHEMBL4701__b_native__r1",
+    "boltz_seed": 1001,
+    "smiles": "CNc1nc(Nc2ccc(-n3cnc(C)n3)c(OC)c2)nc2c1CC[C@H]2c1ccc(F)cc1",
+    "ligand_code": "",
+    "use_msa_server": false,
+    "yaml": "version: 1\nsequences:\n  - protein:\n      id: A\n      sequence: MALIPDLAMETWLLLAVSLVLLYLYGTHSHGLFKKLGIPGPTPLPFLGNILSYHKGFCMFDMECHKKYGKVWGFYDGQQPVLAITDPDMIKTVLVKECYSVFTNRRPFGPVGFMKSAISIAEDEEWKRLRSLLSPTFTSGKLKEMVPIIAQYGDVLVRNLRREAETGKPVTLKDVFGAYSMDVITSTSFGVNIDSLNNPQDPFVENTKKLLRFDFLDPFFLSITVFPFLIPILEVLNICVFPREVTNFLRKSVKRMKESRLEDTQKHRVDFLQLMIDSQNSKETESHKALSDLELVAQSIIFIFAGYETTSSVLSFIMYELATHPDVQQKLQEEIDAVLPNKAPPTYDTVLQMEYLDMVVNETLRLFPIAMRLERVCKKDVEINGMFIPKGVVVMIPSYALHRDPKYWTEPEKFLPERFSKKNKDNIDPYIYTPFGSGPRNCIGMRFALMNMKLALIRVLQNFSFKPCKETQIPLKLSLGGLLQPEKPVVLKVESRDGTVSGA\n      msa: /data/msa/CHEMBL340.csv\n  - ligand:\n      id: B\n      smiles: 'CNc1nc(Nc2ccc(-n3cnc(C)n3)c(OC)c2)nc2c1CC[C@H]2c1ccc(F)cc1'\nproperties:\n  - affinity:\n      binder: B\n"
+  },
+  "pic50": 5.605666875839233,
+  "affinity_pred_value": 0.3943331241607666,
+  "elapsed_seconds": 120.52865511599998,
+  "mirror_probe": {
+    "delta_pic50_mirrored": 0.04720822768642936,
+    "delta_pic50_far": 0.03987057342772086,
+    "calls": [
+      {
+        "call": 0,
+        "pred_orig": 0.8231692910194397,
+        "pred_mirrored": 0.7741066217422485,
+        "pred_far": 0.8308278918266296,
+        "delta_pic50_mirrored": 0.05079258857704998,
+        "delta_pic50_far": -0.007928638323318958
+      },
+      {
+        "call": 1,
+        "pred_orig": -0.034503024071455,
+        "pred_mirrored": -0.07664112746715546,
+        "pred_far": -0.11918690800666809,
+        "delta_pic50_mirrored": 0.04362386679580875,
+        "delta_pic50_far": 0.08766978517876067
+      }
+    ]
+  }
+}

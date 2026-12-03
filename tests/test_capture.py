@@ -219,3 +219,78 @@ def test_hook_captures_actual_head_inputs_and_full_verification(tmp_path, smiles
     np.savez(capture / "test_affinity_call_1.npz", coords=ref)
     with pytest.raises(ValueError, match="different coordinates"):
         verify_run(result, capture, "test", smiles)
+
+
+def test_mirror_probe_reflects_and_shifts_only_ligand_and_summarizes(tmp_path):
+    from stereobench.capture import summarize_mirror_probe
+
+    mol = reference(SMILES)
+    names = [a.GetProp("name") for a in mol.GetAtoms()]
+    xyz = mol.GetConformer().GetPositions()
+    protein_xyz = np.array([[10.0, -5.0, 3.0]])
+    pad_xyz = np.array([[0.0, 0.0, 0.0]])
+    all_names = ["CA"] + names + [""]
+    coords = np.vstack((protein_xyz, xyz, pad_xyz))
+    n = len(all_names)
+    chars = np.array([[ord(c) - 32 for c in name.ljust(4)] for name in all_names])
+    feats = {
+        "record": [SimpleNamespace(id="probe")],
+        "atom_to_token": Tensor(np.eye(n)[None]),
+        "atom_pad_mask": Tensor([[1] * (n - 1) + [0]]),
+        "affinity_token_mask": Tensor([[0] + [1] * (n - 2) + [0]]),
+        "ref_atom_name_chars": Tensor(np.eye(64)[chars][None]),
+        "ref_pos": Tensor(coords[None]),
+        "asym_id": Tensor([[0] + [1] * (n - 2) + [0]]),
+        "residue_index": Tensor(np.zeros((1, n))),
+    }
+    x_pred = Tensor(coords[None, None])
+
+    seen_coords = []
+    # Return distinct raw affinity_pred_value (lower = stronger) per call.
+    # Raw orig-minus-other deltas: mirrored = [-0.5, -0.8], far = [-2.0, -2.0].
+    scores = iter([-1.0, -0.5, 1.0, -1.2, -0.4, 0.8])
+
+    def head(self, **kwargs):
+        seen_coords.append(kwargs["x_pred"].detach().cpu().numpy()[0, 0].copy())
+        return {"affinity_pred_value": Tensor([next(scores)])}
+
+    capture = tmp_path / "capture"
+    wrapped = capture_forward(head, capture, mirror_probe=True)
+    out0 = wrapped(None, x_pred=x_pred, feats=feats)
+    out1 = wrapped(None, x_pred=x_pred, feats=feats)
+
+    # Original outputs and input tensor must be completely untouched.
+    assert float(out0["affinity_pred_value"].numpy()[0]) == -1.0
+    assert float(out1["affinity_pred_value"].numpy()[0]) == -1.2
+    np.testing.assert_array_equal(x_pred.numpy()[0, 0], coords)
+
+    # 2 ensemble calls x 3 evaluations (orig, mirrored, far) = 6 invocations.
+    assert len(seen_coords) == 6
+    orig_c, mir_c, far_c = seen_coords[0], seen_coords[1], seen_coords[2]
+
+    # Protein and padded atoms are frozen across all perturbations.
+    np.testing.assert_allclose(mir_c[0], protein_xyz[0])
+    np.testing.assert_allclose(mir_c[-1], pad_xyz[0])
+    np.testing.assert_allclose(far_c[0], protein_xyz[0])
+    np.testing.assert_allclose(far_c[-1], pad_xyz[0])
+
+    # Mirrored ligand preserves all internal distances and centroid, and inverts handedness.
+    lig_orig, lig_mir, lig_far = orig_c[1:-1], mir_c[1:-1], far_c[1:-1]
+    np.testing.assert_allclose(lig_orig.mean(axis=0), lig_mir.mean(axis=0), atol=1e-6)
+    d_orig = np.linalg.norm(lig_orig[:, None, :] - lig_orig[None, :, :], axis=-1)
+    d_mir = np.linalg.norm(lig_mir[:, None, :] - lig_mir[None, :, :], axis=-1)
+    np.testing.assert_allclose(d_orig, d_mir, atol=1e-6)
+    assert stereo.compare(mol, ligand_from_named_coords(mol, names, lig_mir)).status == "flipped"
+
+    # Far control shifts ligand +20 A along x only.
+    np.testing.assert_allclose(lig_far[:, 0], lig_orig[:, 0] + 20.0, atol=1e-6)
+    np.testing.assert_allclose(lig_far[:, 1:], lig_orig[:, 1:], atol=1e-6)
+
+    summary = summarize_mirror_probe(capture, "probe")
+    # Match the difference of calibrated ensemble pIC50 values. MW/bias cancel,
+    # but the pinned Boltz model coefficient must still scale both deltas.
+    assert summary["delta_pic50_mirrored"] == pytest.approx(-0.672918597)
+    assert summary["delta_pic50_far"] == pytest.approx(-2.07051876)
+    assert len(summary["calls"]) == 2
+    assert summary["calls"][0]["delta_pic50_mirrored"] == pytest.approx(-0.51762969)
+    assert summary["calls"][0]["pred_orig"] == -1.0
