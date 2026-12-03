@@ -1,0 +1,1068 @@
+[
+  {
+    "xlim": [
+      -0.15000000000000002,
+      3.15
+    ],
+    "ylim": [
+      0.0,
+      112.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "aspect": "auto",
+    "adjustable": "box",
+    "axis_on": true,
+    "structure": {
+      "geometry": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "width_ratios": [
+        1.35,
+        1.0
+      ],
+      "height_ratios": [
+        1
+      ]
+    },
+    "ticks": {
+      "x_major": {
+        "locations": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "labels": [
+          "Parsed\nInput",
+          "Ref.\nConformer",
+          "Pass 1 CIF\n(Ckpt 2)",
+          "Affinity Head\n(Ckpt 3)"
+        ]
+      },
+      "x_minor": {
+        "locations": [],
+        "labels": []
+      },
+      "y_major": {
+        "locations": [
+          0.0,
+          20.0,
+          40.0,
+          60.0,
+          80.0,
+          100.0,
+          120.0
+        ],
+        "labels": [
+          "0",
+          "20",
+          "40",
+          "60",
+          "80",
+          "100",
+          "120"
+        ]
+      },
+      "y_minor": {
+        "locations": [],
+        "labels": []
+      }
+    },
+    "lines": [
+      {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          100.0,
+          100.0,
+          100.0,
+          44.44444444444444
+        ],
+        "color": [
+          0.35294117647058826,
+          0.6196078431372549,
+          0.6666666666666666,
+          1.0
+        ],
+        "alpha": null,
+        "linestyle": "-",
+        "linewidth": 2.2,
+        "marker": "o",
+        "markersize": 6.5,
+        "markerfacecolor": [
+          0.35294117647058826,
+          0.6196078431372549,
+          0.6666666666666666,
+          1.0
+        ],
+        "markeredgecolor": [
+          0.35294117647058826,
+          0.6196078431372549,
+          0.6666666666666666,
+          1.0
+        ],
+        "markeredgewidth": 1.0,
+        "drawstyle": "default",
+        "label": "PIN1 pilot \u2014 steering ON (n=18)",
+        "transform": "data",
+        "visible": true,
+        "zorder": 2
+      },
+      {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          100.0,
+          100.0,
+          50.0,
+          50.0
+        ],
+        "color": [
+          0.7725490196078432,
+          0.8666666666666667,
+          0.9137254901960784,
+          1.0
+        ],
+        "alpha": null,
+        "linestyle": "--",
+        "linewidth": 1.8,
+        "marker": "s",
+        "markersize": 5.5,
+        "markerfacecolor": [
+          0.7725490196078432,
+          0.8666666666666667,
+          0.9137254901960784,
+          1.0
+        ],
+        "markeredgecolor": [
+          0.7725490196078432,
+          0.8666666666666667,
+          0.9137254901960784,
+          1.0
+        ],
+        "markeredgewidth": 1.0,
+        "drawstyle": "default",
+        "label": "PIN1 pilot \u2014 steering OFF (n=18)",
+        "transform": "data",
+        "visible": true,
+        "zorder": 2
+      },
+      {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          100.0,
+          100.0,
+          48.75,
+          46.25
+        ],
+        "color": [
+          0.09411764705882353,
+          0.23921568627450981,
+          0.35294117647058826,
+          1.0
+        ],
+        "alpha": null,
+        "linestyle": "-",
+        "linewidth": 2.4,
+        "marker": "D",
+        "markersize": 6.5,
+        "markerfacecolor": [
+          0.09411764705882353,
+          0.23921568627450981,
+          0.35294117647058826,
+          1.0
+        ],
+        "markeredgecolor": [
+          0.09411764705882353,
+          0.23921568627450981,
+          0.35294117647058826,
+          1.0
+        ],
+        "markeredgewidth": 1.0,
+        "drawstyle": "default",
+        "label": "Breadth20 \u2014 steering OFF (n=80)",
+        "transform": "data",
+        "visible": true,
+        "zorder": 2
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          50.0,
+          50.0
+        ],
+        "color": [
+          0.49411764705882355,
+          0.5372549019607843,
+          0.5764705882352941,
+          1.0
+        ],
+        "alpha": null,
+        "linestyle": ":",
+        "linewidth": 1.1,
+        "marker": "None",
+        "markersize": 6.0,
+        "markerfacecolor": [
+          0.49411764705882355,
+          0.5372549019607843,
+          0.5764705882352941,
+          1.0
+        ],
+        "markeredgecolor": [
+          0.49411764705882355,
+          0.5372549019607843,
+          0.5764705882352941,
+          1.0
+        ],
+        "markeredgewidth": 1.0,
+        "drawstyle": "default",
+        "label": "_child3",
+        "transform": "BlendedGenericTransform",
+        "visible": true,
+        "zorder": 0
+      }
+    ],
+    "collections": [],
+    "patches": [],
+    "texts": [
+      {
+        "text": "A. Chirality Preservation by Inference Stage",
+        "position": "panel title layout",
+        "transform": "CompositeGenericTransform",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "bold",
+        "style": "normal",
+        "rotation": 0.0,
+        "ha": "title layout",
+        "va": "baseline",
+        "visible": true
+      },
+      {
+        "text": "",
+        "position": {
+          "along_axis": 0.5
+        },
+        "transform": "BlendedAffine2D",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "normal",
+        "style": "normal",
+        "rotation": 0.0,
+        "ha": "center",
+        "va": "top",
+        "visible": true
+      },
+      {
+        "text": "Requested Chirality Preserved (%)",
+        "position": {
+          "along_axis": 0.5
+        },
+        "transform": "BlendedAffine2D",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "normal",
+        "style": "normal",
+        "rotation": 90.0,
+        "ha": "center",
+        "va": "bottom",
+        "visible": true
+      },
+      {
+        "text": "50% (coin flip)",
+        "position": [
+          0.05,
+          52.2
+        ],
+        "transform": "data",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "normal",
+        "style": "italic",
+        "rotation": 0.0,
+        "ha": "left",
+        "va": "baseline",
+        "visible": true
+      },
+      {
+        "text": "Steering rescues Pass 1 (100%)\nbut is hard-disabled in Pass 2 (44%)",
+        "position": [
+          0.75,
+          24
+        ],
+        "transform": "data",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "normal",
+        "style": "normal",
+        "rotation": 0.0,
+        "ha": "left",
+        "va": "baseline",
+        "visible": true,
+        "xy": [
+          3,
+          44.44444444444444
+        ],
+        "xycoords": "data",
+        "textcoords": "data",
+        "arrowprops": {
+          "arrowstyle": "->",
+          "color": "#009E73",
+          "lw": 1.2,
+          "connectionstyle": "arc3,rad=0.18"
+        }
+      },
+      {
+        "text": "Breadth20: 53.8% flipped\n(46.2% preserved at Ckpt 3)",
+        "position": [
+          1.55,
+          72
+        ],
+        "transform": "data",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "normal",
+        "style": "normal",
+        "rotation": 0.0,
+        "ha": "left",
+        "va": "baseline",
+        "visible": true,
+        "xy": [
+          3,
+          46.25
+        ],
+        "xycoords": "data",
+        "textcoords": "data",
+        "arrowprops": {
+          "arrowstyle": "->",
+          "color": "#0072B2",
+          "lw": 1.2,
+          "connectionstyle": "arc3,rad=-0.15"
+        }
+      }
+    ],
+    "legend": {
+      "labels": [
+        "PIN1 pilot \u2014 steering ON (n=18)",
+        "PIN1 pilot \u2014 steering OFF (n=18)",
+        "Breadth20 \u2014 steering OFF (n=80)"
+      ],
+      "source_labels": [
+        "PIN1 pilot \u2014 steering ON (n=18)",
+        "PIN1 pilot \u2014 steering OFF (n=18)",
+        "Breadth20 \u2014 steering OFF (n=80)"
+      ],
+      "source_handle_types": [
+        "Line2D",
+        "Line2D",
+        "Line2D"
+      ]
+    },
+    "containers": []
+  },
+  {
+    "xlim": [
+      0.0,
+      105.0
+    ],
+    "ylim": [
+      -0.336,
+      1.336
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "aspect": "auto",
+    "adjustable": "box",
+    "axis_on": true,
+    "structure": {
+      "geometry": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "width_ratios": [
+        1.35,
+        1.0
+      ],
+      "height_ratios": [
+        1
+      ]
+    },
+    "ticks": {
+      "x_major": {
+        "locations": [
+          0.0,
+          20.0,
+          40.0,
+          60.0,
+          80.0,
+          100.0,
+          120.0
+        ],
+        "labels": [
+          "0",
+          "20",
+          "40",
+          "60",
+          "80",
+          "100",
+          "120"
+        ]
+      },
+      "x_minor": {
+        "locations": [],
+        "labels": []
+      },
+      "y_major": {
+        "locations": [
+          0,
+          1
+        ],
+        "labels": [
+          "5-Target Native\n(n = 30 pairs)",
+          "Breadth20 Native\n(n = 40 pairs)"
+        ]
+      },
+      "y_minor": {
+        "locations": [],
+        "labels": []
+      }
+    },
+    "lines": [],
+    "collections": [],
+    "patches": [
+      {
+        "type": "Rectangle",
+        "facecolor": [
+          0.3254901960784314,
+          0.4980392156862745,
+          0.6235294117647059,
+          1.0
+        ],
+        "edgecolor": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": null,
+        "hatch": null,
+        "visible": true,
+        "zorder": 1,
+        "path": {
+          "vertices": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "codes": [
+            1,
+            2,
+            2,
+            2,
+            79
+          ]
+        },
+        "local_transform": [
+          [
+            90.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.52,
+            -0.26
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "linewidth": 1.0
+      },
+      {
+        "type": "Rectangle",
+        "facecolor": [
+          0.3254901960784314,
+          0.4980392156862745,
+          0.6235294117647059,
+          1.0
+        ],
+        "edgecolor": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": null,
+        "hatch": null,
+        "visible": true,
+        "zorder": 1,
+        "path": {
+          "vertices": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "codes": [
+            1,
+            2,
+            2,
+            2,
+            79
+          ]
+        },
+        "local_transform": [
+          [
+            92.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.52,
+            0.74
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "linewidth": 1.0
+      },
+      {
+        "type": "Rectangle",
+        "facecolor": [
+          0.7725490196078432,
+          0.8666666666666667,
+          0.9137254901960784,
+          1.0
+        ],
+        "edgecolor": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": null,
+        "hatch": null,
+        "visible": true,
+        "zorder": 1,
+        "path": {
+          "vertices": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "codes": [
+            1,
+            2,
+            2,
+            2,
+            79
+          ]
+        },
+        "local_transform": [
+          [
+            10.0,
+            0.0,
+            90.0
+          ],
+          [
+            0.0,
+            0.52,
+            -0.26
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "linewidth": 1.0
+      },
+      {
+        "type": "Rectangle",
+        "facecolor": [
+          0.7725490196078432,
+          0.8666666666666667,
+          0.9137254901960784,
+          1.0
+        ],
+        "edgecolor": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": null,
+        "hatch": null,
+        "visible": true,
+        "zorder": 1,
+        "path": {
+          "vertices": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "codes": [
+            1,
+            2,
+            2,
+            2,
+            79
+          ]
+        },
+        "local_transform": [
+          [
+            7.5,
+            0.0,
+            92.5
+          ],
+          [
+            0.0,
+            0.52,
+            0.74
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "linewidth": 1.0
+      },
+      {
+        "type": "Rectangle",
+        "facecolor": [
+          0.35294117647058826,
+          0.6196078431372549,
+          0.6666666666666666,
+          1.0
+        ],
+        "edgecolor": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": null,
+        "hatch": null,
+        "visible": true,
+        "zorder": 1,
+        "path": {
+          "vertices": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "codes": [
+            1,
+            2,
+            2,
+            2,
+            79
+          ]
+        },
+        "local_transform": [
+          [
+            0.0,
+            0.0,
+            100.0
+          ],
+          [
+            0.0,
+            0.52,
+            -0.26
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "linewidth": 1.0
+      },
+      {
+        "type": "Rectangle",
+        "facecolor": [
+          0.35294117647058826,
+          0.6196078431372549,
+          0.6666666666666666,
+          1.0
+        ],
+        "edgecolor": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": null,
+        "hatch": null,
+        "visible": true,
+        "zorder": 1,
+        "path": {
+          "vertices": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "codes": [
+            1,
+            2,
+            2,
+            2,
+            79
+          ]
+        },
+        "local_transform": [
+          [
+            0.0,
+            0.0,
+            100.0
+          ],
+          [
+            0.0,
+            0.52,
+            0.74
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "linewidth": 1.0
+      }
+    ],
+    "texts": [
+      {
+        "text": "B. Paired-Seed Stereochemical Outcomes",
+        "position": "panel title layout",
+        "transform": "CompositeGenericTransform",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "bold",
+        "style": "normal",
+        "rotation": 0.0,
+        "ha": "title layout",
+        "va": "baseline",
+        "visible": true
+      },
+      {
+        "text": "Percentage of Paired-Seed Comparisons (%)",
+        "position": {
+          "along_axis": 0.5
+        },
+        "transform": "BlendedAffine2D",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "normal",
+        "style": "normal",
+        "rotation": 0.0,
+        "ha": "center",
+        "va": "top",
+        "visible": true
+      },
+      {
+        "text": "",
+        "position": {
+          "along_axis": 0.5
+        },
+        "transform": "BlendedAffine2D",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "normal",
+        "style": "normal",
+        "rotation": 90.0,
+        "ha": "center",
+        "va": "bottom",
+        "visible": true
+      },
+      {
+        "text": "27/30 collapsed\n(90.0%)",
+        "position": [
+          45.0,
+          0
+        ],
+        "transform": "data",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "weight": "bold",
+        "style": "normal",
+        "rotation": 0.0,
+        "ha": "center",
+        "va": "center",
+        "visible": true
+      },
+      {
+        "text": "10.0%",
+        "position": [
+          95.0,
+          0
+        ],
+        "transform": "data",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "normal",
+        "style": "normal",
+        "rotation": 0.0,
+        "ha": "center",
+        "va": "center",
+        "visible": true
+      },
+      {
+        "text": "37/40 collapsed\n(92.5%)",
+        "position": [
+          46.25,
+          1
+        ],
+        "transform": "data",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "weight": "bold",
+        "style": "normal",
+        "rotation": 0.0,
+        "ha": "center",
+        "va": "center",
+        "visible": true
+      },
+      {
+        "text": "7.5%",
+        "position": [
+          96.25,
+          1
+        ],
+        "transform": "data",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "normal",
+        "style": "normal",
+        "rotation": 0.0,
+        "ha": "center",
+        "va": "center",
+        "visible": true
+      },
+      {
+        "text": "Both requested correct: 0/30 and 0/40",
+        "position": [
+          50,
+          0.5
+        ],
+        "transform": "data",
+        "color": [
+          0.09019607843137255,
+          0.09019607843137255,
+          0.09019607843137255,
+          1.0
+        ],
+        "weight": "normal",
+        "style": "normal",
+        "rotation": 0.0,
+        "ha": "center",
+        "va": "baseline",
+        "visible": true
+      }
+    ],
+    "legend": {
+      "labels": [
+        "Void: collapsed to same enantiomer",
+        "Valid but both inverted (swapped)",
+        "Valid: both requested correct (0%)"
+      ],
+      "source_labels": [
+        "Void: collapsed to same enantiomer",
+        "Valid but both inverted (swapped)",
+        "Valid: both requested correct (0%)"
+      ],
+      "source_handle_types": [
+        "BarContainer",
+        "BarContainer",
+        "BarContainer"
+      ]
+    },
+    "containers": [
+      "BarContainer",
+      "BarContainer",
+      "BarContainer"
+    ]
+  }
+]

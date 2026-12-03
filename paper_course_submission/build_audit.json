@@ -1,0 +1,20 @@
+{
+  "main_pages": 5,
+  "references_page": 6,
+  "appendix_pages": [
+    7,
+    8,
+    9
+  ],
+  "total_pages": 9,
+  "original_long_version_unchanged": true,
+  "first_intro_paragraph_unchanged": true,
+  "tables_unchanged": 7,
+  "abstract_removed": true,
+  "flowchart_footer_removed": true,
+  "latex_warnings": 0,
+  "overfull_boxes": 0,
+  "underfull_boxes": 0,
+  "unresolved_references": false,
+  "python_used": "System python3 because .venv lacks matplotlib"
+}

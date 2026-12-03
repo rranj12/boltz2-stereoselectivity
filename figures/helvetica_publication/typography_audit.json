@@ -1,0 +1,152 @@
+{
+  "source_hashes": {
+    "scripts/make_figures.py": "cc0ee53d21c514db26fd4d94474afb92381a458f343e4fdab9ae2820405c7b1e",
+    "scripts/draw_two_pass_trap.py": "bfb3581d0e6045f61ca3961bcfa2eecfaaf70dc66b90092bb455602c320e260d",
+    "figures/restyled_v2/fig1_stereo_funnel_and_collapse.pdf": "46d7ec91dd0f08d66bd1059531c6e0fa8b9928ebd69f219982712ace4f0ffe3c",
+    "figures/restyled_v2/fig2_chembl_vs_boltz.pdf": "746c6e41622b678cbb158a8a6dc0c950499bb7f916104e1b61a10a2c73e12137",
+    "figures/restyled_v2/fig3_xpred_coordinate_probes.pdf": "b5ea907bd938818c5b2578d092db1d27f1597c83cf894d88c629d1ac0bedaf8f",
+    "figures/restyled_v2/fig4_noise_floor_and_crossover.pdf": "99d534dee6ed5b8e25f40e309c4bdb5133178b2b196c340e80cd2cf6aff1f0da",
+    "figures/restyled_v2/figure1_two_pass_trap.pdf": "ad5860f3753a49379bcea507ec882386fd12431d0d57fe8a77b450d8f248ed89"
+  },
+  "figures": [
+    {
+      "figure": "fig1_stereo_funnel_and_collapse",
+      "width_mm": 180,
+      "height_mm": 82,
+      "headers": [
+        {
+          "original": "A. Chirality Preservation by Inference Stage",
+          "heading": "Chirality preservation by inference stage",
+          "panel": "a"
+        },
+        {
+          "original": "B. Paired-Seed Stereochemical Outcomes",
+          "heading": "Paired-seed stereochemical outcomes",
+          "panel": "b"
+        }
+      ],
+      "data_geometry_identical": true,
+      "text_verified": true,
+      "fonts": [
+        "/EDQXKT+Helvetica-Bold",
+        "/EDQXKT+Helvetica"
+      ],
+      "text_sizes_pt": [
+        5.5,
+        6.0,
+        6.5,
+        8.0
+      ],
+      "text_clipping": [],
+      "png_dpi": 600
+    },
+    {
+      "figure": "fig2_chembl_vs_boltz",
+      "width_mm": 180,
+      "height_mm": 108,
+      "headers": [
+        {
+          "original": "Predicted vs. Experimental Stereoselectivity (20 Targets)",
+          "heading": "Predicted vs. experimental stereoselectivity (20 targets)",
+          "panel": null
+        }
+      ],
+      "data_geometry_identical": true,
+      "text_verified": true,
+      "fonts": [
+        "/EDQXKT+Helvetica-Bold",
+        "/EDQXKT+Helvetica"
+      ],
+      "text_sizes_pt": [
+        5.5,
+        6.0,
+        6.5,
+        7.0
+      ],
+      "text_clipping": [],
+      "png_dpi": 600
+    },
+    {
+      "figure": "fig3_xpred_coordinate_probes",
+      "width_mm": 180,
+      "height_mm": 122,
+      "headers": [
+        {
+          "original": "A. Effect Magnitude by Measurement Type",
+          "heading": "Effect magnitude by measurement type",
+          "panel": "a"
+        },
+        {
+          "original": "B. Coordinate-Perturbation Response by Target",
+          "heading": "Coordinate-perturbation response by target",
+          "panel": "b"
+        }
+      ],
+      "data_geometry_identical": true,
+      "text_verified": true,
+      "fonts": [
+        "/EDQXKT+Helvetica-Bold",
+        "/EDQXKT+Helvetica"
+      ],
+      "text_sizes_pt": [
+        5.5,
+        6.0,
+        6.5,
+        8.0
+      ],
+      "text_clipping": [],
+      "png_dpi": 600
+    },
+    {
+      "figure": "fig4_noise_floor_and_crossover",
+      "width_mm": 180,
+      "height_mm": 88,
+      "headers": [
+        {
+          "original": "A. Replicate Variability by Ligand and Input Arm",
+          "heading": "Replicate variability by ligand and input arm",
+          "panel": "a"
+        },
+        {
+          "original": "B. Perturbed vs. Baseline Affinity Predictions",
+          "heading": "Perturbed vs. baseline affinity predictions",
+          "panel": "b"
+        }
+      ],
+      "data_geometry_identical": true,
+      "text_verified": true,
+      "fonts": [
+        "/EDQXKT+Helvetica-Bold",
+        "/EDQXKT+Helvetica"
+      ],
+      "text_sizes_pt": [
+        5.5,
+        6.0,
+        6.5,
+        8.0
+      ],
+      "text_clipping": [],
+      "png_dpi": 600
+    },
+    {
+      "figure": "figure1_two_pass_trap",
+      "width_mm": 180,
+      "height_mm": 81,
+      "headers": [],
+      "data_geometry_identical": true,
+      "text_verified": true,
+      "fonts": [
+        "/EDQXKT+Helvetica-Bold",
+        "/EDQXKT+Helvetica"
+      ],
+      "text_sizes_pt": [
+        5.0,
+        5.5,
+        6.0,
+        7.0
+      ],
+      "text_clipping": [],
+      "png_dpi": 600
+    }
+  ]
+}

@@ -29,3 +29,18 @@ runs/
 
 # Cached MSAs: large (several MB each), regenerable with scripts/fetch_msas.py
 data/msa/
+.DS_Store
+
+# Local manuscript build intermediates (keep sources, PDFs, figures and audits).
+/paper*/*.aux
+/paper*/*.bbl
+/paper*/*.blg
+/paper*/*.log
+/paper*/*.out
+/paper*/*pk
+/paper*/*.synctex.gz
+
+# Download bundles duplicate the individually versioned figure exports.
+/figures/restyled*/all_five_*.zip
+/figures/helvetica_publication/all_five_helvetica.zip
+/figures/helvetica_publication/all_five_helvetica/
