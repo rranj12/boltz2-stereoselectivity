@@ -1,0 +1,359 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{multirow}
+\raggedbottom
+
+\title{Stereochemical Collapse and Coordinate Insensitivity in Boltz-2 Affinity Prediction}
+
+\author{%
+  Rishabh Ranjan \\
+  Stanford University \\
+  \texttt{rranjan2@stanford.edu} \\
+  \And
+  Naod Araya \\
+  Stanford University \\
+  \texttt{naod@stanford.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Co-folding biomolecular models that jointly predict three-dimensional complex structures and binding affinities promise physics-grounded scoring for drug discovery. Enantiomeric ligand pairs provide a stringent diagnostic of such grounding because stereoisomers share identical two-dimensional connectivity and molecular formulas while differing solely in three-dimensional handedness, often yielding potency differences exceeding four orders of magnitude. We conduct a mechanistic audit of Boltz-2 (v2.2.1, commit \texttt{b1ebfc4}) across 284 GPU inference runs spanning four controlled cohorts, combining static source-code tracing, internal affinity-head coordinate capture, a $2 \times 2$ reference-conformer reflection crossover, and direct coordinate-perturbation probes at the \texttt{AffinityModule} boundary. Static tracing reveals that the input feature \texttt{ref\_chirality} is computed during featurization and never read by any model module, and that Boltz-2 executes affinity scoring in a separate diffusion pass that hard-disables physical steering potentials and scores an unwritten pose distinct from the exported structure file. Empirically, enabling steering rescues initial structure chirality from 50.0\% to 100.0\% on a human PIN1 pilot, yet affinity-stage chirality reverts to 44.4\%. Across 20 distinct ChEMBL protein targets with matched-assay enantiomer pairs, the affinity stage inverts the requested stereocenter in 43 of 80 runs (53.8\%), collapsing 37 of 40 paired-seed comparisons (92.5\%) onto the same stereoisomer and achieving zero pairs in which both requested configurations are realized simultaneously. On the remaining comparisons, target-level sign accuracy is 10 of 18 (55.6\%) and 5 of 9 (55.6\%) on strong chiral cliffs ($\Delta\mathrm{pAct} \geq 3.7$). To separate diffusion failure from affinity-head sensitivity, we directly perturb the exact ligand coordinates $x_{\mathrm{pred}}$ entering \texttt{AffinityModule.forward} while holding protein coordinates and upstream trunk representations fixed. Reflecting the ligand in place across its centroid plane shifts calibrated predictions by a mean absolute magnitude of 0.0306 $\mathrm{pIC}_{50}$ (median 0.0223, with all 80 of 80 runs below 0.1 $\mathrm{pIC}_{50}$). Translating the ligand $+20\ \text{\AA}$ out of the binding pocket produces a mean absolute shift of only 0.0417 $\mathrm{pIC}_{50}$ (median 0.0299), and increases predicted affinity on 11 of 20 targets. Together, these findings show that Boltz-2 affinity predictions suffer from unsteered stereochemical collapse during the second diffusion pass and exhibit weak direct sensitivity to the three-dimensional ligand coordinates supplied to the affinity head under fixed upstream representations.
+\end{abstract}
+
+\section{Introduction}
+\label{sec-intro}
+
+Deep generative co-folding models such as AlphaFold 3 \citep{abramson2024alphafold3}, Boltz-1 \citep{wohlwend2024boltz1}, and Boltz-2 \citep{passaro2025boltz2} predict atomic coordinates of protein-ligand complexes directly from sequence and chemical graph inputs. Boltz-2 extends this paradigm with a dedicated affinity prediction module trained to estimate small-molecule binding potency alongside complex geometry, reporting strong correlation with experimental affinities on standard benchmarks \citep{passaro2025boltz2}. When such models are deployed in medicinal chemistry workflows, a central scientific question arises regarding whether predicted affinity differences arise from genuine three-dimensional protein-ligand complementarity or from two-dimensional chemical priors learned in upstream representations.
+
+Enantiomeric pairs offer an unusually clean probe of three-dimensional physical grounding. Two enantiomers possess identical atom types, bond topologies, molecular weights, and two-dimensional descriptors, differing exclusively in spatial handedness at their chiral centers. In biological pockets composed of chiral L-amino acids, this purely geometric difference frequently produces large affinity gaps known as chiral cliffs, reaching three to five log units in potency \citep{schneider2018chiral}. Any scoring model that accurately resolves three-dimensional pocket interactions must both construct the requested stereoisomer and respond appropriately when spatial handedness changes.
+
+Evaluating stereoselectivity in Boltz-2 requires looking beneath its exported outputs. Prior community audits have noted frequent ligand stereocenter inversions in generated structures \citep{goddard2026chimerax} and modest affinity sensitivity when rescoring alternative poses \citep{ujihara2026pose,fried2026rowan}. However, diagnosing whether stereoselectivity fails in input featurization, structure diffusion, or affinity scoring requires intercepting the exact coordinate tensors consumed by the affinity head.
+
+In this work, we combine source-code inspection with four experimental cohorts totaling 284 GPU runs on pinned Boltz-2 v2.2.1. Our contributions are fourfold.
+\begin{enumerate}
+  \item \textbf{Architectural and feature-path audit.} We verify that \texttt{ref\_chirality} has no model consumers in Boltz-2 and document the two-pass execution structure in which affinity scoring runs a separate unsteered diffusion pass whose coordinates are never written to disk.
+  \item \textbf{Four-stage stereochemical instrumentation.} By wrapping \texttt{AffinityModule.forward} and reconstructing ligand chemistry from named atom coordinates, we track chirality from parsed SMILES through reference conformer, exported Checkpoint 2 structure, and scored Checkpoint 3 pose across PIN1, a 3-target noise floor, a 5-target crossover, and a 20-target ChEMBL benchmark.
+  \item \textbf{Quantification of paired-seed stereochemical collapse.} We show that unsteered affinity-stage diffusion inverts 53.8\% of runs across 20 targets and collapses 92.5\% of paired-seed enantiomer comparisons onto a single realized stereoisomer, rendering naive affinity differences uninformative without Checkpoint 3 auditing.
+  \item \textbf{Direct $x_{\mathrm{pred}}$ coordinate-perturbation probes.} By reflecting the ligand in place and translating it $+20\ \text{\AA}$ out of the binding pocket while holding upstream representations fixed, we demonstrate that the affinity head changes scores by less than 0.1 $\mathrm{pIC}_{50}$ on all 80 reflected runs and exhibits a mean shift of 0.0417 $\mathrm{pIC}_{50}$ under $+20\ \text{\AA}$ displacement.
+\end{enumerate}
+
+\section{Related work}
+\label{sec-related}
+
+\paragraph{Co-folding structure and affinity models.}
+Diffusion-based co-folding architectures jointly model proteins and small-molecule ligands from sequence and SMILES or CCD definitions \citep{abramson2024alphafold3,wohlwend2024boltz1}. Boltz-2 introduces an affinity head trained on curated binding assays that operates on trunk representations and diffused complex coordinates \citep{passaro2025boltz2}. Physical validity benchmarks such as PoseBusters \citep{buttenschoen2024posebusters} have highlighted that neural docking and co-folding models can produce high RMSD accuracy while violating local stereochemical or steric constraints.
+
+\paragraph{Chiral cliffs and stereochemical audits.}
+Large-scale analyses of ChEMBL bioactivity data demonstrate that matched enantiomeric pairs frequently exhibit multi-order-of-magnitude potency differences \citep{schneider2018chiral,zdrazil2024chembl}. In Boltz-2, \citet{goddard2026chimerax} reported stereocenter inversions in 27 of 52 HIV-protease ligands without steering potentials, dropping to 3 of 50 when inference-time steering (\texttt{--use\_potentials}) was enabled. That study examined exported structure files rather than the separate internal coordinates scored by the affinity head.
+
+\paragraph{Pose-to-affinity information flow.}
+Two independent preprints have examined how strongly Boltz-2 affinity scores depend on binding pose coordinates. \citet{ujihara2026pose} observed that substituting crystallographic poses moved predicted affinities by less than threefold. \citet{fried2026rowan} rescored alternative ligand poses under fixed upstream representations and found median affinity ranges of 1.16-fold with multiple sequence alignments and 1.20-fold without them. Our study complements these findings by uniting four-stage stereochemical capture, a $2 \times 2$ reference-conformer reflection crossover, a 20-target ChEMBL chiral-cliff benchmark, and paired in-place reflection and $+20\ \text{\AA}$ ejection controls across every run.
+
+\section{Methods}
+\label{sec-methods}
+
+All experiments use Boltz-2 v2.2.1 pinned to commit \texttt{b1ebfc4} (full hash recorded in our repository) running on NVIDIA A100 GPUs via Modal, with RDKit 2024.09.6 \citep{landrum2024rdkit} for stereochemical assignment and PyMOL 3.1.6.1 for structural rendering. Unless noted otherwise, every target uses a single shared multiple sequence alignment across paired enantiomers, with \texttt{--diffusion\_samples 1} and \texttt{--diffusion\_samples\_affinity 3}. All affinities are reported in $\mathrm{pIC}_{50} = 6 - y_{\mathrm{raw}}$ space, where higher values denote stronger predicted binding and $y_{\mathrm{raw}}$ is Boltz-2's \texttt{affinity\_pred\_value} in $\log_{10}(\mathrm{IC}_{50}/\mu\mathrm{M})$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_architecture.pdf}
+  \caption{Two-pass inference architecture of Boltz-2 v2.2.1 and placement of our four mechanistic probes. Probe 1 audits the fate of \texttt{ref\_chirality} during featurization. Probe 2 captures the unwritten affinity-stage coordinates $x_{\mathrm{pred}}$ entering \texttt{AffinityModule.forward} and reassigns realized stereochemistry from three-dimensional geometry. Probe 3 performs a $2 \times 2$ reflection crossover on the upstream reference conformer $r_{\mathrm{ref}}$. Probe 4 directly reflects or translates ligand atoms in $x_{\mathrm{pred}}$ while holding protein coordinates and trunk representations fixed.}
+  \label{fig-arch}
+\end{figure}
+
+\subsection{Static audit and four-stage stereochemical instrumentation}
+\label{sec-methods-audit}
+
+Inspection of the pinned Boltz-2 codebase established three architectural facts summarized in Figure~\ref{fig-arch}. First, \texttt{featurizerv2.py} computes a \texttt{ref\_chirality} tensor, yet no module under \texttt{src/boltz/model/} reads this feature. Second, three-dimensional reference conformer coordinates $r_{\mathrm{ref}}$ generated by unseeded RDKit ETKDGv3 enter \texttt{encodersv2.py} through a reflection-sensitive linear projection (\texttt{embed\_\allowbreak atompair\_\allowbreak ref\_\allowbreak pos}) and a reflection-invariant distance embedding (\texttt{embed\_\allowbreak atompair\_\allowbreak ref\_\allowbreak dist}). Third, affinity inference executes a separate \texttt{trainer.predict} pass loading \texttt{boltz2\_aff.ckpt} that explicitly sets \texttt{fk\_steering}, \texttt{physical\_\allowbreak guidance\_\allowbreak update}, and \texttt{contact\_\allowbreak guidance\_\allowbreak update} to \texttt{False}, re-diffuses a new set of coordinates, selects the highest-ipTM sample as $x_{\mathrm{pred}}$, and passes $x_{\mathrm{pred}}$ to \texttt{AffinityModule} without writing those coordinates to disk.
+
+To audit chirality at every stage without altering native predictions, we wrap \texttt{AffinityModule.forward} to save the exact $x_{\mathrm{pred}}$ tensor, reference conformer $r_{\mathrm{ref}}$, and atom name mappings for both ensemble members, asserting coordinate equality between ensemble calls. We reconstruct ligand molecules from named heavy atoms using Boltz-2's own processed chemical graph rather than distance-based bond inference, strip stored stereochemical tags, and reassign Cahn-Ingold-Prelog (CIP) configurations from three-dimensional coordinates via RDKit. Comparing the realized graph against the requested SMILES yields four checkpoints per run, namely parsed input (Checkpoint 0), reference conformer (Checkpoint 1), exported initial structure from \texttt{pre\_affinity\_*.npz} (Checkpoint 2), and affinity-head input $x_{\mathrm{pred}}$ (Checkpoint 3). Verdicts are classified as \texttt{correct} (all centers match), \texttt{flipped} (all tetrahedral centers inverted with double-bond geometry preserved), \texttt{partial}, or \texttt{ambiguous}.
+
+\subsection{Experimental cohorts and ChEMBL pair curation}
+\label{sec-methods-cohorts}
+
+Enantiomeric pairs were curated from the StereoAtlas candidate archive and requalified directly against ChEMBL \citep{zdrazil2024chembl}. Each pair required a shared experimental assay, uncensored quality-checked pChEMBL measurements for both enantiomers, complete stereochemical definitions, single-chain protein sequences of at most 700 residues, and ligand sizes within Boltz-2's recommended 56-atom limit. Pairs were stratified by experimental potency gap $\Delta\mathrm{pAct} = \mathrm{pAct}(\mathrm{eutomer}) - \mathrm{pAct}(\mathrm{distomer})$ into \texttt{tail} chiral cliffs ($\Delta\mathrm{pAct} \geq 1.0$), \texttt{middle} pairs ($0.3 < \Delta\mathrm{pAct} < 1.0$), and \texttt{near\_zero} controls ($\Delta\mathrm{pAct} \leq 0.3$). Table~\ref{tab-cohorts} summarizes all four GPU cohorts.
+
+\begin{table}[t]
+  \caption{Summary of experimental cohorts executed on pinned Boltz-2 v2.2.1 (commit \texttt{b1ebfc4}). All cohorts used identical instrumentation hooks, and 284 total Modal A100 GPU runs were completed across the study.}
+  \label{tab-cohorts}
+  \centering
+  \footnotesize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lcccccl}
+    \toprule
+    Cohort & Targets & Pairs & Arms & Seeds & Runs & Primary diagnostic role \\
+    \midrule
+    PIN1 pilot & 1 & 3 & 2 & 3 & 36 & Steering on vs. off across both passes \\
+    Noise floor & 3 & 3 & 2 & 8 & 48 & Seed variance and conformer pinning \\
+    5-target native & 5 & 5 & 2 & 6 & 60 & Paired collapse and isomer convergence \\
+    5-target reflection & 5 & 5 & 4 & 3 & 60 & $2 \times 2$ graph label vs. $r_{\mathrm{ref}}$ crossover \\
+    Breadth20 + probes & 20 & 20 & 2 & 2 & 80 & ChEMBL ranking and $x_{\mathrm{pred}}$ interventions \\
+    \midrule
+    Total & 21 & 23 & & & 284 & Complete mechanistic evaluation \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Reference-conformer crossover and \texorpdfstring{$x_{\mathrm{pred}}$}{x\_pred} coordinate probes}
+\label{sec-methods-probes}
+
+To test whether declared graph stereochemistry enters the affinity head independently of three-dimensional reference geometry, we constructed a $2 \times 2$ reflection crossover on five single-stereocenter enantiomer pairs across three matched seeds (60 runs). Native arms supplied each enantiomer with its own RDKit reference conformer via pseudo-CCD pickles, whereas crossed arms reflected the reference conformer coordinates across the $x$-axis ($x \mapsto -x$, determinant $-1$) while keeping the original SMILES graph label. Because reflecting a single-stereocenter enantiomer produces its exact mirror conformer, comparing \texttt{a\_crossed} against \texttt{b\_native} (and \texttt{a\_native} against \texttt{b\_crossed}) isolates stored CIP label differences at identical three-dimensional coordinates.
+
+To isolate direct pose sensitivity inside \texttt{AffinityModule} without confounding from diffusion collapse, we implemented two coordinate perturbations inside the \texttt{AffinityModule.forward} hook during the 80 Breadth20 runs. After recording the unmodified forward output $y_{\mathrm{orig}}$, we evaluate the exact same frozen protein coordinates, pair representations, and single representations under two ligand-only coordinate substitutions under \texttt{torch.no\_grad()}.
+\begin{enumerate}
+  \item \textbf{In-place reflection ($x_{\mathrm{mirrored}}$).} Ligand coordinates are reflected across a plane through the ligand centroid, $x_i' = 2\bar{x} - x_i$ while $y_i' = y_i$ and $z_i' = z_i$. This transformation has determinant $-1$, preserving all internal bond lengths and intramolecular distances while inverting stereochemical handedness inside the binding pocket.
+  \item \textbf{Pocket ejection control ($x_{\mathrm{far}}$).} All ligand atoms are translated by $+20.0\ \text{\AA}$ along the $x$-axis while keeping internal ligand geometry unchanged, serving as a positive control for pocket-contact sensitivity.
+\end{enumerate}
+Calibrated deltas are computed as $\Delta\mathrm{pIC}_{50} = c \cdot (y_{\mathrm{orig}} - y_{\mathrm{pert}})$ averaged over both affinity ensemble members, where $c = 1.03525938$ is Boltz-2's pinned ensemble calibration slope (additive molecular-weight and intercept terms cancel identically). Positive $\Delta\mathrm{pIC}_{50}$ denotes stronger predicted binding under the perturbed coordinates.
+
+\section{Results}
+\label{sec-results}
+
+\subsection{Steering rescues exported structures while affinity-stage diffusion collapses chirality}
+\label{sec-results-funnel}
+
+Across every cohort, Boltz-2 parsed input SMILES and generated reference conformers with 100\% stereochemical accuracy (Table~\ref{tab-funnel}). Chirality loss occurred exclusively during diffusion. In the human PIN1 pilot (single-sequence baseline, 3 pairs, 3 seeds), enabling inference-time steering (\texttt{--use\_potentials}) eliminated stereocenter inversions at Checkpoint 2, raising exported CIF fidelity from 9 of 18 (50.0\%) to 18 of 18 (100.0\%). However, because the affinity pass hard-disables steering and re-diffuses coordinates from scratch, Checkpoint 3 chirality dropped to 8 of 18 (44.4\%) with steering enabled, indistinguishable from the 9 of 18 (50.0\%) unsteered baseline (Figure~\ref{fig-funnel}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures/fig2_stereo_funnel.pdf}
+  \caption{Stage-wise preservation of requested ligand chirality across Boltz-2 inference. Both parsed input and reference conformers retain 100\% accuracy across all cohorts. Inference-time steering rescues exported Pass 1 structures on the PIN1 pilot (100\%), but hard-disabled steering in Pass 2 causes affinity-head chirality to revert to chance (44.4\%). Breadth20 exhibits 46.2\% preservation (53.8\% full inversion) at Checkpoint 3.}
+  \label{fig-funnel}
+\end{figure}
+
+This failure scales directly to multi-target MSA-enabled inference. In the 5-target native cohort, 33 of 60 runs (55.0\%) inverted at Checkpoint 3. In Breadth20, 43 of 80 runs (53.8\%) inverted at Checkpoint 3, and Checkpoint 2 agreed with Checkpoint 3 on only 44 of 80 runs (55.0\%, matching the 27 of 48 or 56.3\% agreement observed in the noise floor). Consequently, inspecting exported CIF structures does not reveal the stereoisomer scored by the affinity head.
+
+\begin{table}[t]
+  \caption{Stage-wise chirality preservation and paired-seed stereochemical outcomes across cohorts. A paired comparison is classified as void when both enantiomer inputs collapse to the same realized stereoisomer at Checkpoint 3. Across 70 total matched native pairs in the 5-target and Breadth20 cohorts, zero pairs realized both requested configurations simultaneously.}
+  \label{tab-funnel}
+  \centering
+  \footnotesize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lccccccc}
+    \toprule
+    & \multicolumn{4}{c}{Per-run preservation (correct / total)} & \multicolumn{3}{c}{Paired-seed outcomes (pairs)} \\
+    \cmidrule(lr){2-5} \cmidrule(lr){6-8}
+    Cohort & Parsed & Ref. conf. & Ckpt 2 & Ckpt 3 & Void (collapsed) & Both inverted & Both correct \\
+    \midrule
+    PIN1 pilot, steering off & 18/18 & 18/18 & 9/18 & 9/18 & 7/9 (77.8\%) & 1/9 (11.1\%) & 1/9 (11.1\%) \\
+    PIN1 pilot, steering on & 18/18 & 18/18 & 18/18 & 8/18 & 8/9 (88.9\%) & 0/9 (0.0\%) & 1/9 (11.1\%) \\
+    5-target native & 60/60 & 60/60 & 29/60 & 27/60 & 27/30 (90.0\%) & 3/30 (10.0\%) & 0/30 (0.0\%) \\
+    Breadth20 native & 80/80 & 80/80 & 39/80 & 37/80 & 37/40 (92.5\%) & 3/40 (7.5\%) & 0/40 (0.0\%) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Crucially, the pattern of errors is not independent random inversion. Across the 5-target native cohort (12 runs per pair), the mean modal isomer share reached 78\% against a fair-coin expectation of 61\% ($p \approx 2 \times 10^{-4}$ by Monte Carlo simulation), and one pair (\texttt{CHEMBL5428562}) produced the exact same stereoisomer in 12 of 12 runs regardless of requested configuration. When paired by seed, 27 of 30 comparisons (90.0\%) in the 5-target cohort and 37 of 40 comparisons (92.5\%) in Breadth20 collapsed onto the same realized stereoisomer (Table~\ref{tab-funnel}). All six non-collapsed pairs across both cohorts were double inversions in which both requested enantiomers swapped identities, leaving 0 of 70 pairs with both requested stereoisomers intact.
+
+\subsection{Structural case study of stereochemical collapse in PORCN}
+\label{sec-results-porcn}
+
+To inspect the physical geometry underlying paired collapse, we analyzed the Porcupine O-acyltransferase (PORCN, \texttt{CHEMBL1255163}) pair \texttt{CHEMBL3633801} (requested $S$, $\mathrm{IC}_{50} = 0.5\ \mathrm{nM}$) and \texttt{CHEMBL3633803} (requested $R$, $\mathrm{IC}_{50} = 5{,}400\ \mathrm{nM}$), which exhibits a 10,800-fold potency gap ($\Delta\mathrm{pAct} = 4.0334$). Figure~\ref{fig-porcn} shows the first scheduled seed (seed 1000) after Kabsch pocket C$\alpha$ alignment. Both enantiomer requests converge onto virtually identical $S$ poses at Checkpoint 2 (ligand heavy-atom RMSD $0.0141\ \text{\AA}$ across 42 pocket C$\alpha$ atoms) and virtually identical $R$ poses at Checkpoint 3 (RMSD $0.0101\ \text{\AA}$ across 34 pocket C$\alpha$ atoms). Comparing Checkpoint 2 against Checkpoint 3 for \texttt{CHEMBL3633801} reveals both stereocenter inversion at atom C48 and large stage-to-stage displacement ($9.27\ \text{\AA}$ pocket-aligned ligand RMSD).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_structural_case.png}
+  \caption{Structural convergence of PORCN enantiomers \texttt{CHEMBL3633801} (requested $S$, teal) and \texttt{CHEMBL3633803} (requested $R$, pink) under matched seed 1000 (experimental $\Delta\mathrm{pAct} = 4.0334$, 10,800-fold $\mathrm{IC}_{50}$ contrast). Panel A shows exported Checkpoint 2 structures converging on $S$ geometry (ligand RMSD $0.014\ \text{\AA}$). Panel B shows affinity-head Checkpoint 3 poses converging on $R$ geometry (RMSD $0.010\ \text{\AA}$). Panel C overlays Checkpoint 2 ($S$, gold) and Checkpoint 3 ($R$, teal) for \texttt{CHEMBL3633801}, illustrating stage-to-stage inversion and $9.27\ \text{\AA}$ pocket-aligned displacement.}
+  \label{fig-porcn}
+\end{figure}
+
+Across all six matched seeds for PORCN, 6 of 6 pairs collapsed onto a single Checkpoint 3 stereoisomer (median ligand RMSD $0.0132\ \text{\AA}$, range $0.0101$ to $0.3156\ \text{\AA}$). Under local physical-realism screening (Appendix Table~\ref{tab-porcn-detail}), all 12 Checkpoint 3 poses exhibited zero ligand-protein heavy-atom contacts below $2.0\ \text{\AA}$, zero van der Waals overlaps exceeding $0.8\ \text{\AA}$, and maximum MMFF94 equilibrium bond-length and angle deviations below $0.15\ \text{\AA}$ and $20^\circ$. Thus, Boltz-2 can generate locally plausible binding geometry while silently inverting the requested stereoisomer.
+
+\subsection{Native stereoselectivity across 20 ChEMBL targets}
+\label{sec-results-breadth20}
+
+Figure~\ref{fig-chembl} and Table~\ref{tab-breadth20} summarize native affinity predictions across all 20 stratified targets in Breadth20 (full per-target results appear in Appendix Table~\ref{tab-appendix-b20}). Whereas experimental potency gaps reach 3.71 to 5.11 $\mathrm{pAct}$ units on the nine tail chiral cliffs, Boltz-2 predicted differences remain compressed near zero across the entire range. Excluding two near-zero targets with exact experimental ties ($\Delta\mathrm{pAct} = 0$), target-level sign accuracy is 10 of 18 (55.6\%), and replicate-level sign accuracy is 18 of 36 (50.0\%). On the nine strong tail cliffs, target-level sign accuracy is 5 of 9 (55.6\%) with a mean predicted $\Delta\mathrm{pIC}_{50}$ of $+0.049$ against a mean experimental $\Delta\mathrm{pAct}$ of $+4.237$. Only one target (TNF, \texttt{CHEMBL1825}, $\Delta\mathrm{pAct} = 5.11$) produced a mean predicted difference exceeding $0.25\ \mathrm{pIC}_{50}$ ($+0.389$), driven by a single double-inverted replicate ($+0.719$). Because 37 of 40 replicate pairs collapsed to identical stereoisomers, native ranking accuracy alone cannot distinguish diffusion collapse from affinity-head insensitivity, motivating direct coordinate intervention.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures/fig4_chembl_vs_boltz.pdf}
+  \caption{Boltz-2 mean predicted $\Delta\mathrm{pIC}_{50}$ (two seeds) versus experimental ChEMBL stereoselectivity $\Delta\mathrm{pAct}$ across 20 targets. Hollow markers indicate targets in which both paired seeds collapsed onto identical stereoisomers at Checkpoint 3, whereas filled markers indicate at least one non-collapsed seed pair. Target-level sign accuracy excluding two experimental ties is 10 of 18 (55.6\%).}
+  \label{fig-chembl}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Stratified Breadth20 native stereoselectivity summary across 20 ChEMBL targets (80 runs, 40 paired-seed comparisons). Sign accuracy excludes two exact experimental ties in the near-zero stratum.}
+  \label{tab-breadth20}
+  \centering
+  \footnotesize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    Stratum & Targets & Mean $\Delta\mathrm{pAct}$ & Mean $\Delta\mathrm{pIC}_{50}$ & Mean $|\Delta\mathrm{pIC}_{50}|$ & Sign accuracy & Void pairs \\
+    \midrule
+    Tail ($\Delta\mathrm{pAct} \geq 1.0$) & 9 & 4.237 & $+0.049$ & 0.083 & 5/9 (55.6\%) & 17/18 (94.4\%) \\
+    Middle ($0.3 < \Delta\mathrm{pAct} < 1.0$) & 3 & 0.386 & $+0.039$ & 0.042 & 2/3 (66.7\%) & 6/6 (100.0\%) \\
+    Near-zero ($\Delta\mathrm{pAct} \leq 0.3$) & 8 & 0.010 & $+0.009$ & 0.028 & 3/6 (50.0\%) & 14/16 (87.5\%) \\
+    \midrule
+    Overall & 20 & 1.968 & $+0.031$ & 0.055 & 10/18 (55.6\%) & 37/40 (92.5\%) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Direct \texorpdfstring{$x_{\mathrm{pred}}$}{x\_pred} coordinate probes reveal weak pose sensitivity}
+\label{sec-results-probes}
+
+Figure~\ref{fig-probes} and Table~\ref{tab-probes} present the direct \texttt{AffinityModule.forward} perturbation results across all 80 Breadth20 runs. Holding protein coordinates and upstream trunk representations fixed, reflecting the ligand in place across its centroid plane ($x_{\mathrm{mirrored}}$) shifted calibrated affinity by a mean absolute magnitude of 0.0306 $\mathrm{pIC}_{50}$ (median 0.0223, signed mean $-0.0022$, range $-0.0995$ to $+0.0806$). Every individual run (80 of 80 across all 20 targets) moved by less than 0.1 $\mathrm{pIC}_{50}$, corresponding to at most a 1.26-fold change in predicted $\mathrm{IC}_{50}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig5_coordinate_probes.pdf}
+  \caption{Direct $x_{\mathrm{pred}}$ coordinate-perturbation responses across 20 targets (80 runs) under fixed protein coordinates and upstream representations. Panel a compares log-scale magnitudes of ChEMBL tail chiral cliffs ($n = 9$), seed noise standard deviations ($n = 6$ arms), $+20\ \text{\AA}$ pocket shifts ($n = 80$), and in-place reflections ($n = 80$), with black bars marking medians. Panel b reports per-target signed mean and min-max range across four runs, sorted by $+20\ \text{\AA}$ displacement response (T denotes tail, M middle, and N near-zero).}
+  \label{fig-probes}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Summary of calibrated affinity shifts under direct $x_{\mathrm{pred}}$ coordinate interventions across 80 Breadth20 runs (20 targets, 4 runs per target). Deltas equal perturbed minus original $\mathrm{pIC}_{50}$, so positive values denote stronger predicted binding after perturbation.}
+  \label{tab-probes}
+  \centering
+  \footnotesize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    Intervention & Mean $|\Delta|$ & Median $|\Delta|$ & Mean signed $\Delta$ & Signed range & Runs $|\Delta| < 0.1$ & Positive target means \\
+    \midrule
+    In-place reflection ($x_{\mathrm{mirrored}}$) & 0.0306 & 0.0223 & $-0.0022$ & $[-0.0995, +0.0806]$ & 80/80 (100.0\%) & 11/20 (55.0\%) \\
+    $+20\ \text{\AA}$ pocket shift ($x_{\mathrm{far}}$) & 0.0417 & 0.0299 & $-0.0048$ & $[-0.1499, +0.1033]$ & 75/80 (93.8\%) & 11/20 (55.0\%) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+The $+20\ \text{\AA}$ pocket-ejection control ($x_{\mathrm{far}}$) produced similarly negligible score changes, with a mean absolute shift of 0.0417 $\mathrm{pIC}_{50}$ (median 0.0299, signed mean $-0.0048$, range $-0.1499$ to $+0.1033$). Remarkably, translating the ligand $+20\ \text{\AA}$ out of the binding site did not yield a consistent binding penalty. Across the 20 targets, 11 of 20 exhibited a positive mean signed shift (stronger predicted binding after ejection), 17 of 20 had at least one positive run, and 3 targets (GPR84, SPTLC2, and CDK2) scored higher in all four displaced runs. Both coordinate-perturbation medians ($0.022$ and $0.030\ \mathrm{pIC}_{50}$) sit roughly an order of magnitude below typical run-to-run seed noise ($\sigma \approx 0.25\ \mathrm{pAct}$) and two orders of magnitude below experimental tail chiral cliffs (median $4.10\ \mathrm{pAct}$).
+
+\subsection{Seed noise floor and \texorpdfstring{$2 \times 2$}{2x2} reference-conformer reflection crossover}
+\label{sec-results-controls}
+
+Figure~\ref{fig-controls} and Table~\ref{tab-controls} report the two upstream mechanistic controls. In the 48-run noise floor (three ligands, two input arms, eight seeds per cell), run-to-run standard deviation spanned a 14.6-fold range from $\sigma = 0.038\ \mathrm{pAct}$ (SPR, substituted) to $\sigma = 0.556\ \mathrm{pAct}$ (IDH1, substituted). Pinning the initial RDKit reference conformer via pseudo-CCD substitution did not reduce variance relative to unseeded ETKDG embedding (pooled $\sigma = 0.271$ substituted versus $0.247$ native, mean difference $-0.024\ \mathrm{pAct}$). Because variance varies by more than an order of magnitude across ligands, per-target noise gating is essential for paired evaluations.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_noise_and_crossover.pdf}
+  \caption{Upstream noise floor and $2 \times 2$ reference-conformer reflection crossover. Panel a shows centered replicate predictions across eight seeds per ligand and input arm, highlighting a 14.6-fold spread in standard deviation across targets. Panel b compares paired arms in the 5-target reflection crossover (30 contrasts per condition), demonstrating 30 of 30 bit-identical affinity predictions when $r_{\mathrm{ref}}$ is held fixed and only stored CIP labels flip.}
+  \label{fig-controls}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Quantitative summary of the 48-run seed noise floor (top) and 60-run $2 \times 2$ reflection crossover (bottom). In the crossover, holding $r_{\mathrm{ref}}$ fixed while flipping stored R/S graph labels yields zero difference across all 30 matched-seed contrasts.}
+  \label{tab-controls}
+  \centering
+  \footnotesize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{llccccc}
+    \toprule
+    Experiment & Group or contrast & Replicates & Metric & Native / baseline & Substituted / perturbed & Summary \\
+    \midrule
+    Noise floor & nf0 (Wnt-3a, \texttt{CHEMBL1255137}) & 8 & $\sigma$ ($\mathrm{pAct}$) & 0.272 & 0.218 & Range 0.903 vs. 0.719 \\
+    Noise floor & nf1 (IDH1, \texttt{CHEMBL2007625}) & 8 & $\sigma$ ($\mathrm{pAct}$) & 0.418 & 0.556 & Range 1.341 vs. 1.331 \\
+    Noise floor & nf2 (SPR, \texttt{CHEMBL3988583}) & 8 & $\sigma$ ($\mathrm{pAct}$) & 0.051 & 0.038 & Range 0.169 vs. 0.122 \\
+    Noise floor & Pooled across 3 ligands & 24 & $\sigma$ ($\mathrm{pAct}$) & 0.247 & 0.271 & Native minus subst. $-0.024$ \\
+    \midrule
+    Crossover & Flip R/S label, fixed $r_{\mathrm{ref}}$ & 30 & $\max |\Delta|$ & \multicolumn{2}{c}{30/30 exact bit-identical matches} & 0.000000 \\
+    Crossover & Mirror $r_{\mathrm{ref}}$, fixed graph & 30 & Mean $|\Delta|$ & \multicolumn{2}{c}{Replicate level 0.101, pair mean 0.086} & Inside noise ($\sigma = 0.195$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+In the 60-run $2 \times 2$ reflection crossover, the Checkpoint 1 control passed exactly (30 of 30 crossed reference conformers inverted as intended). Comparing arms with identical reference coordinates and opposite stored CIP labels (\texttt{a\_crossed} versus \texttt{b\_native}, and \texttt{a\_native} versus \texttt{b\_crossed}) produced 30 of 30 bit-identical affinity predictions ($\max |\Delta| = 0.000000$), experimentally confirming our static audit finding that \texttt{ref\_chirality} has no active pathway into \texttt{AffinityModule}. Conversely, reflecting $r_{\mathrm{ref}}$ while holding the graph fixed produced a replicate-level mean absolute shift of $0.101\ \mathrm{pIC}_{50}$ (pair-mean absolute effect $0.086\ \mathrm{pIC}_{50}$ against pooled $\sigma = 0.195$), remaining unresolved within seed variance.
+
+\section{Discussion and limitations}
+\label{sec-discussion}
+
+Our results expose a compounding two-stage failure that prevents Boltz-2 from reliably capturing three-dimensional stereoselectivity. First, because the affinity pass hard-disables physical steering potentials and re-diffuses coordinates independently of the exported structure, chiral centers collapse onto a scaffold-preferred stereoisomer in more than 90\% of paired enantiomer runs. Any benchmark that scores Boltz-2 on stereoisomers without capturing Checkpoint 3 coordinates risks mistaking self-comparisons for stereochemical evaluations. Second, even when we bypass diffusion collapse entirely by directly modifying $x_{\mathrm{pred}}$ at the \texttt{AffinityModule.forward} boundary, the affinity head exhibits remarkably weak sensitivity to both chiral inversion ($0.031\ \mathrm{pIC}_{50}$) and $+20\ \text{\AA}$ pocket ejection ($0.042\ \mathrm{pIC}_{50}$), aligning closely with prior pose-rescoring observations \citep{ujihara2026pose,fried2026rowan}.
+
+The physical interpretation of this insensitivity is subtle and important. Because \texttt{AffinityModule} receives both predicted coordinates $x_{\mathrm{pred}}$ and rich single and pair representations produced by the trunk, the head can achieve strong correlation on broad potency benchmarks by reading ligand chemistry and protein identity from upstream representations rather than evaluating explicit three-dimensional atomic contacts in $x_{\mathrm{pred}}$. Under this regime, moving the ligand $+20\ \text{\AA}$ away leaves upstream representations untouched, yielding tiny, undirected score fluctuations.
+
+Several limitations bound our conclusions. First, our $x_{\mathrm{pred}}$ probes hold upstream trunk representations fixed and do not relax or redock the perturbed ligand. Consequently, these probes measure direct coordinate sensitivity inside \texttt{AffinityModule} and do not prove whole-model geometry blindness when upstream representations also change. Second, $+20\ \text{\AA}$ translation along the $x$-axis is a displacement control that may occasionally pass near another protein surface rather than guaranteeing infinite separation. Third, Breadth20 uses a stratified convenience sample of 20 targets with two seeds per arm and ChEMBL potency measurements spanning heterogeneous assay types rather than direct binding free energies. Fourth, because StereoAtlas pairs invert all stereocenters simultaneously (180 of 180 sampled multi-stereocenter candidates classified as enantiomers), separating graph-channel and conformer-channel effects requires curating same-assay diastereomer epimer pairs directly from ChEMBL. Finally, evaluating rescoring sensitivity on paired experimental co-crystal structures with both enantiomers resolved remains an important direction for future work.
+
+\section{Conclusion}
+\label{sec-conclusion}
+
+Evaluating Boltz-2 v2.2.1 across 284 instrumented runs reveals that stereochemical information is lost both during unsteered affinity-stage diffusion and at the coordinate interface of the affinity head. Enabling inference-time steering rescues exported structures without propagating to the affinity pass, where 92.5\% of paired-seed comparisons across 20 ChEMBL targets collapse onto identical stereoisomers. Direct interventions on $x_{\mathrm{pred}}$ further demonstrate that, given fixed upstream representations, neither in-place chiral reflection nor $+20\ \text{\AA}$ pocket displacement meaningfully alters predicted affinity. Reliable stereoselective affinity prediction in future co-folding models will require both stereochemistry-preserving diffusion during the affinity pass and architectural or training incentives that force affinity heads to depend explicitly on three-dimensional intermolecular contacts.
+
+\begin{ack}
+We thank the Stanford CS 279 course staff for feedback on experimental design and physical-realism evaluation. Compute for GPU inference was provided via Modal. All source code, manifests, verification scripts, and raw outputs are archived in our project repository.
+\end{ack}
+
+\bibliographystyle{plainnat}
+\small
+\bibliography{references}
+
+\newpage
+\appendix
+
+\section{Per-target Breadth20 results and PORCN structural details}
+\label{sec-appendix}
+
+Table~\ref{tab-appendix-b20} provides the complete target-level breakdown for all 20 ChEMBL targets evaluated in the Breadth20 native benchmark and $x_{\mathrm{pred}}$ coordinate-perturbation probes. Table~\ref{tab-porcn-detail} reports the full local physical-realism screen for seed 1000 and the six-seed RMSD summary for the PORCN structural case study.
+
+\begin{table}[h]
+  \caption{Complete 20-target Breadth20 native stereoselectivity and $x_{\mathrm{pred}}$ coordinate-perturbation results. Each target comprises four runs (two enantiomers across paired seeds 1000 and 1001). Void/valid denotes paired-seed stereochemical collapse counts.}
+  \label{tab-appendix-b20}
+  \centering
+  \scriptsize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lllcccccc}
+    \toprule
+    Target ID & Name & Group & $\Delta\mathrm{pAct}$ & Mean $\Delta\mathrm{pIC}_{50}$ & Void / valid & Mean $|\Delta_{\mathrm{mir}}|$ & Mean $|\Delta_{\mathrm{far}}|$ & Signed $\Delta_{\mathrm{far}}$ \\
+    \midrule
+    \texttt{CHEMBL1825} & TNF & Tail & 5.109 & $+0.389$ & 1 / 1 & 0.026 & 0.021 & $+0.014$ \\
+    \texttt{CHEMBL3714079} & GPR84 & Tail & 4.700 & $-0.020$ & 2 / 0 & 0.018 & 0.066 & $+0.066$ \\
+    \texttt{CHEMBL1741186} & ROR$\gamma$ & Tail & 4.301 & $+0.000$ & 2 / 0 & 0.043 & 0.081 & $-0.081$ \\
+    \texttt{CHEMBL4805} & P2RX7 & Tail & 4.121 & $-0.082$ & 2 / 0 & 0.020 & 0.028 & $-0.023$ \\
+    \texttt{CHEMBL249} & NK1R & Tail & 4.100 & $+0.154$ & 2 / 0 & 0.030 & 0.036 & $-0.028$ \\
+    \texttt{CHEMBL224} & HTR2A & Tail & 4.062 & $+0.002$ & 2 / 0 & 0.036 & 0.086 & $+0.007$ \\
+    \texttt{CHEMBL1255163} & PORCN & Tail & 4.033 & $-0.011$ & 2 / 0 & 0.034 & 0.037 & $+0.029$ \\
+    \texttt{CHEMBL332} & MMP1 & Tail & 3.988 & $-0.043$ & 2 / 0 & 0.028 & 0.074 & $-0.074$ \\
+    \texttt{CHEMBL1250344} & SPTLC2 & Tail & 3.715 & $+0.046$ & 2 / 0 & 0.042 & 0.037 & $+0.037$ \\
+    \midrule
+    \texttt{CHEMBL1255137} & Wnt-3a & Middle & 0.555 & $+0.097$ & 2 / 0 & 0.033 & 0.063 & $+0.003$ \\
+    \texttt{CHEMBL3988583} & SPR & Middle & 0.301 & $-0.004$ & 2 / 0 & 0.007 & 0.017 & $-0.010$ \\
+    \texttt{CHEMBL2007625} & IDH1 & Middle & 0.301 & $+0.023$ & 2 / 0 & 0.030 & 0.015 & $+0.009$ \\
+    \midrule
+    \texttt{CHEMBL1744525} & NAMPT & Near-zero & 0.068 & $+0.014$ & 2 / 0 & 0.045 & 0.021 & $+0.004$ \\
+    \texttt{CHEMBL1075115} & DYRK4 & Near-zero & 0.004 & $-0.058$ & 2 / 0 & 0.065 & 0.103 & $-0.103$ \\
+    \texttt{CHEMBL236} & OPRD1 & Near-zero & 0.002 & $-0.001$ & 1 / 1 & 0.031 & 0.015 & $+0.013$ \\
+    \texttt{CHEMBL2083} & FABP4 & Near-zero & 0.001 & $-0.019$ & 2 / 0 & 0.021 & 0.011 & $-0.009$ \\
+    \texttt{CHEMBL227} & AGTR1 & Near-zero & 0.001 & $+0.012$ & 1 / 1 & 0.032 & 0.025 & $-0.005$ \\
+    \texttt{CHEMBL301} & CDK2 & Near-zero & 0.001 & $+0.003$ & 2 / 0 & 0.012 & 0.011 & $+0.011$ \\
+    \texttt{CHEMBL3371} & HTR6 & Near-zero & 0.000 & $+0.042$ & 2 / 0 & 0.039 & 0.039 & $-0.002$ \\
+    \texttt{CHEMBL340} & CYP3A4 & Near-zero & 0.000 & $+0.076$ & 2 / 0 & 0.021 & 0.047 & $+0.046$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[h]
+  \caption{Local physical-realism screen for PORCN seed 1000 poses evaluated in each stage's native protein coordinate frame. Checkpoint 3 captures a 200-residue protein crop (1,616 heavy atoms), whereas Checkpoint 2 contains the full 461-residue protein (3,694 heavy atoms).}
+  \label{tab-porcn-detail}
+  \centering
+  \footnotesize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lcccc}
+    \toprule
+    Metric (seed 1000) & 3801 CP2 ($S$) & 3803 CP2 ($S$) & 3801 CP3 ($R$) & 3803 CP3 ($R$) \\
+    \midrule
+    Closest ligand-protein heavy-atom distance ($\text{\AA}$) & 2.311 & 2.312 & 2.742 & 2.752 \\
+    Heavy-atom contacts below $2.0\ \text{\AA}$ & 0 & 0 & 0 & 0 \\
+    Van der Waals overlaps above $0.8\ \text{\AA}$ & 1 & 1 & 0 & 0 \\
+    Max MMFF94 bond-length deviation ($\text{\AA}$) & 0.049 & 0.046 & 0.082 & 0.086 \\
+    Max MMFF94 bond-angle deviation (deg) & 10.41 & 10.62 & 10.91 & 10.96 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\end{document}

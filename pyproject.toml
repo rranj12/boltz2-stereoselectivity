@@ -16,6 +16,7 @@ dependencies = ["rdkit==2024.9.6", "pandas", "numpy", "certifi"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
+figures = ["matplotlib", "pillow", "fonttools", "pypdf"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/stereobench"]

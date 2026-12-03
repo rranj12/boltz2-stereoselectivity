@@ -1,0 +1,71 @@
+{
+  "pages": 11,
+  "unresolved_references_or_citations": false,
+  "overfull_boxes": 0,
+  "underfull_boxes": 2,
+  "hyperref_warnings": 0,
+  "math_angstrom_warnings": 0,
+  "source_colons": 49,
+  "colons_before_checklist": 0,
+  "checklist_label_colons": 48,
+  "checklist_https_colons": 1,
+  "source_em_dashes": 0,
+  "figure3_embedded_png": true,
+  "figures": [
+    {
+      "figure": "fig1_architecture",
+      "pdf_width_in": 7.32,
+      "fonts": [
+        "/EDQXKT+Helvetica",
+        "/EDQXKT+Helvetica-Bold"
+      ],
+      "all_vector_text_helvetica": true
+    },
+    {
+      "figure": "fig2_stereo_funnel",
+      "pdf_width_in": 5.375,
+      "fonts": [
+        "/EDQXKT+Helvetica"
+      ],
+      "all_vector_text_helvetica": true
+    },
+    {
+      "figure": "fig3_structural_case",
+      "pdf_width_in": 5.0,
+      "fonts": [],
+      "all_vector_text_helvetica": null
+    },
+    {
+      "figure": "fig4_chembl_vs_boltz",
+      "pdf_width_in": 5.338,
+      "fonts": [
+        "/EDQXKT+Helvetica"
+      ],
+      "all_vector_text_helvetica": true
+    },
+    {
+      "figure": "fig5_coordinate_probes",
+      "pdf_width_in": 7.377,
+      "fonts": [
+        "/EDQXKT+Helvetica",
+        "/EDQXKT+Helvetica-Bold"
+      ],
+      "all_vector_text_helvetica": true
+    },
+    {
+      "figure": "fig6_noise_and_crossover",
+      "pdf_width_in": 7.201,
+      "fonts": [
+        "/EDQXKT+Helvetica",
+        "/EDQXKT+Helvetica-Bold"
+      ],
+      "all_vector_text_helvetica": true
+    }
+  ],
+  "python_used": "python3 (system installation); .venv lacks matplotlib",
+  "visual_review": "Not repeated in this rebuild; prior findings removed because source was updated.",
+  "figure_log_diagnostics": [
+    "'created' timestamp seems very low; regarding as unix timestamp",
+    "1 extra bytes in post.stringData array"
+  ]
+}
