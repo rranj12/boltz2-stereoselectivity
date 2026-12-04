@@ -1,4 +1,6 @@
-# boltz2-stereoselectivity
+# Mechanistic arm — design rationale
+
+*Companion to the main [README](README.md), which holds the current state of the project.*
 
 **Does Boltz-2's affinity head respond to stereochemistry?**
 
@@ -19,9 +21,17 @@ Existing probes of Boltz-2's coordinate sensitivity have all worked the protein 
 
 ## Status
 
+> **This document describes the mechanistic arm's design, and its Status section below is
+> frozen at the state before the GPU runs.** The runs have since happened: see
+> [`results/noise_floor_SUMMARY.md`](results/noise_floor_SUMMARY.md) and
+> [`results/crossover_SUMMARY.md`](results/crossover_SUMMARY.md) for what they found, and
+> the main [README](README.md) for the current state of the project. Kept because the
+> design rationale below — in particular *Why reflection, and not the enantiomer pairs,
+> carries the result* — is what the runs were built to test.
+
 Everything that can be built without a GPU is built, tested and verified against a real Boltz
-install. **No inference has been run.** The single remaining gate is GPU time, and the first
-hour of it belongs to the noise floor.
+install. At the time of writing, no inference had been run; the remaining gate was GPU time,
+and the first hour of it belonged to the noise floor.
 
 **Done**
 

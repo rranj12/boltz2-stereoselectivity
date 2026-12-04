@@ -13,9 +13,31 @@ of that prediction depends on the coordinates supplied to the affinity head?
 
 ## Status
 
-> Merged from `naod/mechanistic-arm` and not yet reconciled with this document: the
-> mechanistic arm (reference-conformer crossover, noise floor) has its own README at
-> [README.mechanistic-arm.md](README.mechanistic-arm.md) and run order in [NEXT.md](NEXT.md).
+> This document is the current state of the project. Two companion documents are kept for
+> reference and are explicitly frozen at earlier dates: the mechanistic arm's design
+> rationale in [README.mechanistic-arm.md](README.mechanistic-arm.md), and the run order,
+> pipeline map and trap list in [NEXT.md](NEXT.md).
+
+### Headline finding
+
+**Boltz-2 does not build the enantiomer it is asked for — it builds the one it prefers.**
+Across 5 pairs × 2 members × 6 replicates, the model converged on one stereoisomer per
+scaffold: mean modal share 78% against a correct null of 61%, p ≈ 2 × 10⁻⁴ by Monte Carlo,
+with one pair producing the same molecule in all 12 runs. The requested configuration is a
+weak input, not a respected one.
+
+This voided **27 of 30** paired comparisons — both members realized the *same* molecule, so
+the measured Δpred compares a molecule against itself and a near-zero result there is
+arithmetic, not evidence. **The stereoselectivity question is therefore not yet answered**;
+what is established is the upstream generation failure and its shape. Full reasoning,
+including why more replicates do not fix this, is in
+[results/crossover_SUMMARY.md](results/crossover_SUMMARY.md).
+
+Two consequences: `--use_potentials` (0/18 initial-stage flips in the pilot) is the next
+lever to test, and the diastereomer arm should wait behind it, since diastereomers share a
+scaffold and collapse the same way.
+
+### Everything else
 
 Stereo verification, basic evaluation and curation helpers are implemented and unit-tested.
 The upstream StereoAtlas candidate archive is downloaded and gitignored; provenance and
@@ -28,7 +50,7 @@ The [pilot results](data/pilot/RESULTS.md) show initial stereo flips falling fro
 steering to 0/18 with steering, while affinity-stage flips were 9/18 and 10/18 respectively.
 Both experimentally selective pairs had near-zero mean predicted differences in both arms.
 These are single-sequence, one-target results; they do not isolate coordinate sensitivity.
-The full 40–80-pair benchmark remains unbuilt. Local validation passes 214 tests, including
+The full 40–80-pair benchmark remains unbuilt. Local validation passes 226 tests, including
 simulated head capture and deliberately inverted coordinates. Raw GPU artifacts and
 per-run reports are stored separately in `results/pilot/` and the dedicated Modal volume.
 
@@ -59,15 +81,20 @@ forward into every later run:
 
 Next steps:
 
-1. Finish the [primary-source and construct audit](data/pilot/AUDIT.md); the pilot includes
+1. **Test whether `--use_potentials` carries to the affinity stage.** It cut initial-stage
+   flips to 0/18 in the pilot, but Boltz hard-disables steering for the affinity pass
+   (`main.py:1387-1389`), so it may not help where it matters. Cheap, and it gates
+   everything below: without the model honouring the requested configuration, paired
+   comparisons keep coming back void.
+2. Finish the [primary-source and construct audit](data/pilot/AUDIT.md); the pilot includes
    a review-derived Ki pair and two IC50 pairs from one assay.
-2. Curate additional targets before expanding to 40–80 pairs. Diastereomer controls
+3. Curate additional targets before expanding to 40–80 pairs. Diastereomer controls
    are needed too, but not from this archive: StereoAtlas holds eutomer/distomer
    pairs, which invert every centre at once, so 180 of 180 sampled multi-stereocentre
    candidates classify as enantiomers. They require a separate ChEMBL epimer pass
    — see *The graph channel was not measured* in
    [`results/crossover_SUMMARY.md`](results/crossover_SUMMARY.md).
-3. Add controlled coordinate substitutions with fixed upstream representations for claims
+4. Add controlled coordinate substitutions with fixed upstream representations for claims
    about information pathways. The capture hook alone does not perform those interventions.
 
 ## Install and test
