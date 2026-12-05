@@ -154,11 +154,21 @@ def main() -> None:
     if {"substituted", "native"} <= set(by_arm):
         gap = by_arm["native"] - by_arm["substituted"]
         print(f"\nnative - substituted = {gap:+.3f} pAct")
-        print(
-            "  This is the unseeded reference conformer's own contribution.\n"
-            "  Positive and large means re-embedding dominates the noise, and\n"
-            "  substituted inputs are required for any paired comparison."
-        )
+        print("  This is the unseeded reference conformer's own contribution.")
+        # Read the gap against the larger arm's own sigma: a gap well inside it
+        # is not a contribution at all, whatever its sign.
+        scale = max(by_arm["native"], by_arm["substituted"])
+        if gap > scale / 2:
+            print(
+                "  Re-embedding dominates the noise, so substituted inputs\n"
+                "  are required for any paired comparison."
+            )
+        else:
+            print(
+                f"  That is inside the arms' own spread (max sigma {scale:.3f}),\n"
+                "  so the unseeded conformer contributes nothing measurable and\n"
+                "  pinning it is NOT required for a paired comparison."
+            )
     else:
         print(
             f"\nonly one arm present ({', '.join(sorted(by_arm))}); the arm gap needs "
