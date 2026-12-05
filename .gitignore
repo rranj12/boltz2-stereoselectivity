@@ -29,3 +29,6 @@ runs/
 
 # Cached MSAs: large (several MB each), regenerable with scripts/fetch_msas.py
 data/msa/
+
+# Gradescope submission bundle, rebuilt on demand.
+code.zip
