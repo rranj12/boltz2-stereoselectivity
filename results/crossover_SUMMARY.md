@@ -41,8 +41,56 @@ of Δpred is reversed relative to Δexp.
 Mean |Δpred| is 0.063 over the 3 valid comparisons and 0.064 over the 27 void
 ones: indistinguishable. That is *consistent* with genuine insensitivity, and
 it is not evidence for it at n = 3. **The stereoselectivity question is not
-answered by this run.** What is firmly established is the upstream failure:
-Boltz does not reliably build the stereoisomer it is given.
+answered by this run.** What is firmly established is the upstream failure,
+and the next section says what shape it has.
+
+## The failure is convergence, not random inversion
+
+The table above is naturally read as Boltz inverting stereocentres at roughly a
+coin flip. That reading is wrong, and the distinction decides which experiments
+are worth running.
+
+Counting *distinct realized molecules per pair* instead of per-run verdicts —
+native arms, 2 members × 6 replicates = 12 runs per pair, none unreadable
+(`analyze.isomer_convergence`):
+
+| pair | runs | distinct isomers built | modal share |
+|---|---|---|---|
+| CHEMBL5428562… | 12 | **1** | 100% |
+| CHEMBL3633801… | 12 | 2 | 83% |
+| CHEMBL4225519… | 12 | 2 | 83% |
+| CHEMBL3974102… | 12 | 2 | 67% |
+| CHEMBL5911226… | 12 | 2 | 58% |
+
+One pair built **the same molecule in all 12 runs** — both enantiomers, six
+replicates each, one answer.
+
+Mean modal share is 78%. The null is **not** 50%: modal share is a maximum over
+two counts, so independent fair-coin inversion already averages 61% at 12 runs,
+and scoring against 50% would invent a margin about the size of the effect.
+Against the correct 61% null, P(mean modal share ≥ 0.78) ≈ 2 × 10⁻⁴ by Monte
+Carlo, and a 12:0 pair arises in 0.3% of null draws.
+
+So **Boltz-2 prefers one stereoisomer per scaffold and builds it largely
+regardless of the configuration requested.** The requested configuration is a
+weak input, not a respected one. This explains the otherwise odd zero in the
+table above: both members cannot come out correct when both collapse onto the
+same preferred isomer.
+
+Two consequences for what to do next:
+
+- **Void comparisons are not a yield problem to be out-sampled.** They are the
+  predictable behaviour of a model with a favourite answer. More replicates buy
+  usable comparisons only at the rate the preference is incomplete, which is
+  pair-dependent and, for at least one pair here, zero.
+- **Diastereomers inherit this exactly.** They share a scaffold and differ at
+  some centres; a model converging to its preferred configuration at each
+  centre collapses them onto one molecule too. The diastereomer arm should not
+  be run before something is shown to make the model honour the requested
+  configuration — `--use_potentials` being the candidate, and the cheap test.
+
+n = 5 pairs. The effect is strong and consistent across them, but five
+scaffolds is five scaffolds.
 
 ## Per-pair gating (dominated by void comparisons)
 
@@ -73,11 +121,22 @@ caveat. The reflection run's native arms behave identically at 3 replicates
 
 To get a usable answer the run must condition on the Checkpoint 3 verdict and
 keep only replicates where the two members realized different stereoisomers.
-Observed yield is 3/30 = 10%, so roughly 60 replicates per arm per pair would
-be needed for ~6 usable comparisons — about 600 runs for 5 pairs, ~22 GPU
-hours. Reducing the inversion rate would be the cheaper lever if a way exists;
-`--use_potentials` cut initial-stage flips to 0/18 in the earlier pilot and is
-worth testing at the affinity stage for exactly this reason.
+Observed yield is 3/30 = 10%, which invites the arithmetic that ~60 replicates
+per arm per pair buys ~6 usable comparisons — about 600 runs, ~22 GPU hours.
+
+**Do not budget from that number.** It treats 10% as a per-draw probability,
+and the section above shows the misses are not independent draws: the model
+prefers one isomer per scaffold, so yield is a property of the pair rather than
+a rate to sample against. For the pair that built one molecule in 12 of 12
+runs, the expected yield is at or near zero and no replicate count fixes it.
+Scaling replicates would spend most of the GPU time on the pairs least able to
+repay it.
+
+The lever is making the model honour the requested configuration, not
+out-sampling its preference. `--use_potentials` cut initial-stage flips to 0/18
+in the earlier pilot; testing whether that carries to the affinity stage is
+cheap, and it gates every experiment downstream of it — including the
+diastereomer arm below.
 
 ## The graph channel was not measured, and cannot be on this pair set
 
@@ -93,8 +152,35 @@ cells, and half the GPU time computed duplicate inputs.
 
 **More enantiomer pairs cannot fix this.** For enantiomers, flipping the graph
 and reflecting the conformer are the same manipulation. Separating the two
-channels requires diastereomers (≥2 stereocentres), of which the curated set
-contains none. That is a `shortlist.py` curation filter, not new machinery.
+channels requires diastereomers: a pair differing at *some but not all*
+stereocentres, so that the graph changes without the conformer being a pure
+reflection.
+
+**StereoAtlas cannot supply them, and relaxing the filters will not help.** An
+earlier revision of this file called that a `shortlist.py` curation filter
+rather than new machinery. That was wrong, and wrong in an expensive way: the
+filter change it suggests returns an empty set, which looks like a curation
+accident rather than a structural limit.
+
+The archive is built from eutomer/distomer pairs, and that relationship means
+inversion of the *whole* molecule. Every centre flips together, so a candidate
+with five stereocentres is no more likely to yield a diastereomer than one with
+a single centre. Checked directly against `classify_pair`, over the 2456 human
+candidates in `candidates.csv` with ≥2 stereocentres: the first 80, and a
+further random 100 (`sample(100, random_state=0)`, spanning 2–5 stereocentres).
+
+    180 of 180 classified `enantiomers`. Zero diastereomers.
+
+So the graph channel is not measurable on this archive at any sample size. A
+diastereomer arm needs epimer pairs assembled from ChEMBL directly — a second
+curation path with its own same-assay requirement, not a flag on the existing
+one. Budget it as new work.
+
+And budget it *after* the inversion problem, not before: diastereomers share a
+scaffold and differ at some centres, so a model that converges on its preferred
+configuration per centre collapses them onto one molecule exactly as it does
+enantiomers. Curating them before `--use_potentials` is shown to work would buy
+a second void table at a higher price.
 
 What the degeneracy *does* establish: those paired inputs differ only in their
 stored CIP labels, and the predictions agree bit for bit. Declared graph

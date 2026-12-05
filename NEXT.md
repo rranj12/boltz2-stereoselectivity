@@ -3,12 +3,20 @@
 Written 2026-11-25 overnight. Everything below runs without a GPU except where
 it says otherwise.
 
+> **The runs below have since been executed.** The noise floor (48 runs) and the
+> crossover (120 runs) are both done; findings are in
+> [`results/noise_floor_SUMMARY.md`](results/noise_floor_SUMMARY.md) and
+> [`results/crossover_SUMMARY.md`](results/crossover_SUMMARY.md), and the current
+> state of the project is in the main [README](README.md). This file is kept as the
+> run-order and pipeline reference — the commands and the trap list are still
+> accurate — but its "what to do next" reflects 2026-11-25, not today.
+
 ## The one-line state
 
-The mechanistic arm is built, tested, and **de-risked** — conformer
-substitution reaches Boltz with no fork required, verified against a real
-install. The pair set is in hand: 261 pairs, all 261 of which now build a
-crossover. Nothing has been run through Boltz itself.
+*(as of 2026-11-25)* The mechanistic arm is built, tested, and **de-risked** —
+conformer substitution reaches Boltz with no fork required, verified against a
+real install. The pair set is in hand: 261 pairs, all 261 of which now build a
+crossover. Nothing has been run through Boltz itself yet.
 
 Read the README's *Why reflection, and not the enantiomer pairs, carries the
 result* before planning any run. The short version: the reflection crossover is
