@@ -1,103 +1,110 @@
-# boltz2-stereoselectivity
+<h1 align="center">Boltz-2 Stereoselectivity</h1>
 
-**Does Boltz-2's affinity head respond to stereochemistry?**
+<p align="center">
+  <strong>Auditing stereochemical fidelity and coordinate sensitivity in affinity prediction</strong>
+</p>
 
-Enantiomers have identical atom connectivity and formula but opposite stereochemistry.
-They provide a controlled probe of whether predicted affinity differences recover measured
-stereoselectivity. Flat predictions on experimentally selective pairs indicate a failure to
-recover that selectivity; they do not by themselves prove that the model ignores geometry.
+<p align="center">Rishabh Ranjan &nbsp;·&nbsp; Naod Araya</p>
 
-The benchmark separates three questions: did structure generation preserve the requested
-stereo, did affinity prediction recover experimental ordering and magnitude, and how much
-of that prediction depends on the coordinates supplied to the affinity head?
+<p align="center">
+  <a href="paper/main.pdf">Paper</a> &nbsp;·&nbsp;
+  <a href="#results">Results</a> &nbsp;·&nbsp;
+  <a href="#method">Method</a> &nbsp;·&nbsp;
+  <a href="#getting-started">Getting started</a> &nbsp;·&nbsp;
+  <a href="#reproduction">Reproduction</a> &nbsp;·&nbsp;
+  <a href="#technical-reference">Technical reference</a>
+</p>
 
-## Status
+---
 
-> This document is the current state of the project. Two companion documents are kept for
-> reference and are explicitly frozen at earlier dates: the mechanistic arm's design
-> rationale in [README.mechanistic-arm.md](README.mechanistic-arm.md), and the run order,
-> pipeline map and trap list in [NEXT.md](NEXT.md).
+**Does Boltz-2's affinity head respond to stereochemistry?** Enantiomers share atom
+connectivity and molecular formula but have opposite handedness, making them a controlled
+probe of stereoselectivity. This repository contains **StereoBench**, the instrumentation,
+curation tools, and analysis behind a mechanistic audit of Boltz-2: does the model build the
+requested stereoisomer, and how much does its affinity prediction change when the scored
+ligand coordinates change?
 
-### Headline finding
+<p align="center">
+  <img src="paper/figures/fig2_stereo_funnel.png" width="900" alt="Chirality preservation across four checkpoints. Steering preserves all initial PIN1 structures, but only 44.4% at the affinity head. Across 20 targets, 46.2% of affinity-stage structures preserve the requested chirality.">
+</p>
+<p align="center">
+  <sub>Requested chirality across the prediction pipeline. Steering rescues the initial PIN1 structures,<br>
+  but the separate affinity diffusion pass disables steering and can invert the ligand again.</sub>
+</p>
 
-**Boltz-2 does not build the enantiomer it is asked for — it builds the one it prefers.**
-Across 5 pairs × 2 members × 6 replicates, the model converged on one stereoisomer per
-scaffold: mean modal share 78% against a correct null of 61%, p ≈ 2 × 10⁻⁴ by Monte Carlo,
-with one pair producing the same molecule in all 12 runs. The requested configuration is a
-weak input, not a respected one.
+## Results
 
-This voided **27 of 30** paired comparisons — both members realized the *same* molecule, so
-the measured Δpred compares a molecule against itself and a near-zero result there is
-arithmetic, not evidence. **The stereoselectivity question is therefore not yet answered**;
-what is established is the upstream generation failure and its shape. Full reasoning,
-including why more replicates do not fix this, is in
-[results/crossover_SUMMARY.md](results/crossover_SUMMARY.md).
+The study spans **284 GPU inference runs across four cohorts**, with Boltz-2 pinned to
+version 2.2.1. The 20-target benchmark contains one enantiomer pair per target and two
+paired seeds, for 80 runs.
 
-Two consequences: `--use_potentials` (0/18 initial-stage flips in the pilot) is the next
-lever to test, and the diastereomer arm should wait behind it, since diastereomers share a
-scaffold and collapse the same way.
+| Finding | Observation | Interpretation |
+|:---|:---|:---|
+| **Stereochemical collapse** | 37 of 40 paired-seed comparisons realize the same stereoisomer | Most native affinity differences do not compare distinct enantiomers |
+| **Affinity-stage inversion** | 43 of 80 runs invert the requested stereocentre | The exported structure alone cannot verify the geometry actually scored |
+| **Reflection response** | Mean absolute shift of **0.0306 pIC₅₀**; all 80 shifts below 0.1 | Weak direct response to ligand reflection with upstream representations fixed |
+| **Displacement response** | Mean absolute shift of **0.0417 pIC₅₀** after a +20 Å translation | Small score changes under the tested displacement control |
 
-### Everything else
+These results establish a structure-generation failure and weak direct sensitivity to the
+**tested coordinate interventions**. They do not establish complete geometry blindness or
+correct biological stereoselectivity. The benchmark is a selected 20-target sample with
+two seeds per arm; fixed upstream representations can retain information about the
+original complex.
 
-Stereo verification, basic evaluation and curation helpers are implemented and unit-tested.
-The upstream StereoAtlas candidate archive is downloaded and gitignored; provenance and
-schema notes are in [data/external/SOURCES.md](data/external/SOURCES.md).
+Read the [20-target results and limitations](results/breadth20_SUMMARY.md), or the
+[paper](paper/main.pdf) for the full analysis.
 
-A three-pair human PIN1 instrumentation pilot completed all 36 Modal cases on 2026-11-26
-(three seeds × two ligands × initial steering off/on).
-See [data/pilot/README.md](data/pilot/README.md) for assay provenance and limitations.
-The [pilot results](data/pilot/RESULTS.md) show initial stereo flips falling from 9/18 without
-steering to 0/18 with steering, while affinity-stage flips were 9/18 and 10/18 respectively.
-Both experimentally selective pairs had near-zero mean predicted differences in both arms.
-These are single-sequence, one-target results; they do not isolate coordinate sensitivity.
-The full 40–80-pair benchmark remains unbuilt. Local validation passes 226 tests, including
-simulated head capture and deliberately inverted coordinates. Raw GPU artifacts and
-per-run reports are stored separately in `results/pilot/` and the dedicated Modal volume.
+<details>
+<summary><strong>Experimental cohorts and supporting results</strong></summary>
 
-**The noise floor is measured.** 48 Modal runs with real MSAs — three ligands × two arms ×
-eight replicates of one identical input. Full numbers and reading in
-[results/noise_floor_SUMMARY.md](results/noise_floor_SUMMARY.md). Three results carry
-forward into every later run:
+| Cohort | Runs | Purpose | Results |
+|:---|---:|:---|:---|
+| PIN1 instrumentation pilot | 36 | Compare initial and affinity-stage stereo with steering off/on | [Pilot report](data/pilot/RESULTS.md) |
+| Noise floor | 48 | Measure repeated-input variability across three ligands | [Noise-floor analysis](results/noise_floor_SUMMARY.md) |
+| Native and reflection crossover | 120 | Audit five enantiomer pairs and reference-conformer substitutions | [Crossover analysis](results/crossover_SUMMARY.md) |
+| 20-target benchmark | 80 | Test native pairs and direct affinity-head coordinate interventions | [Benchmark report](results/breadth20_SUMMARY.md) |
 
-- σ ≈ 0.25 pAct pooled, but 0.038 to 0.556 across the three ligands. A single flat
-  threshold is the wrong instrument at that spread, so `analyze.py` now gates each pair
-  against its own floor and reports the pooled view beside it.
-- `native − substituted = −0.024 pAct`. The unseeded ETKDG conformer contributes nothing
-  measurable, so pinning it is **not** required for a paired comparison. The substitution
-  machinery stays for provenance, not for variance reduction.
-- 18 of 48 runs scored an inverted stereocentre while the parsed input and reference
-  conformer were correct in all 48 — the inversion is downstream, in structure generation,
-  and the ranked CIF agrees with what was actually scored on only 27 of 48 runs. This is
-  what Checkpoint 3 capture exists to see, and it is why paired analysis must condition
-  on that verdict rather than average over it.
+The noise floor varies substantially across ligands (σ ≈ 0.038–0.556 pAct), so paired
+analysis reports per-pair gates alongside the pooled view. In the five-pair native
+crossover, 27 of 30 paired comparisons collapsed onto the same stereoisomer; only three
+realized distinct stereoisomers, with both requested identities reversed. Mean modal
+isomer share was 78% against a 61% null (Monte Carlo p ≈ 2 × 10⁻⁴), with one scaffold
+producing the same stereoisomer in all 12 runs. These comparisons do not answer the
+biological stereoselectivity question; the crossover report explains why additional
+replicates alone cannot resolve the collapse.
 
-| Module | Implemented |
-|---|---|
-| `stereobench.stereo` | Stereo completeness, pair classification, 3D reassignment, symmetry-aware comparison of tetrahedral and E/Z stereo |
-| `stereobench.boltz_io` | Boltz YAML generation, affinity JSON parsing, ligand atom limit |
-| `stereobench.metrics` | Paired deltas, sign accuracy, flat fraction, conditional summaries, replicate standard deviation |
-| `stereobench.curate` | Local candidate join, cached ChEMBL requalification, pair CSV writer |
-| `stereobench.capture` / `run_boltz` | Exact affinity-input capture, named-atom reconstruction, four-stage stereo report |
+</details>
 
-Next steps:
+## Method
 
-1. **Test whether `--use_potentials` carries to the affinity stage.** It cut initial-stage
-   flips to 0/18 in the pilot, but Boltz hard-disables steering for the affinity pass
-   (`main.py:1387-1389`), so it may not help where it matters. Cheap, and it gates
-   everything below: without the model honouring the requested configuration, paired
-   comparisons keep coming back void.
-2. Finish the [primary-source and construct audit](data/pilot/AUDIT.md); the pilot includes
-   a review-derived Ki pair and two IC50 pairs from one assay.
-3. Curate additional targets before expanding to 40–80 pairs. Diastereomer controls
-   are needed too, but not from this archive: StereoAtlas holds eutomer/distomer
-   pairs, which invert every centre at once, so 180 of 180 sampled multi-stereocentre
-   candidates classify as enantiomers. They require a separate ChEMBL epimer pass
-   — see *The graph channel was not measured* in
-   [`results/crossover_SUMMARY.md`](results/crossover_SUMMARY.md).
-4. Add controlled coordinate substitutions with fixed upstream representations for claims
-   about information pathways. The capture hook alone does not perform those interventions.
+The audit separates three questions that an affinity score alone cannot answer:
 
-## Install and test
+1. **Structure fidelity.** Track stereochemistry from parsed input and reference conformer
+   through the initial structure and the exact coordinates supplied to the affinity head.
+2. **Experimental agreement.** Compare predicted and measured paired differences while
+   checking whether the two runs actually realized distinct stereoisomers.
+3. **Coordinate sensitivity.** Reflect or translate the ligand coordinates at the affinity
+   head while holding protein coordinates and upstream representations fixed.
+
+Boltz-2 uses a **separate diffusion pass for affinity scoring**. That pass disables steering
+and scores coordinates that are not written to the exported structure file. StereoBench
+captures the actual `x_pred` input to `AffinityModule.forward`, reconstructs the ligand
+using named atoms, and checks the geometry seen by both affinity ensemble members.
+
+| Checkpoint | What is verified |
+|:---|:---|
+| Parsed input | Requested stereochemistry in the processed molecular graph |
+| Reference conformer | Stereo encoded in the input conformer coordinates |
+| Initial complex | Ligand geometry from the initial `pre_affinity` NPZ |
+| Affinity-stage complex | Exact captured coordinates used for scoring |
+
+See the [architecture figure](paper/figures/fig1_architecture.png) and
+[coordinate-probe figure](paper/figures/fig5_coordinate_probes.png) for the execution path
+and intervention results.
+
+## Getting started
+
+From the repository root, install the local analysis package and run its tests:
 
 ```bash
 uv venv --python 3.12 .venv
@@ -105,11 +112,23 @@ uv pip install --python .venv/bin/python -e '.[dev]'
 .venv/bin/python -m pytest -q
 ```
 
-Boltz is a separate GPU-environment install, pinned in `requirements-boltz.txt` to commit
+Boltz is a separate GPU-environment install, pinned in
+[requirements-boltz.txt](requirements-boltz.txt) to commit
 `b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc` (2.2.1). The Modal image also pins Torch, NumPy
 and RDKit. The wrapper rejects a Boltz install whose Git revision does not match.
 
-## Run the instrumentation pilot
+## Reproduction
+
+### Inspect the reported results
+
+The repository includes the [raw 20-target predictions](results/breadth20.csv),
+[verified run table](results/breadth20_verified_runs.csv),
+[paired-seed comparisons](results/breadth20_replicate_pairs.csv), and
+[target-level summaries](results/breadth20_targets.csv). Cohort reports above describe
+settings, provenance, and interpretation limits; the [paper source](paper/main.tex) and
+[figures](paper/figures/) accompany the manuscript.
+
+### Run the instrumentation pilot
 
 ```bash
 .venv/bin/python scripts/prepare_pilot.py
@@ -120,8 +139,12 @@ modal run --detach scripts/modal_pilot.py --full  # 36 sequential cases, one GPU
 
 Preparation queries public ChEMBL/UniProt endpoints. Modal commands use the active Modal
 profile and incur GPU/storage usage. The runner uses one A100-40GB, with a 30-minute timeout
-per case, and stores weights and run artifacts in volume `cs279-boltz-stereo-pilot`.
+per case, and stores weights and run artifacts in the volume configured in
+[`scripts/modal_pilot.py`](scripts/modal_pilot.py).
 All pilot cases explicitly use `msa: empty`; this is a single-sequence baseline.
+
+<details>
+<summary><strong>Artifacts, resuming runs, and capture behavior</strong></summary>
 
 The runner saves each case's four-stage stereo report, affinity, seed, command, dependency
 versions and checkpoint SHA-256 hashes. Reports are copied to `results/pilot/`; exact head
@@ -146,7 +169,23 @@ by its atom names, so bonds are not guessed from distances. Verification reads o
 trusted molecule pickle generated by this run; do not pass third-party pickles to it.
 A failed or missing capture prevents the case from being marked complete.
 
-## Stereo verification
+</details>
+
+## Repository guide
+
+| Path | Contents |
+|:---|:---|
+| [`src/stereobench/`](src/stereobench/) | Stereo verification, Boltz I/O, curation, capture, and metrics |
+| [`scripts/`](scripts/) | Input preparation, GPU runners, analysis, and figure generation |
+| [`tests/`](tests/) | Unit tests for chemistry, instrumentation, and analysis |
+| [`data/`](data/) | Pair tables, schemas, and source provenance |
+| [`results/`](results/) | Predictions, audited tables, and experiment reports |
+| [`paper/`](paper/) | Manuscript, compiled PDF, and publication figures |
+
+## Technical reference
+
+<details>
+<summary><strong>Stereo verification</strong></summary>
 
 `classify_pair` first rejects undefined stereo as `incomplete_stereo`, including undefined
 potential tetrahedral centres and double bonds. It then distinguishes identical structures,
@@ -175,7 +214,10 @@ initial `pre_affinity` NPZ. General CIF import is not implemented.
 The supported benchmark scope is tetrahedral and double-bond stereo, not a validated
 atropisomer benchmark. Ambiguous predictions are excluded from the current metric summary.
 
-## Curation and pair-set design
+</details>
+
+<details>
+<summary><strong>Curation and pair-set design</strong></summary>
 
 `curate.candidates` joins `FAMILY_MINMAX_FOLD.csv` to
 `TRUE_ISOMER_LITERATURE_CLEAN.csv` using family and stereo-variant identifiers to resolve
@@ -202,7 +244,10 @@ thresholds. The final [schema](data/pairs/SCHEMA.md) still lists `control` rathe
 resolve that distinction before releasing the dataset. Diastereomer and scaffold-edit
 control sets have not been curated.
 
-## Metrics and interpretation
+</details>
+
+<details>
+<summary><strong>Metrics and interpretation</strong></summary>
 
 All deltas use pAct space, where higher is stronger. `Affinity.pic50` converts the Boltz
 score to `6 - affinity_pred_value` before comparison.
@@ -233,7 +278,10 @@ Boltz exposes `--seed`. Record seeds and replicate identical inputs across seeds
 uncertainty in paired differences or choose evaluation thresholds automatically. Calibrate
 those using pilot replicates, including any covariance from matching seeds across a pair.
 
-## Boltz interface and affinity-stage instrumentation
+</details>
+
+<details>
+<summary><strong>Boltz interface and affinity-stage instrumentation</strong></summary>
 
 These notes refer to the upstream [prediction documentation](https://github.com/jwohlwend/boltz/blob/b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc/docs/prediction.md)
 and [CLI source](https://github.com/jwohlwend/boltz/blob/b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc/src/boltz/main.py), inspected
@@ -260,15 +308,21 @@ representations as well as predicted coordinates. The
 uses reference-conformer positions, so stereo information may already be present upstream.
 Accurate enantiomer ranking alone does not isolate use of the final predicted pose.
 
-| Checkpoint | Current support |
-|---|---|
-| Parsed input and reference conformer | Compare input SMILES to Boltz’s processed graph and captured reference-conformer coordinates |
-| Initial predicted complex | Reconstruct the named ligand from the initial `pre_affinity` NPZ |
-| Actual affinity-stage complex | Capture the exact head inputs, verify ensemble agreement, reconstruct and check ligand stereo |
-| Affinity output | Per-run score and stereo reports; pilot paired tables and replicate summaries |
+</details>
 
-## Prior work
+## Project notes
 
+The broader 40–80-pair benchmark and diastereomer controls remain future work. The
+[PIN1 assay audit](data/pilot/AUDIT.md) documents outstanding provenance and construct
+questions. Source and dataset licensing notes are in
+[data/external/SOURCES.md](data/external/SOURCES.md).
+
+[README.mechanistic-arm.md](README.mechanistic-arm.md) and [NEXT.md](NEXT.md) retain earlier
+design and run-planning notes. Their status statements predate completed experiments;
+use the cohort reports linked above for the reported results.
+
+<details>
+<summary><strong>Prior work</strong></summary>
 
 - Goddard & Croll, UCSF ChimeraX analysis (2026) — flipped stereocenters in 27 of 52 HIV-protease
   ligands; 3 of 50 with steering. Establishes the *generation* error, not an affinity failure.
@@ -280,11 +334,9 @@ Accurate enantiomer ranking alone does not isolate use of the final predicted po
 - Schneider, Lewis, Fechner & Ertl, *Chiral Cliffs*, ChemMedChem 2018;13(13):1315–1324 — the
   origin of the question at archive scale.
 
-The intended deliverable is a curated pair set, stereo verification tools and an evaluation
-harness. Both successful and unsuccessful affinity ranking are useful outcomes; attributing
-either to a particular information pathway requires the controls above.
+</details>
 
-## Licence
+## License
 
-MIT (code). Upstream datasets retain their own licences; see
-[data/external/SOURCES.md](data/external/SOURCES.md).
+Code is released under the [MIT License](LICENSE). Upstream datasets retain their own
+licenses; see [data provenance](data/external/SOURCES.md).
