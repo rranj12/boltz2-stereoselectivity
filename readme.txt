@@ -84,7 +84,7 @@ test. README.md is the current document.
     analyze.py              outputs -> results tables and metrics
     read_noise_floor.py     outputs -> sigma per arm
 
-  tests/                    226 tests, all passing, ~3 s, no GPU and no network
+  tests/                    230 tests, all passing, ~3 s, no GPU and no network
 
   data/pairs/
     pilot.csv               261 verified enantiomer pairs over 150 targets;
@@ -107,23 +107,32 @@ test. README.md is the current document.
 4. WHAT IS NOT IN THIS ZIP, AND WHERE IT IS
 -------------------------------------------
 
-(a) StereoAtlas, the upstream candidate archive — 365 MB, not redistributed.
+Everything in (a) to (c) below is omitted from this zip for size. All of it IS
+in the GitHub repository linked at the top, which was turned into a full
+archive in December 2026 and is about 354 MB as a result. So if you would
+rather have the complete state than a small bundle, clone the repo; if you only
+want to read and run the analysis, this zip is the lighter way in and section 5
+works without any of it.
+
+(a) StereoAtlas, the upstream candidate archive — 365 MB.
     Zenodo record 23158759, DOI 10.5281/zenodo.23158759, CC BY 4.0.
     Thangaraj & Murugan, Scientific Data 2026.
     Needed ONLY to regenerate data/pairs/pilot.csv from scratch via
-    scripts/shortlist.py. pilot.csv is included, so nothing in section 5
-    requires this download. File-level MD5s are recorded in
-    data/external/SOURCES.md.
+    scripts/shortlist.py. pilot.csv is included here, so nothing in section 5
+    requires it. File-level MD5s are recorded in data/external/SOURCES.md.
+    Redistribution is permitted by CC BY 4.0, with attribution as recorded
+    there.
 
 (b) Raw per-run GPU artifacts — predicted structures (.cif), captured
     affinity-stage coordinates (.npz), and per-run JSON reports. These live on
-    the Modal volume "cs279-boltz-stereo-pilot" under /data/runs/, and are
-    retrievable with scripts/download_pilot.py. They are intermediate: every
-    number we report is already reduced into the CSVs in results/. Omitted for
-    size.
+    the Modal volume "cs279-boltz-stereo-pilot" under /data/runs/, are
+    retrievable with scripts/download_pilot.py, and are also committed to the
+    repository under runs/ and results/pilot/. They are intermediate: every
+    number we report is already reduced into the CSVs in results/.
 
 (c) Cached MSAs (data/msa/) and generated run trees (runs/) — derived, and
-    regenerable with scripts/fetch_msas.py and scripts/build_run.py.
+    regenerable with scripts/fetch_msas.py and scripts/build_run.py. Also
+    committed to the repository.
 
 (d) Boltz-2 itself — a separate install, pinned at v2.2.1, commit
     b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc. https://github.com/jwohlwend/boltz
@@ -141,15 +150,16 @@ Install and run the test suite (no GPU, no network, ~3 seconds):
     uv pip install --python .venv/bin/python -e '.[dev]'
     .venv/bin/python -m pytest -q
 
-Expected: 226 passed.
+Expected: 230 passed.
 
 Reproduce the reported analysis from the committed result CSVs (no GPU,
 no network, ~1 minute). Each analysis needs the run manifest alongside the
 predictions: the manifest holds the pair/arm/replicate metadata, the results
 CSV holds only run_name and the prediction. Manifests live under runs/, which
-is gitignored because it is derived — so regenerate them first. Generation is
-deterministic: the run_name sets below match the shipped results exactly, which
-we verified before submitting.
+is not in this zip — so regenerate them first. Generation is deterministic: the
+run_name sets below match the shipped results exactly, which we verified before
+submitting. (If you cloned the repository instead, runs/ is already there and
+you can skip the build_* steps.)
 
     # 1. The crossover (the headline result)
     .venv/bin/python scripts/build_run.py \

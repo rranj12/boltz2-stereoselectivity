@@ -38,7 +38,8 @@ and the first hour of it belonged to the noise floor.
 - `stereobench.stereo` / `boltz_io` / `metrics` / `curate` / `chembl` / `conformer` /
   `structure` — implemented, 103 unit tests passing.
 - StereoAtlas acquired (Zenodo 23158759, CC BY 4.0), MD5s checked against the record manifest,
-  provenance recorded in `data/external/SOURCES.md`. Gitignored; re-fetch from the DOI.
+  provenance recorded in `data/external/SOURCES.md`. Gitignored when this was written;
+  committed to the repository since 2026-12.
 - Schema verified against the real headers rather than the paper. Two corrections matter:
   the fold tables are **family-level and do not identify the two members**;
   `TRUE_ISOMER_LITERATURE_CLEAN.csv` is the per-member table, joined on

@@ -59,11 +59,14 @@ real data either.
 
 ## Run order when you have a GPU
 
-Starting from a fresh clone, note what git does **not** carry: `runs/` and
-`data/msa/` are both gitignored, because both are derived. `data/pairs/pilot.csv`
-and `data/pairs/target_sequences.json` ARE tracked, so nothing below needs the
-StereoAtlas archive or a second ChEMBL pass -- the inputs regenerate from those
-two files.
+A fresh clone now carries everything. `runs/`, `data/msa/` and the StereoAtlas
+archive were gitignored as derived or re-fetchable when this was written; they
+were committed in 2026-12 so the whole state travels with the code. The commands
+below are unchanged, but the steps that regenerate `runs/` and `data/msa/` are
+no longer load-bearing on a clone — they rebuild what is already there.
+
+`data/pairs/pilot.csv` and `data/pairs/target_sequences.json` are tracked, as
+before, so nothing below needs a second ChEMBL pass.
 
 ### Setup, once
 
