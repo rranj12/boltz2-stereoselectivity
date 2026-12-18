@@ -6,7 +6,14 @@ version, licence and checksum, before it is used.
 ## Vendored
 
 Downloaded 2026-11-24 from Zenodo record 23158759, MD5s verified against the record manifest.
-Lives in `data/external/stereoatlas/` (gitignored).
+Lives in `data/external/stereoatlas/`, and since 2026-12 is **committed to this repository**
+rather than gitignored, so the archive snapshot travels with the code. Redistribution is
+permitted by the upstream CC BY 4.0 licence; the attribution is the Zenodo row below.
+
+This is most of the repository's size (~203 MB of ~354 MB tracked), and 92 MB of that is
+`MIXED_SINGLE_FAMILIES.csv`, which the table below records as the wrong file for this project.
+Anyone who wants the code without the archive should fetch the DOI instead and take a
+shallow clone.
 
 | File | Bytes | MD5 | Role |
 |---|---|---|---|
