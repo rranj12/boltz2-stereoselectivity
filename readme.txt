@@ -39,10 +39,17 @@ under "Caveats".
 2. WHERE TO START READING
 -------------------------
 
-  README.md                           current state of the project; start here
+  paper_course_submission/main.pdf    THE WRITE-UP — five pages, then
+                                      references and appendices; start here
+  README.md                           current state of the project
   results/crossover_SUMMARY.md        the main result and its limits
   results/noise_floor_SUMMARY.md      measured run-to-run variance (the gate)
+  STRUCTURAL_CASE.md                  the 3D case study, with the renders in
+                                      results/structural_case/
+  results/breadth20_SUMMARY.md        the wider 20-target run
   data/pilot/RESULTS.md               earlier 3-pair instrumentation pilot
+  FIGURES_AND_PAPERS.md               which figure set is which, and how to
+                                      rebuild the manuscripts
   README.mechanistic-arm.md           design rationale (frozen at 2026-11-25)
   NEXT.md                             run order, pipeline map, known traps
 
@@ -101,7 +108,25 @@ test. README.md is the current document.
     noise_floor.csv         48 runs: 3 ligands x 2 arms x 8 replicates
     crossover.csv           5 pairs x 2 native arms x 6 replicates
     reflection_crossover.csv  5 pairs x 4 arms x 3 replicates
+    breadth20*.csv          the wider 20-target run
+    mirror_probe.csv        the reflection probe
     *_SUMMARY.md            the written analysis of each
+    structural_case/        the 3D case study: PyMOL renders of the
+                            Checkpoint 2 and Checkpoint 3 poses, plus the
+                            .pse sessions. Written up in STRUCTURAL_CASE.md
+    figures/two_pass_trap/  the two-pass diagram
+
+  figures/                  generated figure sets. helvetica_publication/ is
+                            the current five-figure series; see
+                            FIGURES_AND_PAPERS.md
+
+  paper_course_submission/  THE COURSE WRITE-UP: main.pdf, main.tex, its
+                            bibliography, style file, figures and build audit
+  paper/                    the longer version of the same manuscript
+
+  runs/                     run manifests, generated inputs and per-run
+                            reports. Small, and shipped so the reproduction
+                            steps in section 5 can be skipped
 
 
 4. WHAT IS NOT IN THIS ZIP, AND WHERE IT IS
@@ -123,16 +148,18 @@ works without any of it.
     Redistribution is permitted by CC BY 4.0, with attribution as recorded
     there.
 
-(b) Raw per-run GPU artifacts — predicted structures (.cif), captured
-    affinity-stage coordinates (.npz), and per-run JSON reports. These live on
-    the Modal volume "cs279-boltz-stereo-pilot" under /data/runs/, are
-    retrievable with scripts/download_pilot.py, and are also committed to the
-    repository under runs/ and results/pilot/. They are intermediate: every
+(b) Raw per-run GPU artifacts — the predicted structures (.cif), captured
+    affinity-stage coordinates (.npz) and per-run JSON for every run. These
+    live on the Modal volume "cs279-boltz-stereo-pilot" under /data/runs/, are
+    retrievable with scripts/download_pilot.py, and are committed to the
+    repository under results/pilot/artifacts/. They are intermediate: every
     number we report is already reduced into the CSVs in results/.
+    The run MANIFESTS and generated inputs, which are small, ARE in this zip
+    under runs/. One worked example of the raw artifacts is included too, in
+    results/structural_case/ — that is the case study in STRUCTURAL_CASE.md.
 
-(c) Cached MSAs (data/msa/) and generated run trees (runs/) — derived, and
-    regenerable with scripts/fetch_msas.py and scripts/build_run.py. Also
-    committed to the repository.
+(c) Cached MSAs (data/msa/) — 81 MB, derived, and regenerable with
+    scripts/fetch_msas.py. Also committed to the repository.
 
 (d) Boltz-2 itself — a separate install, pinned at v2.2.1, commit
     b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc. https://github.com/jwohlwend/boltz
@@ -155,11 +182,11 @@ Expected: 230 passed.
 Reproduce the reported analysis from the committed result CSVs (no GPU,
 no network, ~1 minute). Each analysis needs the run manifest alongside the
 predictions: the manifest holds the pair/arm/replicate metadata, the results
-CSV holds only run_name and the prediction. Manifests live under runs/, which
-is not in this zip — so regenerate them first. Generation is deterministic: the
-run_name sets below match the shipped results exactly, which we verified before
-submitting. (If you cloned the repository instead, runs/ is already there and
-you can skip the build_* steps.)
+CSV holds only run_name and the prediction. Those manifests are shipped under
+runs/, so you can run the two analyze commands directly and skip the build_*
+commands above them. The build_* commands are kept because generation is
+deterministic — they rebuild byte-identical run_name sets, which we verified —
+so they also serve as a check that the manifests match the results.
 
     # 1. The crossover (the headline result)
     .venv/bin/python scripts/build_run.py \
